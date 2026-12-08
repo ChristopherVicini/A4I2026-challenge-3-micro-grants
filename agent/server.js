@@ -40,6 +40,7 @@ const server = http.createServer((req, res) => {
       project_id: "qwiklabs-gcp-00-585992bf7f55",
       location: "us-central1",
       agent_engine_id: "1814177418278076416",
+      engine_id: "1814177418278076416",
       model: "gemini-2.5-flash",
       agent_name: "civicgraph_advisor",
       playground_url: "https://console.cloud.google.com/agent-platform/runtimes/locations/us-central1/agent-engines/1814177418278076416/playground?project=qwiklabs-gcp-00-585992bf7f55",
