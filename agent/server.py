@@ -9,9 +9,16 @@ Serves the interactive frontend UI and provides REST APIs connecting:
 
 import json
 import os
+import sys
 import urllib.request
 import urllib.parse
 from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+# Ensure repo root is in Python sys.path so 'agent.*' imports resolve anywhere
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
 from agent.tools.gql_cascade_tool import run_gql_cascade_traversal, run_anchor_closure_bidirectional_traversal
 from agent.tools.mcs_calculator import compute_money_circulation_score
 

@@ -4,7 +4,18 @@ Serves as an Executive AI Grant Officer Assistant for San Francisco Commercial C
 """
 
 import os
-from google.genai import types
+import sys
+
+# Ensure repo root is on sys.path
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+try:
+    from google.genai import types
+except ImportError:
+    types = None
+
 from agent.tools.gql_cascade_tool import run_gql_cascade_traversal, run_anchor_closure_bidirectional_traversal
 from agent.tools.mcs_calculator import compute_money_circulation_score
 
