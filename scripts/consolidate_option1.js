@@ -157,7 +157,7 @@ const newHtml = `<!DOCTYPE html>
         color: black !important;
         font-size: 11pt !important;
       }
-      header, nav, #applicant-queue-col, #map-container-box, #v1-alt-support-box, .no-print {
+      header, nav, #applicant-queue-col, #map-container-box, #v1-alt-support-box, #v1-dossier-tab-bar, .no-print {
         display: none !important;
       }
       main {
@@ -171,6 +171,12 @@ const newHtml = `<!DOCTYPE html>
       }
       .print-only-header {
         display: block !important;
+      }
+      #dossier-tab-content-overview, #dossier-tab-content-audit {
+        display: flex !important;
+      }
+      #dossier-tab-content-support {
+        display: none !important;
       }
       .shadow-sm, .shadow-md, .shadow-2xs, .shadow-xs {
         box-shadow: none !important;
@@ -382,7 +388,50 @@ const newHtml = `<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- 6 Core Underwriting Metric Cards -->
+        <!-- Underwriter Workflow Segmented Tab Bar (Option A: 3-Stage Workflow) -->
+        <div id="v1-dossier-tab-bar" class="flex items-center gap-2 p-1.5 bg-slate-100/90 rounded-xl border border-slate-200 shadow-2xs">
+          <button id="dossier-tab-btn-overview" onclick="switchDossierTab('overview')" class="flex-1 py-2.5 px-3 text-xs font-extrabold rounded-lg bg-white text-blue-900 shadow-xs border border-slate-200/80 transition flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="map" class="w-4 h-4 text-blue-600"></i>
+            <span>🗺️ Overview & Supply Web</span>
+          </button>
+          <button id="dossier-tab-btn-audit" onclick="switchDossierTab('audit')" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="clipboard-check" class="w-4 h-4 text-purple-600"></i>
+            <span>📋 Due Diligence & Risk</span>
+          </button>
+          <button id="dossier-tab-btn-support" onclick="switchDossierTab('support')" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-600"></i>
+            <span>🤝 How Else We Can Help</span>
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: OVERVIEW & SUPPLY WEB               -->
+        <!-- ========================================== -->
+        <div id="dossier-tab-content-overview" class="flex flex-col gap-5">
+          <!-- Underwriter Decision Rationale: Why Are We Approving or Deferring? -->
+        <div class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-2">
+              <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i>
+              Underwriter Decision Rationale: Why Are We Approving or Deferring?
+            </h3>
+            <span id="v1-rationale-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              🟢 APPROVED (KEYSTONE)
+            </span>
+          </div>
+
+          <div class="p-4 bg-white flex flex-col gap-2.5">
+            <div id="v1-rationale-headline" class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+              <!-- Dynamic headline injected via JS -->
+            </div>
+            
+            <div id="v1-rationale-points" class="space-y-2 text-xs text-slate-600">
+              <!-- Bullet points injected via JS -->
+            </div>
+          </div>
+        </div>
+
+          <!-- 6 Core Underwriting Metric Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div class="p-3 bg-blue-50/70 rounded-xl border border-blue-100 flex flex-col">
             <span class="text-[10px] font-semibold text-blue-700 flex items-center gap-1">
@@ -434,7 +483,8 @@ const newHtml = `<!DOCTYPE html>
         </div>
 
         <!-- Geographic Location & Google Maps Corridor Footprint -->
-        <div id="map-container-box" class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
+
+          <div id="map-container-box" class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
           <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
             <div class="flex items-center gap-2">
               <div class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
@@ -513,31 +563,13 @@ const newHtml = `<!DOCTYPE html>
             <!-- Dynamic 3-Column Pipeline Rendered by JavaScript -->
           </div>
         </div>
-
-        <!-- Underwriter Decision Rationale: Why Are We Approving or Deferring? -->
-        <div class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
-          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-2">
-              <i data-lucide="help-circle" class="w-4 h-4 text-blue-600"></i>
-              Underwriter Decision Rationale: Why Are We Approving or Deferring?
-            </h3>
-            <span id="v1-rationale-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-              🟢 APPROVED (KEYSTONE)
-            </span>
-          </div>
-
-          <div class="p-4 bg-white flex flex-col gap-2.5">
-            <div id="v1-rationale-headline" class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
-              <!-- Dynamic headline injected via JS -->
-            </div>
-            
-            <div id="v1-rationale-points" class="space-y-2 text-xs text-slate-600">
-              <!-- Bullet points injected via JS -->
-            </div>
-          </div>
         </div>
 
-        <!-- Integrated Cascading Failure Ripple Sequence (Domino Risk Timeline) -->
+        <!-- ========================================== -->
+        <!-- TAB 2: DUE DILIGENCE & RISK AUDIT          -->
+        <!-- ========================================== -->
+        <div id="dossier-tab-content-audit" class="flex flex-col gap-5 hidden">
+          <!-- Integrated Cascading Failure Ripple Sequence (Domino Risk Timeline) -->
         <div class="rounded-xl border border-red-200 bg-red-50/20 overflow-hidden shadow-2xs">
           <div class="p-3.5 bg-red-50/70 border-b border-red-200 flex justify-between items-center">
             <h3 class="font-bold text-xs text-red-950 flex items-center gap-2">
@@ -613,8 +645,13 @@ const newHtml = `<!DOCTYPE html>
             </div>
           </div>
         </div>
+        </div>
 
-        <!-- Alternative Support Pathways & City Referrals ("How Else We Can Help That Business") -->
+        <!-- ========================================== -->
+        <!-- TAB 3: HOW ELSE WE CAN HELP (SUPPORT)       -->
+        <!-- ========================================== -->
+        <div id="dossier-tab-content-support" class="flex flex-col gap-5 hidden">
+          <!-- Alternative Support Pathways & City Referrals ("How Else We Can Help That Business") -->
         <div id="v1-alt-support-box" class="rounded-xl border border-blue-200 overflow-hidden bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/40 shadow-xs">
           <div class="p-3.5 bg-blue-50/90 border-b border-blue-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div class="flex items-center gap-2.5">
@@ -638,8 +675,9 @@ const newHtml = `<!DOCTYPE html>
             <!-- Dynamic Support Programs Cards Injected Here -->
           </div>
         </div>
+        </div>
 
-      </div>
+      
     </section>
   </main>
 
@@ -751,6 +789,39 @@ const newHtml = `<!DOCTYPE html>
     let leafletSupplyLines = [];
     let activeSupplyPolylines = [];
     let activeMidpointLabels = [];
+    let activeDossierTab = 'overview';
+
+    function switchDossierTab(tabKey) {
+      activeDossierTab = tabKey;
+      const tabs = ['overview', 'audit', 'support'];
+      
+      tabs.forEach(key => {
+        const contentEl = document.getElementById('dossier-tab-content-' + key);
+        const btnEl = document.getElementById('dossier-tab-btn-' + key);
+        if (contentEl) {
+          contentEl.classList.toggle('hidden', key !== tabKey);
+        }
+        if (btnEl) {
+          if (key === tabKey) {
+            btnEl.className = 'flex-1 py-2.5 px-3 text-xs font-extrabold rounded-lg bg-white text-blue-900 shadow-xs border border-slate-200/80 transition flex items-center justify-center gap-2 cursor-pointer';
+          } else {
+            btnEl.className = 'flex-1 py-2.5 px-3 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-2 cursor-pointer';
+          }
+        }
+      });
+
+      if (tabKey === 'overview' && typeof leafletMapInstance !== 'undefined' && leafletMapInstance) {
+        setTimeout(() => {
+          leafletMapInstance.invalidateSize();
+          if (typeof updateMapSelection === 'function') updateMapSelection();
+        }, 80);
+      }
+
+      if (window.lucide && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    }
+
     let activeConnectionFilter = 'ALL'; // 'ALL', 'SUPPLIERS', 'BUYERS'
     let currentMapMode = 'corridor'; // 'corridor' or 'storefront'
     let currentApplicant = applicantsData[0];
@@ -1684,7 +1755,12 @@ const newHtml = `<!DOCTYPE html>
         renderDossier();
         renderUnderwriterQueue();
         updateMapSelection();
-        setTimeout(initCorridorMap, 150);
+        if (activeDossierTab === 'overview' && typeof leafletMapInstance !== 'undefined' && leafletMapInstance) {
+          setTimeout(() => {
+            leafletMapInstance.invalidateSize();
+            initCorridorMap();
+          }, 150);
+        }
       }
     }
 
