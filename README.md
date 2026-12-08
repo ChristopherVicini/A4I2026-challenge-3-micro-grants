@@ -586,6 +586,14 @@ and—particularly—**writing GQL**, which most people have never seen before t
 `/diff` shows pending changes before you accept them, `/permissions` controls what it can do on its
 own. Review before you accept.
 
+**Pre-packaged Team Skill: `civicgraph-advisor`**
+This repository includes a ready-to-test Antigravity skill in `.agents/skills/civicgraph-advisor/`.
+Team members using the Antigravity IDE or `agy` in Cloud Shell can test the agent workflow immediately:
+- Run verification: `python3 .agents/skills/civicgraph-advisor/scripts/verify_skill.py`
+- Run evaluation CLI: `python3 .agents/skills/civicgraph-advisor/scripts/evaluate.py --budget 50000`
+- Prompt Antigravity: *"Run the civicgraph-advisor skill on Central Market corridor with a $50,000 budget"*
+See [`agent/README.md`](agent/README.md) and [`.agents/skills/civicgraph-advisor/SKILL.md`](.agents/skills/civicgraph-advisor/SKILL.md).
+
 [Antigravity: getting started](https://antigravity.google/docs/getting-started)
 ·
 [IDE overview](https://antigravity.google/docs/ide/overview/)
