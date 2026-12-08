@@ -1,0 +1,4122 @@
+[
+  {
+    "supplier_id": "1251353-04-201",
+    "supplier_name": "Sams American Eatery",
+    "buyer_id": "1013800-12-141",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 282
+  },
+  {
+    "supplier_id": "0911744-65-001",
+    "supplier_name": "Starbucks Coffee #6937",
+    "buyer_id": "1013800-12-141",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 293
+  },
+  {
+    "supplier_id": "0046324-08-001",
+    "supplier_name": "Eurest Dining-Bank Of America",
+    "buyer_id": "1013800-12-141",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 333
+  },
+  {
+    "supplier_id": "1096064-08-161",
+    "supplier_name": "Dough",
+    "buyer_id": "1013800-12-141",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 333
+  },
+  {
+    "supplier_id": "1350475-01-241",
+    "supplier_name": "The Function",
+    "buyer_id": "1013800-12-141",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 346
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1054993-02-161",
+    "buyer_name": "5m Hearst",
+    "intensity": 0.0522,
+    "metres": 190
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1054993-02-161",
+    "buyer_name": "5m Hearst",
+    "intensity": 0.0522,
+    "metres": 208
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1054993-02-161",
+    "buyer_name": "5m Hearst",
+    "intensity": 0.0522,
+    "metres": 276
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1054993-02-161",
+    "buyer_name": "5m Hearst",
+    "intensity": 0.0522,
+    "metres": 454
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1054993-02-161",
+    "buyer_name": "5m Hearst",
+    "intensity": 0.0522,
+    "metres": 650
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1397018-08-251",
+    "buyer_name": "The Ballroom",
+    "intensity": 0.0635,
+    "metres": 168
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1397018-08-251",
+    "buyer_name": "The Ballroom",
+    "intensity": 0.0635,
+    "metres": 253
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1397018-08-251",
+    "buyer_name": "The Ballroom",
+    "intensity": 0.0635,
+    "metres": 253
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1397018-08-251",
+    "buyer_name": "The Ballroom",
+    "intensity": 0.0635,
+    "metres": 263
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1397018-08-251",
+    "buyer_name": "The Ballroom",
+    "intensity": 0.0635,
+    "metres": 263
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0046324-08-001",
+    "buyer_name": "Eurest Dining-Bank Of America",
+    "intensity": 0.0961,
+    "metres": 191
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0046324-08-001",
+    "buyer_name": "Eurest Dining-Bank Of America",
+    "intensity": 0.0961,
+    "metres": 488
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "0046324-08-001",
+    "buyer_name": "Eurest Dining-Bank Of America",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "0046324-08-001",
+    "buyer_name": "Eurest Dining-Bank Of America",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "0046324-08-001",
+    "buyer_name": "Eurest Dining-Bank Of America",
+    "intensity": 0.0316,
+    "metres": 59
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1293880-12-211",
+    "buyer_name": "Baart Programs Market Street",
+    "intensity": 0.0256,
+    "metres": 130
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1293880-12-211",
+    "buyer_name": "Baart Programs Market Street",
+    "intensity": 0.0256,
+    "metres": 166
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1293880-12-211",
+    "buyer_name": "Baart Programs Market Street",
+    "intensity": 0.0256,
+    "metres": 231
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1293880-12-211",
+    "buyer_name": "Baart Programs Market Street",
+    "intensity": 0.0256,
+    "metres": 246
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1293880-12-211",
+    "buyer_name": "Baart Programs Market Street",
+    "intensity": 0.0256,
+    "metres": 341
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1388267-05-251",
+    "buyer_name": "Eviction Defense Collaborative",
+    "intensity": 0.0286,
+    "metres": 28
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1388267-05-251",
+    "buyer_name": "Eviction Defense Collaborative",
+    "intensity": 0.0286,
+    "metres": 128
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1388267-05-251",
+    "buyer_name": "Eviction Defense Collaborative",
+    "intensity": 0.0286,
+    "metres": 136
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1388267-05-251",
+    "buyer_name": "Eviction Defense Collaborative",
+    "intensity": 0.0286,
+    "metres": 292
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1388267-05-251",
+    "buyer_name": "Eviction Defense Collaborative",
+    "intensity": 0.0286,
+    "metres": 502
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "0940334-04-001",
+    "buyer_name": "Alonzo King Lines Ballet Sch",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "0940334-04-001",
+    "buyer_name": "Alonzo King Lines Ballet Sch",
+    "intensity": 0.1291,
+    "metres": 472
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0940334-04-001",
+    "buyer_name": "Alonzo King Lines Ballet Sch",
+    "intensity": 0.0428,
+    "metres": 113
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0940334-04-001",
+    "buyer_name": "Alonzo King Lines Ballet Sch",
+    "intensity": 0.0428,
+    "metres": 180
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0940334-04-001",
+    "buyer_name": "Alonzo King Lines Ballet Sch",
+    "intensity": 0.0428,
+    "metres": 244
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1096064-08-161",
+    "buyer_name": "Dough",
+    "intensity": 0.0961,
+    "metres": 191
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1096064-08-161",
+    "buyer_name": "Dough",
+    "intensity": 0.0961,
+    "metres": 488
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1096064-08-161",
+    "buyer_name": "Dough",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1096064-08-161",
+    "buyer_name": "Dough",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1096064-08-161",
+    "buyer_name": "Dough",
+    "intensity": 0.0316,
+    "metres": 59
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1336966-07-231",
+    "buyer_name": "Bay Food Market",
+    "intensity": 0.038,
+    "metres": 19
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1336966-07-231",
+    "buyer_name": "Bay Food Market",
+    "intensity": 0.038,
+    "metres": 230
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1336966-07-231",
+    "buyer_name": "Bay Food Market",
+    "intensity": 0.038,
+    "metres": 252
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1336966-07-231",
+    "buyer_name": "Bay Food Market",
+    "intensity": 0.038,
+    "metres": 284
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1336966-07-231",
+    "buyer_name": "Bay Food Market",
+    "intensity": 0.038,
+    "metres": 307
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1010274-10-141",
+    "buyer_name": "Edith Witt Senior Community",
+    "intensity": 0.0591,
+    "metres": 120
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1010274-10-141",
+    "buyer_name": "Edith Witt Senior Community",
+    "intensity": 0.0591,
+    "metres": 318
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1010274-10-141",
+    "buyer_name": "Edith Witt Senior Community",
+    "intensity": 0.0281,
+    "metres": 54
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1010274-10-141",
+    "buyer_name": "Edith Witt Senior Community",
+    "intensity": 0.0281,
+    "metres": 189
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1010274-10-141",
+    "buyer_name": "Edith Witt Senior Community",
+    "intensity": 0.0281,
+    "metres": 189
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1435114-10-261",
+    "buyer_name": "Mi Cocina Cafe Con Leche",
+    "intensity": 0.0961,
+    "metres": 519
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1435114-10-261",
+    "buyer_name": "Mi Cocina Cafe Con Leche",
+    "intensity": 0.0961,
+    "metres": 917
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1435114-10-261",
+    "buyer_name": "Mi Cocina Cafe Con Leche",
+    "intensity": 0.0316,
+    "metres": 67
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1435114-10-261",
+    "buyer_name": "Mi Cocina Cafe Con Leche",
+    "intensity": 0.0316,
+    "metres": 141
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1435114-10-261",
+    "buyer_name": "Mi Cocina Cafe Con Leche",
+    "intensity": 0.0316,
+    "metres": 166
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1275590-04-211",
+    "buyer_name": "Point One Navigation Offices",
+    "intensity": 0.0593,
+    "metres": 304
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1275590-04-211",
+    "buyer_name": "Point One Navigation Offices",
+    "intensity": 0.0593,
+    "metres": 397
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1275590-04-211",
+    "buyer_name": "Point One Navigation Offices",
+    "intensity": 0.0593,
+    "metres": 417
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1275590-04-211",
+    "buyer_name": "Point One Navigation Offices",
+    "intensity": 0.0593,
+    "metres": 454
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1275590-04-211",
+    "buyer_name": "Point One Navigation Offices",
+    "intensity": 0.0593,
+    "metres": 517
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1080659-07-161",
+    "buyer_name": "Blick Art Materials LLC",
+    "intensity": 0.0701,
+    "metres": 29
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1080659-07-161",
+    "buyer_name": "Blick Art Materials LLC",
+    "intensity": 0.0701,
+    "metres": 94
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1080659-07-161",
+    "buyer_name": "Blick Art Materials LLC",
+    "intensity": 0.0701,
+    "metres": 97
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1080659-07-161",
+    "buyer_name": "Blick Art Materials LLC",
+    "intensity": 0.0701,
+    "metres": 240
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1080659-07-161",
+    "buyer_name": "Blick Art Materials LLC",
+    "intensity": 0.0701,
+    "metres": 492
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0056187-01-009",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 139
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "0056187-01-009",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 183
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "0056187-01-009",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 183
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0056187-01-009",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 187
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0056187-01-009",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 187
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1051330-01-161",
+    "buyer_name": "Pdm Group Inc",
+    "intensity": 0.0851,
+    "metres": 145
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1051330-01-161",
+    "buyer_name": "Pdm Group Inc",
+    "intensity": 0.0851,
+    "metres": 554
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1051330-01-161",
+    "buyer_name": "Pdm Group Inc",
+    "intensity": 0.0851,
+    "metres": 578
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1051330-01-161",
+    "buyer_name": "Pdm Group Inc",
+    "intensity": 0.0851,
+    "metres": 579
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1051330-01-161",
+    "buyer_name": "Pdm Group Inc",
+    "intensity": 0.0851,
+    "metres": 795
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1146487-05-171",
+    "buyer_name": "Exabyte Inc.",
+    "intensity": 0.0851,
+    "metres": 67
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1146487-05-171",
+    "buyer_name": "Exabyte Inc.",
+    "intensity": 0.0851,
+    "metres": 80
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1146487-05-171",
+    "buyer_name": "Exabyte Inc.",
+    "intensity": 0.0851,
+    "metres": 268
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1146487-05-171",
+    "buyer_name": "Exabyte Inc.",
+    "intensity": 0.0851,
+    "metres": 308
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1146487-05-171",
+    "buyer_name": "Exabyte Inc.",
+    "intensity": 0.0851,
+    "metres": 463
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "1361799-05-241",
+    "buyer_name": "200 Channels LLC",
+    "intensity": 0.1291,
+    "metres": 106
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "1361799-05-241",
+    "buyer_name": "200 Channels LLC",
+    "intensity": 0.1291,
+    "metres": 213
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1361799-05-241",
+    "buyer_name": "200 Channels LLC",
+    "intensity": 0.0428,
+    "metres": 90
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1361799-05-241",
+    "buyer_name": "200 Channels LLC",
+    "intensity": 0.0428,
+    "metres": 177
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1361799-05-241",
+    "buyer_name": "200 Channels LLC",
+    "intensity": 0.0428,
+    "metres": 218
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0457689-01-001",
+    "buyer_name": "Mercy Housing Ca 50 A Ca Lp",
+    "intensity": 0.0591,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0457689-01-001",
+    "buyer_name": "Mercy Housing Ca 50 A Ca Lp",
+    "intensity": 0.0591,
+    "metres": 400
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0457689-01-001",
+    "buyer_name": "Mercy Housing Ca 50 A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 136
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0457689-01-001",
+    "buyer_name": "Mercy Housing Ca 50 A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0457689-01-001",
+    "buyer_name": "Mercy Housing Ca 50 A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1285960-09-211",
+    "buyer_name": "Homebridge, Inc.",
+    "intensity": 0.0256,
+    "metres": 78
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1285960-09-211",
+    "buyer_name": "Homebridge, Inc.",
+    "intensity": 0.0256,
+    "metres": 133
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1285960-09-211",
+    "buyer_name": "Homebridge, Inc.",
+    "intensity": 0.0256,
+    "metres": 193
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1285960-09-211",
+    "buyer_name": "Homebridge, Inc.",
+    "intensity": 0.0256,
+    "metres": 256
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1285960-09-211",
+    "buyer_name": "Homebridge, Inc.",
+    "intensity": 0.0256,
+    "metres": 336
+  },
+  {
+    "supplier_id": "1251353-04-201",
+    "supplier_name": "Sams American Eatery",
+    "buyer_id": "1431389-09-261",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 282
+  },
+  {
+    "supplier_id": "0911744-65-001",
+    "supplier_name": "Starbucks Coffee #6937",
+    "buyer_id": "1431389-09-261",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 293
+  },
+  {
+    "supplier_id": "0046324-08-001",
+    "supplier_name": "Eurest Dining-Bank Of America",
+    "buyer_id": "1431389-09-261",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 333
+  },
+  {
+    "supplier_id": "1096064-08-161",
+    "supplier_name": "Dough",
+    "buyer_id": "1431389-09-261",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 333
+  },
+  {
+    "supplier_id": "1350475-01-241",
+    "supplier_name": "The Function",
+    "buyer_id": "1431389-09-261",
+    "buyer_name": "Soma Park Inn",
+    "intensity": 0.0356,
+    "metres": 346
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1175132-01-181",
+    "buyer_name": "Church Of God Outpost",
+    "intensity": 0.0505,
+    "metres": 190
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1175132-01-181",
+    "buyer_name": "Church Of God Outpost",
+    "intensity": 0.0505,
+    "metres": 269
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1175132-01-181",
+    "buyer_name": "Church Of God Outpost",
+    "intensity": 0.0505,
+    "metres": 314
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1175132-01-181",
+    "buyer_name": "Church Of God Outpost",
+    "intensity": 0.0505,
+    "metres": 318
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1175132-01-181",
+    "buyer_name": "Church Of God Outpost",
+    "intensity": 0.0505,
+    "metres": 422
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1323189-02-231",
+    "buyer_name": "Canteen",
+    "intensity": 0.0961,
+    "metres": 257
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1323189-02-231",
+    "buyer_name": "Canteen",
+    "intensity": 0.0961,
+    "metres": 634
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1323189-02-231",
+    "buyer_name": "Canteen",
+    "intensity": 0.0316,
+    "metres": 68
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1323189-02-231",
+    "buyer_name": "Canteen",
+    "intensity": 0.0316,
+    "metres": 211
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1323189-02-231",
+    "buyer_name": "Canteen",
+    "intensity": 0.0316,
+    "metres": 270
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1350475-01-241",
+    "buyer_name": "The Function",
+    "intensity": 0.0961,
+    "metres": 222
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1350475-01-241",
+    "buyer_name": "The Function",
+    "intensity": 0.0961,
+    "metres": 457
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1350475-01-241",
+    "buyer_name": "The Function",
+    "intensity": 0.0316,
+    "metres": 36
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1350475-01-241",
+    "buyer_name": "The Function",
+    "intensity": 0.0316,
+    "metres": 55
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1350475-01-241",
+    "buyer_name": "The Function",
+    "intensity": 0.0316,
+    "metres": 55
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1366016-07-241",
+    "buyer_name": "Nom Tl Community Benefit Corp",
+    "intensity": 0.0505,
+    "metres": 155
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1366016-07-241",
+    "buyer_name": "Nom Tl Community Benefit Corp",
+    "intensity": 0.0505,
+    "metres": 197
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1366016-07-241",
+    "buyer_name": "Nom Tl Community Benefit Corp",
+    "intensity": 0.0505,
+    "metres": 252
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1366016-07-241",
+    "buyer_name": "Nom Tl Community Benefit Corp",
+    "intensity": 0.0505,
+    "metres": 257
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1366016-07-241",
+    "buyer_name": "Nom Tl Community Benefit Corp",
+    "intensity": 0.0505,
+    "metres": 524
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1134857-02-171",
+    "buyer_name": "Homerun Iq",
+    "intensity": 0.0851,
+    "metres": 67
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1134857-02-171",
+    "buyer_name": "Homerun Iq",
+    "intensity": 0.0851,
+    "metres": 307
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1134857-02-171",
+    "buyer_name": "Homerun Iq",
+    "intensity": 0.0851,
+    "metres": 487
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1134857-02-171",
+    "buyer_name": "Homerun Iq",
+    "intensity": 0.0851,
+    "metres": 487
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1134857-02-171",
+    "buyer_name": "Homerun Iq",
+    "intensity": 0.0851,
+    "metres": 506
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1273032-03-211",
+    "buyer_name": "6th Street Gift & More",
+    "intensity": 0.038,
+    "metres": 139
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1273032-03-211",
+    "buyer_name": "6th Street Gift & More",
+    "intensity": 0.038,
+    "metres": 229
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1273032-03-211",
+    "buyer_name": "6th Street Gift & More",
+    "intensity": 0.038,
+    "metres": 261
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1273032-03-211",
+    "buyer_name": "6th Street Gift & More",
+    "intensity": 0.038,
+    "metres": 317
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1273032-03-211",
+    "buyer_name": "6th Street Gift & More",
+    "intensity": 0.038,
+    "metres": 462
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1126947-11-161",
+    "buyer_name": "Pro Park America West LLC",
+    "intensity": 0.0505,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1126947-11-161",
+    "buyer_name": "Pro Park America West LLC",
+    "intensity": 0.0505,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1126947-11-161",
+    "buyer_name": "Pro Park America West LLC",
+    "intensity": 0.0505,
+    "metres": 59
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1126947-11-161",
+    "buyer_name": "Pro Park America West LLC",
+    "intensity": 0.0505,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1126947-11-161",
+    "buyer_name": "Pro Park America West LLC",
+    "intensity": 0.0505,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1323189-02-231",
+    "supplier_name": "Canteen",
+    "buyer_id": "1146947-05-171",
+    "buyer_name": "San Francisco Proper Hotel",
+    "intensity": 0.0356,
+    "metres": 75
+  },
+  {
+    "supplier_id": "0484401-01-001",
+    "supplier_name": "Tulan Vietnamese Restaurant",
+    "buyer_id": "1146947-05-171",
+    "buyer_name": "San Francisco Proper Hotel",
+    "intensity": 0.0356,
+    "metres": 228
+  },
+  {
+    "supplier_id": "1435114-10-261",
+    "supplier_name": "Mi Cocina Cafe Con Leche",
+    "buyer_id": "1146947-05-171",
+    "buyer_name": "San Francisco Proper Hotel",
+    "intensity": 0.0356,
+    "metres": 260
+  },
+  {
+    "supplier_id": "0478180-01-001",
+    "supplier_name": "Miss Saigon LLC",
+    "buyer_id": "1146947-05-171",
+    "buyer_name": "San Francisco Proper Hotel",
+    "intensity": 0.0356,
+    "metres": 326
+  },
+  {
+    "supplier_id": "1352668-02-241",
+    "supplier_name": "Supremo Pizza Inc",
+    "buyer_id": "1146947-05-171",
+    "buyer_name": "San Francisco Proper Hotel",
+    "intensity": 0.0356,
+    "metres": 334
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0056187-01-007",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 161
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "0056187-01-007",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 195
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "0056187-01-007",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 195
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0056187-01-007",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 213
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0056187-01-007",
+    "buyer_name": "Catholic Charities Cyo",
+    "intensity": 0.0505,
+    "metres": 213
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0325046-02-001",
+    "buyer_name": "Dz & Y Barber Shop",
+    "intensity": 0.0505,
+    "metres": 70
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0325046-02-001",
+    "buyer_name": "Dz & Y Barber Shop",
+    "intensity": 0.0505,
+    "metres": 94
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0325046-02-001",
+    "buyer_name": "Dz & Y Barber Shop",
+    "intensity": 0.0505,
+    "metres": 173
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "0325046-02-001",
+    "buyer_name": "Dz & Y Barber Shop",
+    "intensity": 0.0505,
+    "metres": 179
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0325046-02-001",
+    "buyer_name": "Dz & Y Barber Shop",
+    "intensity": 0.0505,
+    "metres": 406
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1343767-09-231",
+    "buyer_name": "Healthright 360",
+    "intensity": 0.0256,
+    "metres": 42
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1343767-09-231",
+    "buyer_name": "Healthright 360",
+    "intensity": 0.0256,
+    "metres": 135
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1343767-09-231",
+    "buyer_name": "Healthright 360",
+    "intensity": 0.0256,
+    "metres": 171
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1343767-09-231",
+    "buyer_name": "Healthright 360",
+    "intensity": 0.0256,
+    "metres": 268
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1343767-09-231",
+    "buyer_name": "Healthright 360",
+    "intensity": 0.0256,
+    "metres": 466
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1396105-08-251",
+    "buyer_name": "Habibi Market",
+    "intensity": 0.038,
+    "metres": 50
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1396105-08-251",
+    "buyer_name": "Habibi Market",
+    "intensity": 0.038,
+    "metres": 114
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1396105-08-251",
+    "buyer_name": "Habibi Market",
+    "intensity": 0.038,
+    "metres": 165
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1396105-08-251",
+    "buyer_name": "Habibi Market",
+    "intensity": 0.038,
+    "metres": 171
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1396105-08-251",
+    "buyer_name": "Habibi Market",
+    "intensity": 0.038,
+    "metres": 414
+  },
+  {
+    "supplier_id": "1352668-02-241",
+    "supplier_name": "Supremo Pizza Inc",
+    "buyer_id": "0436160-01-001",
+    "buyer_name": "Oak Tree Hotel",
+    "intensity": 0.0356,
+    "metres": 75
+  },
+  {
+    "supplier_id": "1278937-05-211",
+    "supplier_name": "The Bite",
+    "buyer_id": "0436160-01-001",
+    "buyer_name": "Oak Tree Hotel",
+    "intensity": 0.0356,
+    "metres": 76
+  },
+  {
+    "supplier_id": "0484401-01-001",
+    "supplier_name": "Tulan Vietnamese Restaurant",
+    "buyer_id": "0436160-01-001",
+    "buyer_name": "Oak Tree Hotel",
+    "intensity": 0.0356,
+    "metres": 78
+  },
+  {
+    "supplier_id": "1203637-10-181",
+    "supplier_name": "The Pawn Shop",
+    "buyer_id": "0436160-01-001",
+    "buyer_name": "Oak Tree Hotel",
+    "intensity": 0.0356,
+    "metres": 116
+  },
+  {
+    "supplier_id": "1435114-10-261",
+    "supplier_name": "Mi Cocina Cafe Con Leche",
+    "buyer_id": "0436160-01-001",
+    "buyer_name": "Oak Tree Hotel",
+    "intensity": 0.0356,
+    "metres": 119
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "0171246-01-001",
+    "buyer_name": "Mata Kathy Ballet",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "0171246-01-001",
+    "buyer_name": "Mata Kathy Ballet",
+    "intensity": 0.1291,
+    "metres": 472
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0171246-01-001",
+    "buyer_name": "Mata Kathy Ballet",
+    "intensity": 0.0428,
+    "metres": 113
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0171246-01-001",
+    "buyer_name": "Mata Kathy Ballet",
+    "intensity": 0.0428,
+    "metres": 180
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0171246-01-001",
+    "buyer_name": "Mata Kathy Ballet",
+    "intensity": 0.0428,
+    "metres": 244
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0466886-01-001",
+    "buyer_name": "Mercy Housing Ca Xliv Ca Lp",
+    "intensity": 0.0591,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0466886-01-001",
+    "buyer_name": "Mercy Housing Ca Xliv Ca Lp",
+    "intensity": 0.0591,
+    "metres": 400
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0466886-01-001",
+    "buyer_name": "Mercy Housing Ca Xliv Ca Lp",
+    "intensity": 0.0281,
+    "metres": 136
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0466886-01-001",
+    "buyer_name": "Mercy Housing Ca Xliv Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0466886-01-001",
+    "buyer_name": "Mercy Housing Ca Xliv Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1386247-04-251",
+    "buyer_name": "North Beach Parking Services, Inc",
+    "intensity": 0.0505,
+    "metres": 73
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1386247-04-251",
+    "buyer_name": "North Beach Parking Services, Inc",
+    "intensity": 0.0505,
+    "metres": 229
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1386247-04-251",
+    "buyer_name": "North Beach Parking Services, Inc",
+    "intensity": 0.0505,
+    "metres": 253
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1386247-04-251",
+    "buyer_name": "North Beach Parking Services, Inc",
+    "intensity": 0.0505,
+    "metres": 258
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1386247-04-251",
+    "buyer_name": "North Beach Parking Services, Inc",
+    "intensity": 0.0505,
+    "metres": 258
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1046949-12-151",
+    "buyer_name": "Tax Credit Asset Management LLC",
+    "intensity": 0.0593,
+    "metres": 129
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1046949-12-151",
+    "buyer_name": "Tax Credit Asset Management LLC",
+    "intensity": 0.0593,
+    "metres": 129
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1046949-12-151",
+    "buyer_name": "Tax Credit Asset Management LLC",
+    "intensity": 0.0593,
+    "metres": 140
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1046949-12-151",
+    "buyer_name": "Tax Credit Asset Management LLC",
+    "intensity": 0.0593,
+    "metres": 272
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1046949-12-151",
+    "buyer_name": "Tax Credit Asset Management LLC",
+    "intensity": 0.0593,
+    "metres": 272
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1366550-07-241",
+    "buyer_name": "Civic Center Cafe & Deli",
+    "intensity": 0.038,
+    "metres": 176
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1366550-07-241",
+    "buyer_name": "Civic Center Cafe & Deli",
+    "intensity": 0.038,
+    "metres": 243
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1366550-07-241",
+    "buyer_name": "Civic Center Cafe & Deli",
+    "intensity": 0.038,
+    "metres": 243
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1366550-07-241",
+    "buyer_name": "Civic Center Cafe & Deli",
+    "intensity": 0.038,
+    "metres": 274
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1366550-07-241",
+    "buyer_name": "Civic Center Cafe & Deli",
+    "intensity": 0.038,
+    "metres": 300
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1390395-05-251",
+    "buyer_name": "Oasis For Girls",
+    "intensity": 0.0505,
+    "metres": 199
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1390395-05-251",
+    "buyer_name": "Oasis For Girls",
+    "intensity": 0.0505,
+    "metres": 258
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1390395-05-251",
+    "buyer_name": "Oasis For Girls",
+    "intensity": 0.0505,
+    "metres": 259
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1390395-05-251",
+    "buyer_name": "Oasis For Girls",
+    "intensity": 0.0505,
+    "metres": 282
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1390395-05-251",
+    "buyer_name": "Oasis For Girls",
+    "intensity": 0.0505,
+    "metres": 287
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1402972-10-251",
+    "buyer_name": "Felton Institute",
+    "intensity": 0.0591,
+    "metres": 41
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1402972-10-251",
+    "buyer_name": "Felton Institute",
+    "intensity": 0.0591,
+    "metres": 459
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1402972-10-251",
+    "buyer_name": "Felton Institute",
+    "intensity": 0.0281,
+    "metres": 199
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1402972-10-251",
+    "buyer_name": "Felton Institute",
+    "intensity": 0.0281,
+    "metres": 258
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1402972-10-251",
+    "buyer_name": "Felton Institute",
+    "intensity": 0.0281,
+    "metres": 259
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0431981-01-002",
+    "buyer_name": "54 Mint-Winebar",
+    "intensity": 0.0961,
+    "metres": 697
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0431981-01-002",
+    "buyer_name": "54 Mint-Winebar",
+    "intensity": 0.0961,
+    "metres": 1059
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "0431981-01-002",
+    "buyer_name": "54 Mint-Winebar",
+    "intensity": 0.0316,
+    "metres": 76
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0431981-01-002",
+    "buyer_name": "54 Mint-Winebar",
+    "intensity": 0.0316,
+    "metres": 125
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0431981-01-002",
+    "buyer_name": "54 Mint-Winebar",
+    "intensity": 0.0316,
+    "metres": 171
+  },
+  {
+    "supplier_id": "1361799-05-241",
+    "supplier_name": "200 Channels LLC",
+    "buyer_id": "0452708-02-001",
+    "buyer_name": "Intl Art Museum Of America",
+    "intensity": 0.1291,
+    "metres": 213
+  },
+  {
+    "supplier_id": "0940334-04-001",
+    "supplier_name": "Alonzo King Lines Ballet Sch",
+    "buyer_id": "0452708-02-001",
+    "buyer_name": "Intl Art Museum Of America",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "0171246-01-001",
+    "supplier_name": "Mata Kathy Ballet",
+    "buyer_id": "0452708-02-001",
+    "buyer_name": "Intl Art Museum Of America",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "0940334-05-001",
+    "supplier_name": "Lines Contemporary Ballet",
+    "buyer_id": "0452708-02-001",
+    "buyer_name": "Intl Art Museum Of America",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "1404375-11-251",
+    "supplier_name": "Roar Shack",
+    "buyer_id": "0452708-02-001",
+    "buyer_name": "Intl Art Museum Of America",
+    "intensity": 0.1291,
+    "metres": 233
+  },
+  {
+    "supplier_id": "1024600-04-151",
+    "supplier_name": "Chico's Pizza",
+    "buyer_id": "1345683-10-231",
+    "buyer_name": "San Francisco Health Care",
+    "intensity": 0.0349,
+    "metres": 85
+  },
+  {
+    "supplier_id": "1211187-01-191",
+    "supplier_name": "Binis Kitchen LLC",
+    "buyer_id": "1345683-10-231",
+    "buyer_name": "San Francisco Health Care",
+    "intensity": 0.0349,
+    "metres": 94
+  },
+  {
+    "supplier_id": "0478180-01-001",
+    "supplier_name": "Miss Saigon LLC",
+    "buyer_id": "1345683-10-231",
+    "buyer_name": "San Francisco Health Care",
+    "intensity": 0.0349,
+    "metres": 97
+  },
+  {
+    "supplier_id": "0461909-01-001",
+    "supplier_name": "Monarch",
+    "buyer_id": "1345683-10-231",
+    "buyer_name": "San Francisco Health Care",
+    "intensity": 0.0349,
+    "metres": 100
+  },
+  {
+    "supplier_id": "1203637-10-181",
+    "supplier_name": "The Pawn Shop",
+    "buyer_id": "1345683-10-231",
+    "buyer_name": "San Francisco Health Care",
+    "intensity": 0.0349,
+    "metres": 111
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1234518-09-191",
+    "buyer_name": "Environmental & Construction Solutions",
+    "intensity": 0.0851,
+    "metres": 211
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1234518-09-191",
+    "buyer_name": "Environmental & Construction Solutions",
+    "intensity": 0.0851,
+    "metres": 266
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1234518-09-191",
+    "buyer_name": "Environmental & Construction Solutions",
+    "intensity": 0.0851,
+    "metres": 268
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1234518-09-191",
+    "buyer_name": "Environmental & Construction Solutions",
+    "intensity": 0.0851,
+    "metres": 334
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1234518-09-191",
+    "buyer_name": "Environmental & Construction Solutions",
+    "intensity": 0.0851,
+    "metres": 537
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0469782-01-001",
+    "buyer_name": "Arista Networks Inc",
+    "intensity": 0.0208,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0469782-01-001",
+    "buyer_name": "Arista Networks Inc",
+    "intensity": 0.0208,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "0469782-01-001",
+    "buyer_name": "Arista Networks Inc",
+    "intensity": 0.0208,
+    "metres": 142
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "0469782-01-001",
+    "buyer_name": "Arista Networks Inc",
+    "intensity": 0.0208,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "0469782-01-001",
+    "buyer_name": "Arista Networks Inc",
+    "intensity": 0.0208,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1380319-02-251",
+    "buyer_name": "Cleva Payments, Inc.",
+    "intensity": 0.0851,
+    "metres": 123
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1380319-02-251",
+    "buyer_name": "Cleva Payments, Inc.",
+    "intensity": 0.0851,
+    "metres": 130
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1380319-02-251",
+    "buyer_name": "Cleva Payments, Inc.",
+    "intensity": 0.0851,
+    "metres": 334
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1380319-02-251",
+    "buyer_name": "Cleva Payments, Inc.",
+    "intensity": 0.0851,
+    "metres": 584
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1380319-02-251",
+    "buyer_name": "Cleva Payments, Inc.",
+    "intensity": 0.0851,
+    "metres": 623
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1079443-06-161",
+    "buyer_name": "S.F. Friends Meeting, Inc.",
+    "intensity": 0.0505,
+    "metres": 42
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1079443-06-161",
+    "buyer_name": "S.F. Friends Meeting, Inc.",
+    "intensity": 0.0505,
+    "metres": 221
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1079443-06-161",
+    "buyer_name": "S.F. Friends Meeting, Inc.",
+    "intensity": 0.0505,
+    "metres": 221
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1079443-06-161",
+    "buyer_name": "S.F. Friends Meeting, Inc.",
+    "intensity": 0.0505,
+    "metres": 265
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1079443-06-161",
+    "buyer_name": "S.F. Friends Meeting, Inc.",
+    "intensity": 0.0505,
+    "metres": 288
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0461909-01-001",
+    "buyer_name": "Monarch",
+    "intensity": 0.0961,
+    "metres": 586
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0461909-01-001",
+    "buyer_name": "Monarch",
+    "intensity": 0.0961,
+    "metres": 900
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0461909-01-001",
+    "buyer_name": "Monarch",
+    "intensity": 0.0316,
+    "metres": 90
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0461909-01-001",
+    "buyer_name": "Monarch",
+    "intensity": 0.0316,
+    "metres": 177
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "0461909-01-001",
+    "buyer_name": "Monarch",
+    "intensity": 0.0316,
+    "metres": 218
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1438372-11-261",
+    "buyer_name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "intensity": 0.0256,
+    "metres": 158
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1438372-11-261",
+    "buyer_name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "intensity": 0.0256,
+    "metres": 158
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1438372-11-261",
+    "buyer_name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "intensity": 0.0256,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1438372-11-261",
+    "buyer_name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "intensity": 0.0256,
+    "metres": 250
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1438372-11-261",
+    "buyer_name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "intensity": 0.0256,
+    "metres": 250
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1051477-01-161",
+    "buyer_name": "Cumaica Coffee",
+    "intensity": 0.208,
+    "metres": 436
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1051477-01-161",
+    "buyer_name": "Cumaica Coffee",
+    "intensity": 0.0123,
+    "metres": 172
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1051477-01-161",
+    "buyer_name": "Cumaica Coffee",
+    "intensity": 0.0123,
+    "metres": 191
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1051477-01-161",
+    "buyer_name": "Cumaica Coffee",
+    "intensity": 0.0123,
+    "metres": 191
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1051477-01-161",
+    "buyer_name": "Cumaica Coffee",
+    "intensity": 0.0123,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1389564-05-251",
+    "buyer_name": "Fathers To Founders",
+    "intensity": 0.0591,
+    "metres": 374
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1389564-05-251",
+    "buyer_name": "Fathers To Founders",
+    "intensity": 0.0591,
+    "metres": 753
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1389564-05-251",
+    "buyer_name": "Fathers To Founders",
+    "intensity": 0.0281,
+    "metres": 54
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1389564-05-251",
+    "buyer_name": "Fathers To Founders",
+    "intensity": 0.0281,
+    "metres": 157
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1389564-05-251",
+    "buyer_name": "Fathers To Founders",
+    "intensity": 0.0281,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1319883-12-221",
+    "buyer_name": "Shake Technologies",
+    "intensity": 0.0593,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1319883-12-221",
+    "buyer_name": "Shake Technologies",
+    "intensity": 0.0593,
+    "metres": 59
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1319883-12-221",
+    "buyer_name": "Shake Technologies",
+    "intensity": 0.0593,
+    "metres": 59
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1319883-12-221",
+    "buyer_name": "Shake Technologies",
+    "intensity": 0.0593,
+    "metres": 142
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1319883-12-221",
+    "buyer_name": "Shake Technologies",
+    "intensity": 0.0593,
+    "metres": 142
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1384442-03-251",
+    "buyer_name": "Easesf",
+    "intensity": 0.0701,
+    "metres": 152
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1384442-03-251",
+    "buyer_name": "Easesf",
+    "intensity": 0.0701,
+    "metres": 266
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1384442-03-251",
+    "buyer_name": "Easesf",
+    "intensity": 0.0701,
+    "metres": 266
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1384442-03-251",
+    "buyer_name": "Easesf",
+    "intensity": 0.0701,
+    "metres": 269
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1384442-03-251",
+    "buyer_name": "Easesf",
+    "intensity": 0.0701,
+    "metres": 269
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0418441-01-001",
+    "buyer_name": "San Francisco Gyrotonic",
+    "intensity": 0.0635,
+    "metres": 113
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0418441-01-001",
+    "buyer_name": "San Francisco Gyrotonic",
+    "intensity": 0.0635,
+    "metres": 180
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0418441-01-001",
+    "buyer_name": "San Francisco Gyrotonic",
+    "intensity": 0.0635,
+    "metres": 244
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "0418441-01-001",
+    "buyer_name": "San Francisco Gyrotonic",
+    "intensity": 0.0635,
+    "metres": 260
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0418441-01-001",
+    "buyer_name": "San Francisco Gyrotonic",
+    "intensity": 0.0635,
+    "metres": 324
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1251353-04-201",
+    "buyer_name": "Sams American Eatery",
+    "intensity": 0.0961,
+    "metres": 123
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1251353-04-201",
+    "buyer_name": "Sams American Eatery",
+    "intensity": 0.0961,
+    "metres": 333
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1251353-04-201",
+    "buyer_name": "Sams American Eatery",
+    "intensity": 0.0316,
+    "metres": 170
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1251353-04-201",
+    "buyer_name": "Sams American Eatery",
+    "intensity": 0.0316,
+    "metres": 227
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1251353-04-201",
+    "buyer_name": "Sams American Eatery",
+    "intensity": 0.0316,
+    "metres": 227
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "1030448-06-151",
+    "buyer_name": "Fact/SF",
+    "intensity": 0.1291,
+    "metres": 721
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "1030448-06-151",
+    "buyer_name": "Fact/SF",
+    "intensity": 0.1291,
+    "metres": 908
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1030448-06-151",
+    "buyer_name": "Fact/SF",
+    "intensity": 0.0428,
+    "metres": 91
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1030448-06-151",
+    "buyer_name": "Fact/SF",
+    "intensity": 0.0428,
+    "metres": 221
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1030448-06-151",
+    "buyer_name": "Fact/SF",
+    "intensity": 0.0428,
+    "metres": 221
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1015823-01-151",
+    "buyer_name": "Ch Parking LLC",
+    "intensity": 0.0505,
+    "metres": 91
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1015823-01-151",
+    "buyer_name": "Ch Parking LLC",
+    "intensity": 0.0505,
+    "metres": 91
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1015823-01-151",
+    "buyer_name": "Ch Parking LLC",
+    "intensity": 0.0505,
+    "metres": 125
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1015823-01-151",
+    "buyer_name": "Ch Parking LLC",
+    "intensity": 0.0505,
+    "metres": 125
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1015823-01-151",
+    "buyer_name": "Ch Parking LLC",
+    "intensity": 0.0505,
+    "metres": 138
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1373358-10-241",
+    "buyer_name": "C & Y Garment",
+    "intensity": 0.0233,
+    "metres": 649
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1373358-10-241",
+    "buyer_name": "C & Y Garment",
+    "intensity": 0.0233,
+    "metres": 993
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1373358-10-241",
+    "buyer_name": "C & Y Garment",
+    "intensity": 0.0091,
+    "metres": 62
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1373358-10-241",
+    "buyer_name": "C & Y Garment",
+    "intensity": 0.0091,
+    "metres": 122
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1373358-10-241",
+    "buyer_name": "C & Y Garment",
+    "intensity": 0.0091,
+    "metres": 149
+  },
+  {
+    "supplier_id": "1361799-05-241",
+    "supplier_name": "200 Channels LLC",
+    "buyer_id": "1013659-12-141",
+    "buyer_name": "Ava Victoria",
+    "intensity": 0.1291,
+    "metres": 106
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "1013659-12-141",
+    "buyer_name": "Ava Victoria",
+    "intensity": 0.1291,
+    "metres": 284
+  },
+  {
+    "supplier_id": "1404375-11-251",
+    "supplier_name": "Roar Shack",
+    "buyer_id": "1013659-12-141",
+    "buyer_name": "Ava Victoria",
+    "intensity": 0.1291,
+    "metres": 462
+  },
+  {
+    "supplier_id": "0940334-04-001",
+    "supplier_name": "Alonzo King Lines Ballet Sch",
+    "buyer_id": "1013659-12-141",
+    "buyer_name": "Ava Victoria",
+    "intensity": 0.1291,
+    "metres": 472
+  },
+  {
+    "supplier_id": "0171246-01-001",
+    "supplier_name": "Mata Kathy Ballet",
+    "buyer_id": "1013659-12-141",
+    "buyer_name": "Ava Victoria",
+    "intensity": 0.1291,
+    "metres": 472
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1381713-02-251",
+    "buyer_name": "United Sf Parking, Inc.",
+    "intensity": 0.0505,
+    "metres": 170
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1381713-02-251",
+    "buyer_name": "United Sf Parking, Inc.",
+    "intensity": 0.0505,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1381713-02-251",
+    "buyer_name": "United Sf Parking, Inc.",
+    "intensity": 0.0505,
+    "metres": 220
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1381713-02-251",
+    "buyer_name": "United Sf Parking, Inc.",
+    "intensity": 0.0505,
+    "metres": 298
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1381713-02-251",
+    "buyer_name": "United Sf Parking, Inc.",
+    "intensity": 0.0505,
+    "metres": 347
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1088753-08-161",
+    "buyer_name": "Sour Flour",
+    "intensity": 0.208,
+    "metres": 436
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1088753-08-161",
+    "buyer_name": "Sour Flour",
+    "intensity": 0.0123,
+    "metres": 227
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1088753-08-161",
+    "buyer_name": "Sour Flour",
+    "intensity": 0.0123,
+    "metres": 265
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1088753-08-161",
+    "buyer_name": "Sour Flour",
+    "intensity": 0.0123,
+    "metres": 279
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1088753-08-161",
+    "buyer_name": "Sour Flour",
+    "intensity": 0.0123,
+    "metres": 282
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1305446-05-221",
+    "buyer_name": "Ava 55 Ninth",
+    "intensity": 0.0851,
+    "metres": 187
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1305446-05-221",
+    "buyer_name": "Ava 55 Ninth",
+    "intensity": 0.0851,
+    "metres": 285
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1305446-05-221",
+    "buyer_name": "Ava 55 Ninth",
+    "intensity": 0.0851,
+    "metres": 307
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1305446-05-221",
+    "buyer_name": "Ava 55 Ninth",
+    "intensity": 0.0851,
+    "metres": 308
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1305446-05-221",
+    "buyer_name": "Ava 55 Ninth",
+    "intensity": 0.0851,
+    "metres": 537
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1323178-02-231",
+    "buyer_name": "Foodworks",
+    "intensity": 0.0961,
+    "metres": 774
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1323178-02-231",
+    "buyer_name": "Foodworks",
+    "intensity": 0.0961,
+    "metres": 1101
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1323178-02-231",
+    "buyer_name": "Foodworks",
+    "intensity": 0.0316,
+    "metres": 190
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1323178-02-231",
+    "buyer_name": "Foodworks",
+    "intensity": 0.0316,
+    "metres": 208
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1323178-02-231",
+    "buyer_name": "Foodworks",
+    "intensity": 0.0316,
+    "metres": 276
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1259050-09-201",
+    "buyer_name": "Rashi Kesarwani",
+    "intensity": 0.0851,
+    "metres": 0
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1259050-09-201",
+    "buyer_name": "Rashi Kesarwani",
+    "intensity": 0.0851,
+    "metres": 466
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1259050-09-201",
+    "buyer_name": "Rashi Kesarwani",
+    "intensity": 0.0851,
+    "metres": 475
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1259050-09-201",
+    "buyer_name": "Rashi Kesarwani",
+    "intensity": 0.0851,
+    "metres": 487
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1259050-09-201",
+    "buyer_name": "Rashi Kesarwani",
+    "intensity": 0.0851,
+    "metres": 666
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1215871-03-191",
+    "buyer_name": "Mercy Housing California 82, L.P.",
+    "intensity": 0.0591,
+    "metres": 168
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1215871-03-191",
+    "buyer_name": "Mercy Housing California 82, L.P.",
+    "intensity": 0.0591,
+    "metres": 309
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1215871-03-191",
+    "buyer_name": "Mercy Housing California 82, L.P.",
+    "intensity": 0.0281,
+    "metres": 158
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1215871-03-191",
+    "buyer_name": "Mercy Housing California 82, L.P.",
+    "intensity": 0.0281,
+    "metres": 183
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1215871-03-191",
+    "buyer_name": "Mercy Housing California 82, L.P.",
+    "intensity": 0.0281,
+    "metres": 183
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0478180-01-001",
+    "buyer_name": "Miss Saigon LLC",
+    "intensity": 0.0961,
+    "metres": 540
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0478180-01-001",
+    "buyer_name": "Miss Saigon LLC",
+    "intensity": 0.0961,
+    "metres": 852
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0478180-01-001",
+    "buyer_name": "Miss Saigon LLC",
+    "intensity": 0.0316,
+    "metres": 111
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0478180-01-001",
+    "buyer_name": "Miss Saigon LLC",
+    "intensity": 0.0316,
+    "metres": 175
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0478180-01-001",
+    "buyer_name": "Miss Saigon LLC",
+    "intensity": 0.0316,
+    "metres": 237
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1211187-01-191",
+    "buyer_name": "Binis Kitchen LLC",
+    "intensity": 0.0961,
+    "metres": 657
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1211187-01-191",
+    "buyer_name": "Binis Kitchen LLC",
+    "intensity": 0.0961,
+    "metres": 888
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1211187-01-191",
+    "buyer_name": "Binis Kitchen LLC",
+    "intensity": 0.0316,
+    "metres": 275
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1211187-01-191",
+    "buyer_name": "Binis Kitchen LLC",
+    "intensity": 0.0316,
+    "metres": 361
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1211187-01-191",
+    "buyer_name": "Binis Kitchen LLC",
+    "intensity": 0.0316,
+    "metres": 397
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0911744-65-001",
+    "buyer_name": "Starbucks Coffee #6937",
+    "intensity": 0.0961,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0911744-65-001",
+    "buyer_name": "Starbucks Coffee #6937",
+    "intensity": 0.0961,
+    "metres": 350
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0911744-65-001",
+    "buyer_name": "Starbucks Coffee #6937",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0911744-65-001",
+    "buyer_name": "Starbucks Coffee #6937",
+    "intensity": 0.0316,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "0911744-65-001",
+    "buyer_name": "Starbucks Coffee #6937",
+    "intensity": 0.0316,
+    "metres": 142
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "0371564-03-001",
+    "buyer_name": "Theatre Bay Area",
+    "intensity": 0.1291,
+    "metres": 260
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "0371564-03-001",
+    "buyer_name": "Theatre Bay Area",
+    "intensity": 0.1291,
+    "metres": 497
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0371564-03-001",
+    "buyer_name": "Theatre Bay Area",
+    "intensity": 0.0428,
+    "metres": 142
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0371564-03-001",
+    "buyer_name": "Theatre Bay Area",
+    "intensity": 0.0428,
+    "metres": 159
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0371564-03-001",
+    "buyer_name": "Theatre Bay Area",
+    "intensity": 0.0428,
+    "metres": 225
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1425252-06-261",
+    "buyer_name": "Honeybee Foods Corporation Dba Jollibee",
+    "intensity": 0.0961,
+    "metres": 726
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1425252-06-261",
+    "buyer_name": "Honeybee Foods Corporation Dba Jollibee",
+    "intensity": 0.0961,
+    "metres": 1121
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1425252-06-261",
+    "buyer_name": "Honeybee Foods Corporation Dba Jollibee",
+    "intensity": 0.0316,
+    "metres": 107
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1425252-06-261",
+    "buyer_name": "Honeybee Foods Corporation Dba Jollibee",
+    "intensity": 0.0316,
+    "metres": 217
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1425252-06-261",
+    "buyer_name": "Honeybee Foods Corporation Dba Jollibee",
+    "intensity": 0.0316,
+    "metres": 237
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1291595-11-211",
+    "buyer_name": "Moesif, Inc",
+    "intensity": 0.0593,
+    "metres": 23
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1291595-11-211",
+    "buyer_name": "Moesif, Inc",
+    "intensity": 0.0593,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1291595-11-211",
+    "buyer_name": "Moesif, Inc",
+    "intensity": 0.0593,
+    "metres": 63
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1291595-11-211",
+    "buyer_name": "Moesif, Inc",
+    "intensity": 0.0593,
+    "metres": 304
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1291595-11-211",
+    "buyer_name": "Moesif, Inc",
+    "intensity": 0.0593,
+    "metres": 328
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1352668-02-241",
+    "buyer_name": "Supremo Pizza Inc",
+    "intensity": 0.0961,
+    "metres": 566
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1352668-02-241",
+    "buyer_name": "Supremo Pizza Inc",
+    "intensity": 0.0961,
+    "metres": 900
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1352668-02-241",
+    "buyer_name": "Supremo Pizza Inc",
+    "intensity": 0.0316,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1352668-02-241",
+    "buyer_name": "Supremo Pizza Inc",
+    "intensity": 0.0316,
+    "metres": 128
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1352668-02-241",
+    "buyer_name": "Supremo Pizza Inc",
+    "intensity": 0.0316,
+    "metres": 178
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1226981-07-191",
+    "buyer_name": "Compass Family Services",
+    "intensity": 0.0591,
+    "metres": 140
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1226981-07-191",
+    "buyer_name": "Compass Family Services",
+    "intensity": 0.0591,
+    "metres": 342
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1226981-07-191",
+    "buyer_name": "Compass Family Services",
+    "intensity": 0.0281,
+    "metres": 187
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1226981-07-191",
+    "buyer_name": "Compass Family Services",
+    "intensity": 0.0281,
+    "metres": 215
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1226981-07-191",
+    "buyer_name": "Compass Family Services",
+    "intensity": 0.0281,
+    "metres": 215
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1409715-02-261",
+    "buyer_name": "Pump.Co",
+    "intensity": 0.0851,
+    "metres": 145
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1409715-02-261",
+    "buyer_name": "Pump.Co",
+    "intensity": 0.0851,
+    "metres": 554
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1409715-02-261",
+    "buyer_name": "Pump.Co",
+    "intensity": 0.0851,
+    "metres": 578
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1409715-02-261",
+    "buyer_name": "Pump.Co",
+    "intensity": 0.0851,
+    "metres": 579
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1409715-02-261",
+    "buyer_name": "Pump.Co",
+    "intensity": 0.0851,
+    "metres": 795
+  },
+  {
+    "supplier_id": "1251353-04-201",
+    "supplier_name": "Sams American Eatery",
+    "buyer_id": "1210596-01-191",
+    "buyer_name": "Bei San Francisco",
+    "intensity": 0.0356,
+    "metres": 158
+  },
+  {
+    "supplier_id": "0911744-65-001",
+    "supplier_name": "Starbucks Coffee #6937",
+    "buyer_id": "1210596-01-191",
+    "buyer_name": "Bei San Francisco",
+    "intensity": 0.0356,
+    "metres": 283
+  },
+  {
+    "supplier_id": "1323189-02-231",
+    "supplier_name": "Canteen",
+    "buyer_id": "1210596-01-191",
+    "buyer_name": "Bei San Francisco",
+    "intensity": 0.0356,
+    "metres": 366
+  },
+  {
+    "supplier_id": "1350475-01-241",
+    "supplier_name": "The Function",
+    "buyer_id": "1210596-01-191",
+    "buyer_name": "Bei San Francisco",
+    "intensity": 0.0356,
+    "metres": 373
+  },
+  {
+    "supplier_id": "0046324-08-001",
+    "supplier_name": "Eurest Dining-Bank Of America",
+    "buyer_id": "1210596-01-191",
+    "buyer_name": "Bei San Francisco",
+    "intensity": 0.0356,
+    "metres": 382
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0483914-01-001",
+    "buyer_name": "Enertia Designs Inc",
+    "intensity": 0.0851,
+    "metres": 80
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0483914-01-001",
+    "buyer_name": "Enertia Designs Inc",
+    "intensity": 0.0851,
+    "metres": 285
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0483914-01-001",
+    "buyer_name": "Enertia Designs Inc",
+    "intensity": 0.0851,
+    "metres": 466
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0483914-01-001",
+    "buyer_name": "Enertia Designs Inc",
+    "intensity": 0.0851,
+    "metres": 466
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0483914-01-001",
+    "buyer_name": "Enertia Designs Inc",
+    "intensity": 0.0851,
+    "metres": 529
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1276434-04-211",
+    "buyer_name": "Convalesce, Inc.",
+    "intensity": 0.0851,
+    "metres": 102
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1276434-04-211",
+    "buyer_name": "Convalesce, Inc.",
+    "intensity": 0.0851,
+    "metres": 130
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1276434-04-211",
+    "buyer_name": "Convalesce, Inc.",
+    "intensity": 0.0851,
+    "metres": 266
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1276434-04-211",
+    "buyer_name": "Convalesce, Inc.",
+    "intensity": 0.0851,
+    "metres": 515
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1276434-04-211",
+    "buyer_name": "Convalesce, Inc.",
+    "intensity": 0.0851,
+    "metres": 540
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1367265-07-241",
+    "buyer_name": "Richmond Area Multi-Services, Inc.",
+    "intensity": 0.0256,
+    "metres": 23
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1367265-07-241",
+    "buyer_name": "Richmond Area Multi-Services, Inc.",
+    "intensity": 0.0256,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1367265-07-241",
+    "buyer_name": "Richmond Area Multi-Services, Inc.",
+    "intensity": 0.0256,
+    "metres": 63
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1367265-07-241",
+    "buyer_name": "Richmond Area Multi-Services, Inc.",
+    "intensity": 0.0256,
+    "metres": 304
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1367265-07-241",
+    "buyer_name": "Richmond Area Multi-Services, Inc.",
+    "intensity": 0.0256,
+    "metres": 328
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1394699-07-251",
+    "buyer_name": "Industrious",
+    "intensity": 0.0208,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1394699-07-251",
+    "buyer_name": "Industrious",
+    "intensity": 0.0208,
+    "metres": 123
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1394699-07-251",
+    "buyer_name": "Industrious",
+    "intensity": 0.0208,
+    "metres": 130
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1394699-07-251",
+    "buyer_name": "Industrious",
+    "intensity": 0.0208,
+    "metres": 334
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1394699-07-251",
+    "buyer_name": "Industrious",
+    "intensity": 0.0208,
+    "metres": 584
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0305411-04-001",
+    "buyer_name": "Tip Top Grocery Market",
+    "intensity": 0.038,
+    "metres": 170
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "0305411-04-001",
+    "buyer_name": "Tip Top Grocery Market",
+    "intensity": 0.038,
+    "metres": 171
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0305411-04-001",
+    "buyer_name": "Tip Top Grocery Market",
+    "intensity": 0.038,
+    "metres": 256
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0305411-04-001",
+    "buyer_name": "Tip Top Grocery Market",
+    "intensity": 0.038,
+    "metres": 310
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0305411-04-001",
+    "buyer_name": "Tip Top Grocery Market",
+    "intensity": 0.038,
+    "metres": 578
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1389506-05-251",
+    "buyer_name": "Artsightful",
+    "intensity": 0.0851,
+    "metres": 142
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1389506-05-251",
+    "buyer_name": "Artsightful",
+    "intensity": 0.0851,
+    "metres": 587
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1389506-05-251",
+    "buyer_name": "Artsightful",
+    "intensity": 0.0851,
+    "metres": 605
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1389506-05-251",
+    "buyer_name": "Artsightful",
+    "intensity": 0.0851,
+    "metres": 609
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1389506-05-251",
+    "buyer_name": "Artsightful",
+    "intensity": 0.0851,
+    "metres": 807
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1244389-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0591,
+    "metres": 648
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1244389-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0591,
+    "metres": 913
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1244389-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 204
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1244389-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 296
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1244389-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 323
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1347357-11-231",
+    "buyer_name": "Exclusive Parking Management",
+    "intensity": 0.0505,
+    "metres": 69
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1347357-11-231",
+    "buyer_name": "Exclusive Parking Management",
+    "intensity": 0.0505,
+    "metres": 69
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1347357-11-231",
+    "buyer_name": "Exclusive Parking Management",
+    "intensity": 0.0505,
+    "metres": 123
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1347357-11-231",
+    "buyer_name": "Exclusive Parking Management",
+    "intensity": 0.0505,
+    "metres": 140
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1347357-11-231",
+    "buyer_name": "Exclusive Parking Management",
+    "intensity": 0.0505,
+    "metres": 140
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1308480-06-221",
+    "buyer_name": "Sf Apparel Inc",
+    "intensity": 0.0233,
+    "metres": 649
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1308480-06-221",
+    "buyer_name": "Sf Apparel Inc",
+    "intensity": 0.0233,
+    "metres": 993
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1308480-06-221",
+    "buyer_name": "Sf Apparel Inc",
+    "intensity": 0.0091,
+    "metres": 62
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1308480-06-221",
+    "buyer_name": "Sf Apparel Inc",
+    "intensity": 0.0091,
+    "metres": 122
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1308480-06-221",
+    "buyer_name": "Sf Apparel Inc",
+    "intensity": 0.0091,
+    "metres": 149
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1244387-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0591,
+    "metres": 648
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1244387-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0591,
+    "metres": 913
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1244387-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 204
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1244387-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 296
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1244387-01-201",
+    "buyer_name": "Alder Hotel",
+    "intensity": 0.0281,
+    "metres": 323
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "1404375-11-251",
+    "buyer_name": "Roar Shack",
+    "intensity": 0.1291,
+    "metres": 233
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "1404375-11-251",
+    "buyer_name": "Roar Shack",
+    "intensity": 0.1291,
+    "metres": 462
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1404375-11-251",
+    "buyer_name": "Roar Shack",
+    "intensity": 0.0428,
+    "metres": 114
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1404375-11-251",
+    "buyer_name": "Roar Shack",
+    "intensity": 0.0428,
+    "metres": 163
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1404375-11-251",
+    "buyer_name": "Roar Shack",
+    "intensity": 0.0428,
+    "metres": 225
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1167436-11-171",
+    "buyer_name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "intensity": 0.0591,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1167436-11-171",
+    "buyer_name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "intensity": 0.0591,
+    "metres": 400
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1167436-11-171",
+    "buyer_name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "intensity": 0.0281,
+    "metres": 136
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1167436-11-171",
+    "buyer_name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "1167436-11-171",
+    "buyer_name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1203637-10-181",
+    "buyer_name": "The Pawn Shop",
+    "intensity": 0.0961,
+    "metres": 588
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1203637-10-181",
+    "buyer_name": "The Pawn Shop",
+    "intensity": 0.0961,
+    "metres": 906
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1203637-10-181",
+    "buyer_name": "The Pawn Shop",
+    "intensity": 0.0316,
+    "metres": 79
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1203637-10-181",
+    "buyer_name": "The Pawn Shop",
+    "intensity": 0.0316,
+    "metres": 168
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1203637-10-181",
+    "buyer_name": "The Pawn Shop",
+    "intensity": 0.0316,
+    "metres": 207
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1180123-02-181",
+    "buyer_name": "Tray.Io, Inc",
+    "intensity": 0.0593,
+    "metres": 0
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1180123-02-181",
+    "buyer_name": "Tray.Io, Inc",
+    "intensity": 0.0593,
+    "metres": 25
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1180123-02-181",
+    "buyer_name": "Tray.Io, Inc",
+    "intensity": 0.0593,
+    "metres": 67
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1180123-02-181",
+    "buyer_name": "Tray.Io, Inc",
+    "intensity": 0.0593,
+    "metres": 307
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1180123-02-181",
+    "buyer_name": "Tray.Io, Inc",
+    "intensity": 0.0593,
+    "metres": 322
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1323038-02-231",
+    "buyer_name": "Canteen Refreshment Services",
+    "intensity": 0.0961,
+    "metres": 774
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1323038-02-231",
+    "buyer_name": "Canteen Refreshment Services",
+    "intensity": 0.0961,
+    "metres": 1101
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1323038-02-231",
+    "buyer_name": "Canteen Refreshment Services",
+    "intensity": 0.0316,
+    "metres": 190
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1323038-02-231",
+    "buyer_name": "Canteen Refreshment Services",
+    "intensity": 0.0316,
+    "metres": 208
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1323038-02-231",
+    "buyer_name": "Canteen Refreshment Services",
+    "intensity": 0.0316,
+    "metres": 276
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0484401-01-001",
+    "buyer_name": "Tulan Vietnamese Restaurant",
+    "intensity": 0.0961,
+    "metres": 484
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0484401-01-001",
+    "buyer_name": "Tulan Vietnamese Restaurant",
+    "intensity": 0.0961,
+    "metres": 866
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0484401-01-001",
+    "buyer_name": "Tulan Vietnamese Restaurant",
+    "intensity": 0.0316,
+    "metres": 45
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0484401-01-001",
+    "buyer_name": "Tulan Vietnamese Restaurant",
+    "intensity": 0.0316,
+    "metres": 132
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0484401-01-001",
+    "buyer_name": "Tulan Vietnamese Restaurant",
+    "intensity": 0.0316,
+    "metres": 167
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0318928-04-001",
+    "buyer_name": "John W Deroy Chiropractic Corp",
+    "intensity": 0.0256,
+    "metres": 113
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0318928-04-001",
+    "buyer_name": "John W Deroy Chiropractic Corp",
+    "intensity": 0.0256,
+    "metres": 180
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0318928-04-001",
+    "buyer_name": "John W Deroy Chiropractic Corp",
+    "intensity": 0.0256,
+    "metres": 244
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "0318928-04-001",
+    "buyer_name": "John W Deroy Chiropractic Corp",
+    "intensity": 0.0256,
+    "metres": 260
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0318928-04-001",
+    "buyer_name": "John W Deroy Chiropractic Corp",
+    "intensity": 0.0256,
+    "metres": 324
+  },
+  {
+    "supplier_id": "1323189-02-231",
+    "supplier_name": "Canteen",
+    "buyer_id": "1373850-11-241",
+    "buyer_name": "Hotel Garrett",
+    "intensity": 0.0356,
+    "metres": 193
+  },
+  {
+    "supplier_id": "0478180-01-001",
+    "supplier_name": "Miss Saigon LLC",
+    "buyer_id": "1373850-11-241",
+    "buyer_name": "Hotel Garrett",
+    "intensity": 0.0356,
+    "metres": 268
+  },
+  {
+    "supplier_id": "0461909-01-001",
+    "supplier_name": "Monarch",
+    "buyer_id": "1373850-11-241",
+    "buyer_name": "Hotel Garrett",
+    "intensity": 0.0356,
+    "metres": 315
+  },
+  {
+    "supplier_id": "1278937-05-211",
+    "supplier_name": "The Bite",
+    "buyer_id": "1373850-11-241",
+    "buyer_name": "Hotel Garrett",
+    "intensity": 0.0356,
+    "metres": 320
+  },
+  {
+    "supplier_id": "1352668-02-241",
+    "supplier_name": "Supremo Pizza Inc",
+    "buyer_id": "1373850-11-241",
+    "buyer_name": "Hotel Garrett",
+    "intensity": 0.0356,
+    "metres": 321
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1299938-03-221",
+    "buyer_name": "1064 Mission Chefs Training Room 155",
+    "intensity": 0.0591,
+    "metres": 396
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1299938-03-221",
+    "buyer_name": "1064 Mission Chefs Training Room 155",
+    "intensity": 0.0591,
+    "metres": 734
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1299938-03-221",
+    "buyer_name": "1064 Mission Chefs Training Room 155",
+    "intensity": 0.0281,
+    "metres": 99
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1299938-03-221",
+    "buyer_name": "1064 Mission Chefs Training Room 155",
+    "intensity": 0.0281,
+    "metres": 187
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1299938-03-221",
+    "buyer_name": "1064 Mission Chefs Training Room 155",
+    "intensity": 0.0281,
+    "metres": 203
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "0467522-01-001",
+    "buyer_name": "Third & Leconte Assoc A Ca Lp",
+    "intensity": 0.0591,
+    "metres": 48
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "0467522-01-001",
+    "buyer_name": "Third & Leconte Assoc A Ca Lp",
+    "intensity": 0.0591,
+    "metres": 400
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "0467522-01-001",
+    "buyer_name": "Third & Leconte Assoc A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 136
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "0467522-01-001",
+    "buyer_name": "Third & Leconte Assoc A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1056681-02-161",
+    "supplier_name": "Sf City Attorneys Office",
+    "buyer_id": "0467522-01-001",
+    "buyer_name": "Third & Leconte Assoc A Ca Lp",
+    "intensity": 0.0281,
+    "metres": 223
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1178131-02-181",
+    "buyer_name": "Conard House Inc.",
+    "intensity": 0.0591,
+    "metres": 51
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1178131-02-181",
+    "buyer_name": "Conard House Inc.",
+    "intensity": 0.0591,
+    "metres": 445
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1178131-02-181",
+    "buyer_name": "Conard House Inc.",
+    "intensity": 0.0281,
+    "metres": 182
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1178131-02-181",
+    "buyer_name": "Conard House Inc.",
+    "intensity": 0.0281,
+    "metres": 241
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1178131-02-181",
+    "buyer_name": "Conard House Inc.",
+    "intensity": 0.0281,
+    "metres": 241
+  },
+  {
+    "supplier_id": "0452708-02-001",
+    "supplier_name": "Intl Art Museum Of America",
+    "buyer_id": "0940334-05-001",
+    "buyer_name": "Lines Contemporary Ballet",
+    "intensity": 0.1291,
+    "metres": 231
+  },
+  {
+    "supplier_id": "1013659-12-141",
+    "supplier_name": "Ava Victoria",
+    "buyer_id": "0940334-05-001",
+    "buyer_name": "Lines Contemporary Ballet",
+    "intensity": 0.1291,
+    "metres": 472
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0940334-05-001",
+    "buyer_name": "Lines Contemporary Ballet",
+    "intensity": 0.0428,
+    "metres": 113
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "0940334-05-001",
+    "buyer_name": "Lines Contemporary Ballet",
+    "intensity": 0.0428,
+    "metres": 180
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0940334-05-001",
+    "buyer_name": "Lines Contemporary Ballet",
+    "intensity": 0.0428,
+    "metres": 244
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1024600-04-151",
+    "buyer_name": "Chico's Pizza",
+    "intensity": 0.0961,
+    "metres": 604
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1024600-04-151",
+    "buyer_name": "Chico's Pizza",
+    "intensity": 0.0961,
+    "metres": 910
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1024600-04-151",
+    "buyer_name": "Chico's Pizza",
+    "intensity": 0.0316,
+    "metres": 110
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1024600-04-151",
+    "buyer_name": "Chico's Pizza",
+    "intensity": 0.0316,
+    "metres": 201
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1024600-04-151",
+    "buyer_name": "Chico's Pizza",
+    "intensity": 0.0316,
+    "metres": 234
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "0403990-01-001",
+    "buyer_name": "Golden Auto Muffler & Brake",
+    "intensity": 0.0505,
+    "metres": 422
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "0403990-01-001",
+    "buyer_name": "Golden Auto Muffler & Brake",
+    "intensity": 0.0505,
+    "metres": 515
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "0403990-01-001",
+    "buyer_name": "Golden Auto Muffler & Brake",
+    "intensity": 0.0505,
+    "metres": 533
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "0403990-01-001",
+    "buyer_name": "Golden Auto Muffler & Brake",
+    "intensity": 0.0505,
+    "metres": 560
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "0403990-01-001",
+    "buyer_name": "Golden Auto Muffler & Brake",
+    "intensity": 0.0505,
+    "metres": 572
+  },
+  {
+    "supplier_id": "1088753-08-161",
+    "supplier_name": "Sour Flour",
+    "buyer_id": "1278937-05-211",
+    "buyer_name": "The Bite",
+    "intensity": 0.0961,
+    "metres": 566
+  },
+  {
+    "supplier_id": "1051477-01-161",
+    "supplier_name": "Cumaica Coffee",
+    "buyer_id": "1278937-05-211",
+    "buyer_name": "The Bite",
+    "intensity": 0.0961,
+    "metres": 899
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1278937-05-211",
+    "buyer_name": "The Bite",
+    "intensity": 0.0316,
+    "metres": 49
+  },
+  {
+    "supplier_id": "1137701-02-171",
+    "supplier_name": "Dcmn, Inc.",
+    "buyer_id": "1278937-05-211",
+    "buyer_name": "The Bite",
+    "intensity": 0.0316,
+    "metres": 128
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1278937-05-211",
+    "buyer_name": "The Bite",
+    "intensity": 0.0316,
+    "metres": 179
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1123854-10-161",
+    "buyer_name": "Richmond Area Multi Serv Inc",
+    "intensity": 0.0256,
+    "metres": 148
+  },
+  {
+    "supplier_id": "0483914-01-001",
+    "supplier_name": "Enertia Designs Inc",
+    "buyer_id": "1123854-10-161",
+    "buyer_name": "Richmond Area Multi Serv Inc",
+    "intensity": 0.0256,
+    "metres": 157
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1123854-10-161",
+    "buyer_name": "Richmond Area Multi Serv Inc",
+    "intensity": 0.0256,
+    "metres": 182
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1123854-10-161",
+    "buyer_name": "Richmond Area Multi Serv Inc",
+    "intensity": 0.0256,
+    "metres": 208
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1123854-10-161",
+    "buyer_name": "Richmond Area Multi Serv Inc",
+    "intensity": 0.0256,
+    "metres": 334
+  },
+  {
+    "supplier_id": "1259050-09-201",
+    "supplier_name": "Rashi Kesarwani",
+    "buyer_id": "1056681-02-161",
+    "buyer_name": "Sf City Attorneys Office",
+    "intensity": 0.0851,
+    "metres": 0
+  },
+  {
+    "supplier_id": "1389506-05-251",
+    "supplier_name": "Artsightful",
+    "buyer_id": "1056681-02-161",
+    "buyer_name": "Sf City Attorneys Office",
+    "intensity": 0.0851,
+    "metres": 142
+  },
+  {
+    "supplier_id": "1051330-01-161",
+    "supplier_name": "Pdm Group Inc",
+    "buyer_id": "1056681-02-161",
+    "buyer_name": "Sf City Attorneys Office",
+    "intensity": 0.0851,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1409715-02-261",
+    "supplier_name": "Pump.Co",
+    "buyer_id": "1056681-02-161",
+    "buyer_name": "Sf City Attorneys Office",
+    "intensity": 0.0851,
+    "metres": 145
+  },
+  {
+    "supplier_id": "1305446-05-221",
+    "supplier_name": "Ava 55 Ninth",
+    "buyer_id": "1056681-02-161",
+    "buyer_name": "Sf City Attorneys Office",
+    "intensity": 0.0851,
+    "metres": 187
+  },
+  {
+    "supplier_id": "1276434-04-211",
+    "supplier_name": "Convalesce, Inc.",
+    "buyer_id": "1137701-02-171",
+    "buyer_name": "Dcmn, Inc.",
+    "intensity": 0.0851,
+    "metres": 102
+  },
+  {
+    "supplier_id": "1380319-02-251",
+    "supplier_name": "Cleva Payments, Inc.",
+    "buyer_id": "1137701-02-171",
+    "buyer_name": "Dcmn, Inc.",
+    "intensity": 0.0851,
+    "metres": 123
+  },
+  {
+    "supplier_id": "1234518-09-191",
+    "supplier_name": "Environmental & Construction Solutions",
+    "buyer_id": "1137701-02-171",
+    "buyer_name": "Dcmn, Inc.",
+    "intensity": 0.0851,
+    "metres": 211
+  },
+  {
+    "supplier_id": "1146487-05-171",
+    "supplier_name": "Exabyte Inc.",
+    "buyer_id": "1137701-02-171",
+    "buyer_name": "Dcmn, Inc.",
+    "intensity": 0.0851,
+    "metres": 463
+  },
+  {
+    "supplier_id": "1134857-02-171",
+    "supplier_name": "Homerun Iq",
+    "buyer_id": "1137701-02-171",
+    "buyer_name": "Dcmn, Inc.",
+    "intensity": 0.0851,
+    "metres": 506
+  }
+]

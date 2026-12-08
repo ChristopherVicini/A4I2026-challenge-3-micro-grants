@@ -1,0 +1,1772 @@
+[
+  {
+    "business_id": "1013800-12-141",
+    "name": "Soma Park Inn",
+    "legal_name": "Mart Bkd LLC",
+    "address": "101 9th St",
+    "zip": "94103",
+    "naics": "721110",
+    "naics4": "7211",
+    "naics_description": "NAICS 7211",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.414292,
+      37.776213
+    ]
+  },
+  {
+    "business_id": "1054993-02-161",
+    "name": "5m Hearst",
+    "legal_name": "Hearst Communications Inc",
+    "address": "901 Mission St",
+    "zip": "94103",
+    "naics": "511110",
+    "naics4": "5111",
+    "naics_description": "NAICS 5111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.406615,
+      37.782162
+    ]
+  },
+  {
+    "business_id": "1375215-11-241",
+    "name": "Munchies & More Market",
+    "legal_name": "Dean And Hakim Inc",
+    "address": "94 Turk St",
+    "zip": "94102",
+    "naics": "44",
+    "naics4": "44",
+    "naics_description": "NAICS 44",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.410593,
+      37.783467
+    ]
+  },
+  {
+    "business_id": "1397018-08-251",
+    "name": "The Ballroom",
+    "legal_name": "Deep Screw LLC",
+    "address": "1349 Mission St",
+    "zip": "94103",
+    "naics": "713990",
+    "naics4": "7139",
+    "naics_description": "NAICS 7139",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.41521,
+      37.775502
+    ]
+  },
+  {
+    "business_id": "0046324-08-001",
+    "name": "Eurest Dining-Bank Of America",
+    "legal_name": "Compass Group Usa Inc",
+    "address": "1455 Market St",
+    "zip": "94103",
+    "naics": "722300",
+    "naics4": "7223",
+    "naics_description": "NAICS 7223",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418054,
+      37.775862
+    ]
+  },
+  {
+    "business_id": "1293880-12-211",
+    "name": "Baart Programs Market Street",
+    "legal_name": "Addiction Resrch & Treatment Inc",
+    "address": "1111 Market St Fl 4",
+    "zip": "94103",
+    "naics": "621420",
+    "naics4": "6214",
+    "naics_description": "NAICS 6214",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412519,
+      37.779939
+    ]
+  },
+  {
+    "business_id": "1388267-05-251",
+    "name": "Eviction Defense Collaborative",
+    "legal_name": "Eviction Defense Collab Inc",
+    "address": "976 Mission St",
+    "zip": "94103",
+    "naics": "541199",
+    "naics4": "5411",
+    "naics_description": "NAICS 5411",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4083745,
+      37.781712
+    ]
+  },
+  {
+    "business_id": "0940334-04-001",
+    "name": "Alonzo King Lines Ballet Sch",
+    "legal_name": "Alonzo King Lines Ballet",
+    "address": "26 7th St",
+    "zip": "94103",
+    "naics": "711120",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412411,
+      37.780074
+    ]
+  },
+  {
+    "business_id": "1096064-08-161",
+    "name": "Dough",
+    "legal_name": "Lunch Geek LLC",
+    "address": "1455 Market St 3c",
+    "zip": "94103",
+    "naics": "722513",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418054,
+      37.775862
+    ]
+  },
+  {
+    "business_id": "1336966-07-231",
+    "name": "Bay Food Market",
+    "legal_name": "Bay Food Market",
+    "address": "1073 Market St",
+    "zip": "94103",
+    "naics": "445110",
+    "naics4": "4451",
+    "naics_description": "NAICS 4451",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411628,
+      37.78065
+    ]
+  },
+  {
+    "business_id": "1010274-10-141",
+    "name": "Edith Witt Senior Community",
+    "legal_name": "Mercy Housing California Xxxiv",
+    "address": "66 9th St",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415408,
+      37.776537
+    ]
+  },
+  {
+    "business_id": "1435114-10-261",
+    "name": "Mi Cocina Cafe Con Leche",
+    "legal_name": "Mi Cocina Cafe Con Leche LLC",
+    "address": "992 Market St",
+    "zip": "94102",
+    "naics": "722515",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.410314,
+      37.782495
+    ]
+  },
+  {
+    "business_id": "0353676-18-001",
+    "name": "Cellco Partnership",
+    "legal_name": "Cellco Partnership",
+    "address": "942 Market St",
+    "zip": "94102",
+    "naics": "517112",
+    "naics4": "5171",
+    "naics_description": "NAICS 5171",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408838,
+      37.783773
+    ]
+  },
+  {
+    "business_id": "1275590-04-211",
+    "name": "Point One Navigation Offices",
+    "legal_name": "Point One Navigation, Inc.",
+    "address": "231 6th St",
+    "zip": "94103",
+    "naics": "541511",
+    "naics4": "5415",
+    "naics_description": "NAICS 5415",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4065295,
+      37.779597
+    ]
+  },
+  {
+    "business_id": "1080659-07-161",
+    "name": "Blick Art Materials LLC",
+    "legal_name": "Blick Art Materials LLC",
+    "address": "979 Market St",
+    "zip": "94103",
+    "naics": "4445",
+    "naics4": "4445",
+    "naics_description": "NAICS 4445",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4095445,
+      37.782288
+    ]
+  },
+  {
+    "business_id": "0056187-01-009",
+    "name": "Catholic Charities Cyo",
+    "legal_name": "Catholic Charities Arch SF",
+    "address": "801 Jessie St",
+    "zip": "94103",
+    "naics": "813410",
+    "naics4": "8134",
+    "naics_description": "NAICS 8134",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4159705,
+      37.775871
+    ]
+  },
+  {
+    "business_id": "1051330-01-161",
+    "name": "Pdm Group Inc",
+    "legal_name": "Pdm Group Inc",
+    "address": "1455 Market St Fl 22nd",
+    "zip": "94103",
+    "naics": "54161",
+    "naics4": "5416",
+    "naics_description": "NAICS 5416",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418054,
+      37.775862
+    ]
+  },
+  {
+    "business_id": "1146487-05-171",
+    "name": "Exabyte Inc.",
+    "legal_name": "Exabyte Inc.",
+    "address": "1160 Mission St 811",
+    "zip": "94103",
+    "naics": "541715",
+    "naics4": "5417",
+    "naics_description": "NAICS 5417",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4123345,
+      37.778454
+    ]
+  },
+  {
+    "business_id": "1361799-05-241",
+    "name": "200 Channels LLC",
+    "legal_name": "200 Channels LLC",
+    "address": "111 6th St",
+    "zip": "94103",
+    "naics": "711110",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408325,
+      37.780965
+    ]
+  },
+  {
+    "business_id": "1279808-06-211",
+    "name": "10 Mint Plaza",
+    "legal_name": "10 Mint Plaza",
+    "address": "10 Mint Plz",
+    "zip": "94103",
+    "naics": "81",
+    "naics4": "81",
+    "naics_description": "NAICS 81",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4079695,
+      37.782801
+    ]
+  },
+  {
+    "business_id": "0457689-01-001",
+    "name": "Mercy Housing Ca 50 A Ca Lp",
+    "legal_name": "Mercy Housing Ca 50 A Ca Lp",
+    "address": "1360 Mission St Fl 3",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4154845,
+      37.775799
+    ]
+  },
+  {
+    "business_id": "1285960-09-211",
+    "name": "Homebridge, Inc.",
+    "legal_name": "Homebridge Inc",
+    "address": "1035 Market St",
+    "zip": "94103",
+    "naics": "621610",
+    "naics4": "6216",
+    "naics_description": "NAICS 6216",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4108,
+      37.781226
+    ]
+  },
+  {
+    "business_id": "1431389-09-261",
+    "name": "Soma Park Inn",
+    "legal_name": "Riddhi Hospitality LLC",
+    "address": "101 9th St",
+    "zip": "94103",
+    "naics": "721110",
+    "naics4": "7211",
+    "naics_description": "NAICS 7211",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.414292,
+      37.776213
+    ]
+  },
+  {
+    "business_id": "1175132-01-181",
+    "name": "Church Of God Outpost",
+    "legal_name": "Christian Evangelical Churches Of America Inc",
+    "address": "160 6th St",
+    "zip": "94103",
+    "naics": "813110",
+    "naics4": "8131",
+    "naics_description": "NAICS 8131",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4080055,
+      37.780101
+    ]
+  },
+  {
+    "business_id": "1323189-02-231",
+    "name": "Canteen",
+    "legal_name": "Compass Group Usa Inc",
+    "address": "1095 Market St",
+    "zip": "94103",
+    "naics": "722300",
+    "naics4": "7223",
+    "naics_description": "NAICS 7223",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4120285,
+      37.780335
+    ]
+  },
+  {
+    "business_id": "1350475-01-241",
+    "name": "The Function",
+    "legal_name": "The Function Sf LLC",
+    "address": "1414 Market St",
+    "zip": "94102",
+    "naics": "722410",
+    "naics4": "7224",
+    "naics_description": "NAICS 7224",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4182295,
+      37.776339
+    ]
+  },
+  {
+    "business_id": "1366016-07-241",
+    "name": "Nom Tl Community Benefit Corp",
+    "legal_name": "Nom Tl Community Benefit Corp",
+    "address": "105 Turk St",
+    "zip": "94102",
+    "naics": "813410",
+    "naics4": "8134",
+    "naics_description": "NAICS 8134",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411025,
+      37.783053
+    ]
+  },
+  {
+    "business_id": "1134857-02-171",
+    "name": "Homerun Iq",
+    "legal_name": "Homerun Iq",
+    "address": "1161 Mission St Fl 1",
+    "zip": "94103",
+    "naics": "541330",
+    "naics4": "5413",
+    "naics_description": "NAICS 5413",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4120105,
+      37.777905
+    ]
+  },
+  {
+    "business_id": "1273032-03-211",
+    "name": "6th Street Gift & More",
+    "legal_name": "6th Street Gift & More Inc",
+    "address": "133 6th St",
+    "zip": "94103",
+    "naics": "445131",
+    "naics4": "4451",
+    "naics_description": "NAICS 4451",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.407875,
+      37.780659
+    ]
+  },
+  {
+    "business_id": "1126947-11-161",
+    "name": "Pro Park America West LLC",
+    "legal_name": "Propark America West LLC",
+    "address": "1455 Market St",
+    "zip": "94103",
+    "naics": "812930",
+    "naics4": "8129",
+    "naics_description": "NAICS 8129",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418054,
+      37.775862
+    ]
+  },
+  {
+    "business_id": "1146947-05-171",
+    "name": "San Francisco Proper Hotel",
+    "legal_name": "Sf Hotel Master Tenant, LLC",
+    "address": "1100 Market St",
+    "zip": "94102",
+    "naics": "721",
+    "naics4": "721",
+    "naics_description": "NAICS 721",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412483,
+      37.780902
+    ]
+  },
+  {
+    "business_id": "1313095-08-221",
+    "name": "Winsor Hotel",
+    "legal_name": "20 6th Street LLC",
+    "address": "20 6th St",
+    "zip": "94103",
+    "naics": "722110",
+    "naics4": "7221",
+    "naics_description": "NAICS 7221",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.410116,
+      37.781676
+    ]
+  },
+  {
+    "business_id": "0056187-01-007",
+    "name": "Catholic Charities Cyo",
+    "legal_name": "Catholic Charities Arch SF",
+    "address": "1390 Mission St",
+    "zip": "94103",
+    "naics": "813410",
+    "naics4": "8134",
+    "naics_description": "NAICS 8134",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415858,
+      37.775628
+    ]
+  },
+  {
+    "business_id": "0325046-02-001",
+    "name": "Dz & Y Barber Shop",
+    "legal_name": "Votran Dzuy Phong",
+    "address": "46 6th St",
+    "zip": "94103",
+    "naics": "812112",
+    "naics4": "8121",
+    "naics_description": "NAICS 8121",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4097155,
+      37.78146
+    ]
+  },
+  {
+    "business_id": "1343767-09-231",
+    "name": "Healthright 360",
+    "legal_name": "Healthright 360",
+    "address": "986 Mission St",
+    "zip": "94103",
+    "naics": "621399",
+    "naics4": "6213",
+    "naics_description": "NAICS 6213",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408523,
+      37.78137
+    ]
+  },
+  {
+    "business_id": "1144906-05-171",
+    "name": "Glbt Historical Society",
+    "legal_name": "Glbt Historical Society",
+    "address": "989 Market St Ll",
+    "zip": "94103",
+    "naics": "519210",
+    "naics4": "5192",
+    "naics_description": "NAICS 5192",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4095445,
+      37.782288
+    ]
+  },
+  {
+    "business_id": "1396105-08-251",
+    "name": "Habibi Market",
+    "legal_name": "Habibi Market",
+    "address": "26 6th St",
+    "zip": "94103",
+    "naics": "445131",
+    "naics4": "4451",
+    "naics_description": "NAICS 4451",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4099945,
+      37.781685
+    ]
+  },
+  {
+    "business_id": "0436160-01-001",
+    "name": "Oak Tree Hotel",
+    "legal_name": "Shivangi LLC",
+    "address": "45 6th St",
+    "zip": "94103",
+    "naics": "721110",
+    "naics4": "7211",
+    "naics_description": "NAICS 7211",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4093195,
+      37.781766
+    ]
+  },
+  {
+    "business_id": "0171246-01-001",
+    "name": "Mata Kathy Ballet",
+    "legal_name": "Mata Kathy D",
+    "address": "26 7th St Fl 5",
+    "zip": "94103",
+    "naics": "711120",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412411,
+      37.780074
+    ]
+  },
+  {
+    "business_id": "0466886-01-001",
+    "name": "Mercy Housing Ca Xliv Ca Lp",
+    "legal_name": "Mercy Housing Ca Xliv Ca Lp",
+    "address": "1360 Mission St Fl 3",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4154845,
+      37.775799
+    ]
+  },
+  {
+    "business_id": "1386247-04-251",
+    "name": "North Beach Parking Services, Inc",
+    "legal_name": "North Beach Parking Srvcs Inc",
+    "address": "1270 Mission St",
+    "zip": "94103",
+    "naics": "812930",
+    "naics4": "8129",
+    "naics_description": "NAICS 8129",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.414535,
+      37.776816
+    ]
+  },
+  {
+    "business_id": "1046949-12-151",
+    "name": "Tax Credit Asset Management LLC",
+    "legal_name": "Tax Credit Asset Management LLC",
+    "address": "1 S Van Ness Ave 5th Flr",
+    "zip": "94103",
+    "naics": "541511",
+    "naics4": "5415",
+    "naics_description": "NAICS 5415",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418972,
+      37.774953
+    ]
+  },
+  {
+    "business_id": "1217645-04-191",
+    "name": "Electromania",
+    "legal_name": "Sks Family Enterprises, Inc.",
+    "address": "1083 B Market St",
+    "zip": "94103",
+    "naics": "455219",
+    "naics4": "4552",
+    "naics_description": "NAICS 4552",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411781,
+      37.780524
+    ]
+  },
+  {
+    "business_id": "1366550-07-241",
+    "name": "Civic Center Cafe & Deli",
+    "legal_name": "Civic Center Market LLC",
+    "address": "1210 Market St",
+    "zip": "94102",
+    "naics": "445100",
+    "naics4": "4451",
+    "naics_description": "NAICS 4451",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415453,
+      37.778589
+    ]
+  },
+  {
+    "business_id": "1390395-05-251",
+    "name": "Oasis For Girls",
+    "legal_name": "Tides Center",
+    "address": "1170 Market St",
+    "zip": "94102",
+    "naics": "813319",
+    "naics4": "8133",
+    "naics_description": "NAICS 8133",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4142155,
+      37.779444
+    ]
+  },
+  {
+    "business_id": "0363924-02-001",
+    "name": "Mint Plaza Foundation",
+    "legal_name": "Urban Preservation Foundation",
+    "address": "54 Mint St Fl 5",
+    "zip": "94103",
+    "naics": "81",
+    "naics4": "81",
+    "naics_description": "NAICS 81",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4079695,
+      37.782657
+    ]
+  },
+  {
+    "business_id": "1402972-10-251",
+    "name": "Felton Institute",
+    "legal_name": "Felton Institute",
+    "address": "1170 Market St",
+    "zip": "94102",
+    "naics": "624120",
+    "naics4": "6241",
+    "naics_description": "NAICS 6241",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4142155,
+      37.779444
+    ]
+  },
+  {
+    "business_id": "0431981-01-002",
+    "name": "54 Mint-Winebar",
+    "legal_name": "Troia Alimentari Italiani Inc",
+    "address": "16 Mint Plz",
+    "zip": "94103",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4079605,
+      37.782684
+    ]
+  },
+  {
+    "business_id": "1143037-04-171",
+    "name": "Sprinklr, Inc.",
+    "legal_name": "Sprinklr, Inc.",
+    "address": "965 Mission St Bldg",
+    "zip": "94103",
+    "naics": "540054",
+    "naics4": "5400",
+    "naics_description": "NAICS 5400",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.40756,
+      37.781415
+    ]
+  },
+  {
+    "business_id": "0452708-02-001",
+    "name": "Intl Art Museum Of America",
+    "legal_name": "Intl Art Museum Of America",
+    "address": "1023 Market St",
+    "zip": "94103",
+    "naics": "712110",
+    "naics4": "7121",
+    "naics_description": "NAICS 7121",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4106155,
+      37.781595
+    ]
+  },
+  {
+    "business_id": "1345683-10-231",
+    "name": "San Francisco Health Care",
+    "legal_name": "Sf Health Care And Rehab Inc",
+    "address": "160 6th St",
+    "zip": "94103",
+    "naics": "623110",
+    "naics4": "6231",
+    "naics_description": "NAICS 6231",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4080055,
+      37.780101
+    ]
+  },
+  {
+    "business_id": "1234518-09-191",
+    "name": "Environmental & Construction Solutions",
+    "legal_name": "Env & Const Solutions Inc",
+    "address": "1067 Market St 6002",
+    "zip": "94103",
+    "naics": "541330",
+    "naics4": "5413",
+    "naics_description": "NAICS 5413",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411475,
+      37.780767
+    ]
+  },
+  {
+    "business_id": "0469782-01-001",
+    "name": "Arista Networks Inc",
+    "legal_name": "Arista Networks Inc",
+    "address": "1390 Market St",
+    "zip": "94102",
+    "naics": "334210",
+    "naics4": "3342",
+    "naics_description": "NAICS 3342",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4174465,
+      37.777077
+    ]
+  },
+  {
+    "business_id": "1380319-02-251",
+    "name": "Cleva Payments, Inc.",
+    "legal_name": "Cleva Payments, Inc.",
+    "address": "945 Market St",
+    "zip": "94103",
+    "naics": "541990",
+    "naics4": "5419",
+    "naics_description": "NAICS 5419",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087885,
+      37.782891
+    ]
+  },
+  {
+    "business_id": "0115774-02-002",
+    "name": "Eddies Bookstores Inc Etc",
+    "legal_name": "Eddies Bookstores Inc",
+    "address": "99 6th St",
+    "zip": "94103",
+    "naics": "4599",
+    "naics4": "4599",
+    "naics_description": "NAICS 4599",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087165,
+      37.781289
+    ]
+  },
+  {
+    "business_id": "1079443-06-161",
+    "name": "S.F. Friends Meeting, Inc.",
+    "legal_name": "S.F. Friends Meeting, Inc.",
+    "address": "65 9th St",
+    "zip": "94103",
+    "naics": "81311",
+    "naics4": "8131",
+    "naics_description": "NAICS 8131",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4149625,
+      37.776771
+    ]
+  },
+  {
+    "business_id": "0461909-01-001",
+    "name": "Monarch",
+    "legal_name": "Electric Resistance Society Ll",
+    "address": "101 6th St",
+    "zip": "94103",
+    "naics": "722410",
+    "naics4": "7224",
+    "naics_description": "NAICS 7224",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408325,
+      37.780965
+    ]
+  },
+  {
+    "business_id": "1438372-11-261",
+    "name": "Richmond Area Multi-Services, Inc. (Rams)",
+    "legal_name": "Richmond Area Multi Serv Inc",
+    "address": "1460 Mission St",
+    "zip": "94103",
+    "naics": "621498",
+    "naics4": "6214",
+    "naics_description": "NAICS 6214",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.416731,
+      37.774899
+    ]
+  },
+  {
+    "business_id": "1051477-01-161",
+    "name": "Cumaica Coffee",
+    "legal_name": "Cumaica Corp",
+    "address": "1398 Mission St",
+    "zip": "94103",
+    "naics": "311900",
+    "naics4": "3119",
+    "naics_description": "NAICS 3119",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415921,
+      37.775538
+    ]
+  },
+  {
+    "business_id": "1433137-09-261",
+    "name": "Nexor Ai",
+    "legal_name": "Nexor Ai, Inc.",
+    "address": "989 Market St Fl 2",
+    "zip": "94103",
+    "naics": "513210",
+    "naics4": "5132",
+    "naics_description": "NAICS 5132",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4095445,
+      37.782288
+    ]
+  },
+  {
+    "business_id": "1389564-05-251",
+    "name": "Fathers To Founders",
+    "legal_name": "Fathers To Founders",
+    "address": "1051 Market St",
+    "zip": "94103",
+    "naics": "624190",
+    "naics4": "6241",
+    "naics_description": "NAICS 6241",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411043,
+      37.781109
+    ]
+  },
+  {
+    "business_id": "1319883-12-221",
+    "name": "Shake Technologies",
+    "legal_name": "Shake Technologies",
+    "address": "1446 Market St",
+    "zip": "94102",
+    "naics": "541512",
+    "naics4": "5415",
+    "naics_description": "NAICS 5415",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4185895,
+      37.776177
+    ]
+  },
+  {
+    "business_id": "1384442-03-251",
+    "name": "Easesf",
+    "legal_name": "Ease Of Living Inc",
+    "address": "1337 Mission St 2nd Flr",
+    "zip": "94103",
+    "naics": "4445",
+    "naics4": "4445",
+    "naics_description": "NAICS 4445",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415003,
+      37.775673
+    ]
+  },
+  {
+    "business_id": "0418441-01-001",
+    "name": "San Francisco Gyrotonic",
+    "legal_name": "Spiraling Rose",
+    "address": "26 7th St",
+    "zip": "94103",
+    "naics": "713900",
+    "naics4": "7139",
+    "naics_description": "NAICS 7139",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412411,
+      37.780074
+    ]
+  },
+  {
+    "business_id": "1251353-04-201",
+    "name": "Sams American Eatery",
+    "legal_name": "Sam Incorporated",
+    "address": "1220 Market St",
+    "zip": "94102",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4156195,
+      37.778526
+    ]
+  },
+  {
+    "business_id": "1030448-06-151",
+    "name": "Fact/SF",
+    "legal_name": "Fictional Artists Contemporary Theatre/San Francisco",
+    "address": "1310 Mission St",
+    "zip": "94103",
+    "naics": "711120",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415183,
+      37.776204
+    ]
+  },
+  {
+    "business_id": "1015823-01-151",
+    "name": "Ch Parking LLC",
+    "legal_name": "Ch Service Co Holdings LLC",
+    "address": "8 10th Street Leasing Dept",
+    "zip": "94111",
+    "naics": "812930",
+    "naics4": "8129",
+    "naics_description": "NAICS 8129",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.41703706,
+      37.775997216
+    ]
+  },
+  {
+    "business_id": "1373358-10-241",
+    "name": "C & Y Garment",
+    "legal_name": "C & Y Garment Inc",
+    "address": "956 Mission St",
+    "zip": "94103",
+    "naics": "315210",
+    "naics4": "3152",
+    "naics_description": "NAICS 3152",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408064,
+      37.781955
+    ]
+  },
+  {
+    "business_id": "0478849-01-001",
+    "name": "Sf Provident Loan Association",
+    "legal_name": "Sf Provident Loan Association",
+    "address": "932 Mission St",
+    "zip": "94103",
+    "naics": "459999",
+    "naics4": "4599",
+    "naics_description": "NAICS 4599",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.407371,
+      37.782207
+    ]
+  },
+  {
+    "business_id": "1013659-12-141",
+    "name": "Ava Victoria",
+    "legal_name": "Victoria Ava",
+    "address": "953 Mission St 121",
+    "zip": "94103",
+    "naics": "711510",
+    "naics4": "7115",
+    "naics_description": "NAICS 7115",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.40738,
+      37.781559
+    ]
+  },
+  {
+    "business_id": "1381713-02-251",
+    "name": "United Sf Parking, Inc.",
+    "legal_name": "United Sf Parking Inc",
+    "address": "1023 Mission St",
+    "zip": "94103",
+    "naics": "812930",
+    "naics4": "8129",
+    "naics_description": "NAICS 8129",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.409072,
+      37.780218
+    ]
+  },
+  {
+    "business_id": "1088753-08-161",
+    "name": "Sour Flour",
+    "legal_name": "Sour Flour Corporation",
+    "address": "1182 Market St 415",
+    "zip": "94102",
+    "naics": "311800",
+    "naics4": "3118",
+    "naics_description": "NAICS 3118",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4146655,
+      37.779336
+    ]
+  },
+  {
+    "business_id": "1305446-05-221",
+    "name": "Ava 55 Ninth",
+    "legal_name": "Where I Park Usa Inc.",
+    "address": "55 9th Street",
+    "zip": "94103",
+    "naics": "54161",
+    "naics4": "5416",
+    "naics_description": "NAICS 5416",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4153225,
+      37.777014
+    ]
+  },
+  {
+    "business_id": "1323178-02-231",
+    "name": "Foodworks",
+    "legal_name": "Compass Group Usa Inc",
+    "address": "901 Mission St",
+    "zip": "94103",
+    "naics": "722300",
+    "naics4": "7223",
+    "naics_description": "NAICS 7223",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.406615,
+      37.782162
+    ]
+  },
+  {
+    "business_id": "1259050-09-201",
+    "name": "Rashi Kesarwani",
+    "legal_name": "Rashi Kesarwani",
+    "address": "1390 Market St 1150",
+    "zip": "94102",
+    "naics": "541611",
+    "naics4": "5416",
+    "naics_description": "NAICS 5416",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4174465,
+      37.777077
+    ]
+  },
+  {
+    "business_id": "1215871-03-191",
+    "name": "Mercy Housing California 82, L.P.",
+    "legal_name": "Mercy Housing California 82, L.P.",
+    "address": "1256 Market St",
+    "zip": "94102",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4160695,
+      37.77831
+    ]
+  },
+  {
+    "business_id": "0478180-01-001",
+    "name": "Miss Saigon LLC",
+    "legal_name": "Miss Saigon LLC",
+    "address": "100 6th St",
+    "zip": "94103",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087795,
+      37.780722
+    ]
+  },
+  {
+    "business_id": "1211187-01-191",
+    "name": "Binis Kitchen LLC",
+    "legal_name": "Binis Kitchen LLC",
+    "address": "1001 Howard St",
+    "zip": "94103",
+    "naics": "722513",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.407191,
+      37.779552
+    ]
+  },
+  {
+    "business_id": "0911744-65-001",
+    "name": "Starbucks Coffee #6937",
+    "legal_name": "Starbucks Corporation",
+    "address": "1390 Market St",
+    "zip": "94102",
+    "naics": "722515",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4174465,
+      37.777077
+    ]
+  },
+  {
+    "business_id": "0371564-03-001",
+    "name": "Theatre Bay Area",
+    "legal_name": "Theatre Bay Area",
+    "address": "1119 Market St Fl 2",
+    "zip": "94103",
+    "naics": "711190",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4126135,
+      37.779867
+    ]
+  },
+  {
+    "business_id": "1425252-06-261",
+    "name": "Honeybee Foods Corporation Dba Jollibee",
+    "legal_name": "Honeybee Foods Corporation",
+    "address": "934 Market St",
+    "zip": "94102",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408703,
+      37.783854
+    ]
+  },
+  {
+    "business_id": "1291595-11-211",
+    "name": "Moesif, Inc",
+    "legal_name": "Moesif, Inc",
+    "address": "1151 Mission St",
+    "zip": "94103",
+    "naics": "541519",
+    "naics4": "5415",
+    "naics_description": "NAICS 5415",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411826,
+      37.778049
+    ]
+  },
+  {
+    "business_id": "1352668-02-241",
+    "name": "Supremo Pizza Inc",
+    "legal_name": "Supremo Pizza Inc",
+    "address": "87 6th St",
+    "zip": "94103",
+    "naics": "722513",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087165,
+      37.781289
+    ]
+  },
+  {
+    "business_id": "1358281-04-241",
+    "name": "Holy Stitch!",
+    "legal_name": "Dash Julian P",
+    "address": "1059 Market St",
+    "zip": "94103",
+    "naics": "459130",
+    "naics4": "4591",
+    "naics_description": "NAICS 4591",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4112905,
+      37.78092
+    ]
+  },
+  {
+    "business_id": "1226981-07-191",
+    "name": "Compass Family Services",
+    "legal_name": "Compass Family Services",
+    "address": "37 Grove St",
+    "zip": "94102",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4159705,
+      37.778616
+    ]
+  },
+  {
+    "business_id": "1409715-02-261",
+    "name": "Pump.Co",
+    "legal_name": "Pump Billing Inc",
+    "address": "1455 Market St",
+    "zip": "94103",
+    "naics": "541611",
+    "naics4": "5416",
+    "naics_description": "NAICS 5416",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.418054,
+      37.775862
+    ]
+  },
+  {
+    "business_id": "1210596-01-191",
+    "name": "Bei San Francisco",
+    "legal_name": "Com Howard I LLC",
+    "address": "50 8th St",
+    "zip": "94103",
+    "naics": "721072",
+    "naics4": "7210",
+    "naics_description": "NAICS 7210",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4142875,
+      37.777572
+    ]
+  },
+  {
+    "business_id": "0483914-01-001",
+    "name": "Enertia Designs Inc",
+    "legal_name": "Enertia Designs Inc",
+    "address": "1167 Mission St Fl 1",
+    "zip": "94103",
+    "naics": "54131",
+    "naics4": "5413",
+    "naics_description": "NAICS 5413",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412213,
+      37.777743
+    ]
+  },
+  {
+    "business_id": "1276434-04-211",
+    "name": "Convalesce, Inc.",
+    "legal_name": "Convalesce, Inc.",
+    "address": "479 Jessie St.",
+    "zip": "94103",
+    "naics": "541711",
+    "naics4": "5417",
+    "naics_description": "NAICS 5417",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4086985,
+      37.781721
+    ]
+  },
+  {
+    "business_id": "1367265-07-241",
+    "name": "Richmond Area Multi-Services, Inc.",
+    "legal_name": "Richmond Area Multi Serv Inc",
+    "address": "1153 Mission St",
+    "zip": "94103",
+    "naics": "621498",
+    "naics4": "6214",
+    "naics_description": "NAICS 6214",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.411826,
+      37.778049
+    ]
+  },
+  {
+    "business_id": "1394699-07-251",
+    "name": "Industrious",
+    "legal_name": "Taara Connect, Inc.",
+    "address": "945 Market St",
+    "zip": "94103",
+    "naics": "334220",
+    "naics4": "3342",
+    "naics_description": "NAICS 3342",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087885,
+      37.782891
+    ]
+  },
+  {
+    "business_id": "0301360-01-001",
+    "name": "Gar May Garment Inc",
+    "legal_name": "Gar May Garment Inc",
+    "address": "984 Mission St Fl 4",
+    "zip": "94103",
+    "naics": "3100",
+    "naics4": "3100",
+    "naics_description": "NAICS 3100",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408532,
+      37.781586
+    ]
+  },
+  {
+    "business_id": "0305411-04-001",
+    "name": "Tip Top Grocery Market",
+    "legal_name": "Rantisi Karim",
+    "address": "84 -90 Turk St",
+    "zip": "94102",
+    "naics": "445100",
+    "naics4": "4451",
+    "naics_description": "NAICS 4451",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.410593,
+      37.783467
+    ]
+  },
+  {
+    "business_id": "1389506-05-251",
+    "name": "Artsightful",
+    "legal_name": "Amy Kweskin",
+    "address": "1446 Market St",
+    "zip": "94102",
+    "naics": "541611",
+    "naics4": "5416",
+    "naics_description": "NAICS 5416",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4185895,
+      37.776177
+    ]
+  },
+  {
+    "business_id": "1244389-01-201",
+    "name": "Alder Hotel",
+    "legal_name": "Episcopal Community Services",
+    "address": "175 6th St",
+    "zip": "94103",
+    "naics": "624100",
+    "naics4": "6241",
+    "naics_description": "NAICS 6241",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4073755,
+      37.780209
+    ]
+  },
+  {
+    "business_id": "1347357-11-231",
+    "name": "Exclusive Parking Management",
+    "legal_name": "Exclusive Parking Management LLC",
+    "address": "8 10th St",
+    "zip": "94103",
+    "naics": "812930",
+    "naics4": "8129",
+    "naics_description": "NAICS 8129",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4172665,
+      37.775826
+    ]
+  },
+  {
+    "business_id": "1308480-06-221",
+    "name": "Sf Apparel Inc",
+    "legal_name": "Sf Apparel Inc",
+    "address": "960 Mission St Fl 2nd",
+    "zip": "94103",
+    "naics": "315250",
+    "naics4": "3152",
+    "naics_description": "NAICS 3152",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408064,
+      37.781955
+    ]
+  },
+  {
+    "business_id": "1427600-07-261",
+    "name": "Metro By T-Mobile",
+    "legal_name": "Techno Ca LLC",
+    "address": "923 Market St",
+    "zip": "94103",
+    "naics": "517122",
+    "naics4": "5171",
+    "naics_description": "NAICS 5171",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408379,
+      37.783341
+    ]
+  },
+  {
+    "business_id": "1244387-01-201",
+    "name": "Alder Hotel",
+    "legal_name": "Episcopal Community Services",
+    "address": "175 6th St",
+    "zip": "94103",
+    "naics": "624100",
+    "naics4": "6241",
+    "naics_description": "NAICS 6241",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4073755,
+      37.780209
+    ]
+  },
+  {
+    "business_id": "1404375-11-251",
+    "name": "Roar Shack",
+    "legal_name": "The Living Earth Show",
+    "address": "34 7th St",
+    "zip": "94103",
+    "naics": "711130",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412213,
+      37.779921
+    ]
+  },
+  {
+    "business_id": "1167436-11-171",
+    "name": "Sunnydale Block 6 Housing Partnership, Lp",
+    "legal_name": "Sunnydale Block 6 Housing Partnership",
+    "address": "1360 Mission St 300",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4154845,
+      37.775799
+    ]
+  },
+  {
+    "business_id": "1203637-10-181",
+    "name": "The Pawn Shop",
+    "legal_name": "The Pawn Shop LLC",
+    "address": "993 Mission St",
+    "zip": "94103",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4083475,
+      37.781064
+    ]
+  },
+  {
+    "business_id": "1180123-02-181",
+    "name": "Tray.Io, Inc",
+    "legal_name": "Tray. Io Inc",
+    "address": "1161 Mission St",
+    "zip": "94103",
+    "naics": "541511",
+    "naics4": "5415",
+    "naics_description": "NAICS 5415",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4120105,
+      37.777905
+    ]
+  },
+  {
+    "business_id": "1323038-02-231",
+    "name": "Canteen Refreshment Services",
+    "legal_name": "Compass Group Usa Inc",
+    "address": "901 Mission St",
+    "zip": "94103",
+    "naics": "722300",
+    "naics4": "7223",
+    "naics_description": "NAICS 7223",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.406615,
+      37.782162
+    ]
+  },
+  {
+    "business_id": "0484401-01-001",
+    "name": "Tulan Vietnamese Restaurant",
+    "legal_name": "Tulan Vietnamese Restaurant",
+    "address": "8 6th St",
+    "zip": "94103",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4101925,
+      37.781874
+    ]
+  },
+  {
+    "business_id": "0318928-04-001",
+    "name": "John W Deroy Chiropractic Corp",
+    "legal_name": "John W De Roy Chiroprac Corp",
+    "address": "26 7th St",
+    "zip": "94103",
+    "naics": "621310",
+    "naics4": "6213",
+    "naics_description": "NAICS 6213",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412411,
+      37.780074
+    ]
+  },
+  {
+    "business_id": "1373850-11-241",
+    "name": "Hotel Garrett",
+    "legal_name": "Hg Sf Holdings LLC",
+    "address": "112 7th St",
+    "zip": "94103",
+    "naics": "721110",
+    "naics4": "7211",
+    "naics_description": "NAICS 7211",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4107775,
+      37.778904
+    ]
+  },
+  {
+    "business_id": "1299938-03-221",
+    "name": "1064 Mission Chefs Training Room 155",
+    "legal_name": "Episcopal Community Services",
+    "address": "1068 Mission St",
+    "zip": "94103",
+    "naics": "624100",
+    "naics4": "6241",
+    "naics_description": "NAICS 6241",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.410404,
+      37.780488
+    ]
+  },
+  {
+    "business_id": "0467522-01-001",
+    "name": "Third & Leconte Assoc A Ca Lp",
+    "legal_name": "Third & Leconte Assoc A Ca Lp",
+    "address": "1360 Mission St Fl 3",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4154845,
+      37.775799
+    ]
+  },
+  {
+    "business_id": "1178131-02-181",
+    "name": "Conard House Inc.",
+    "legal_name": "Conard House Inc",
+    "address": "1385 Mission St 200",
+    "zip": "94103",
+    "naics": "624229",
+    "naics4": "6242",
+    "naics_description": "NAICS 6242",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.415381,
+      37.775376
+    ]
+  },
+  {
+    "business_id": "0940334-05-001",
+    "name": "Lines Contemporary Ballet",
+    "legal_name": "Alonzo King Lines Ballet",
+    "address": "26 7th St",
+    "zip": "94103",
+    "naics": "711120",
+    "naics4": "7111",
+    "naics_description": "NAICS 7111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.412411,
+      37.780074
+    ]
+  },
+  {
+    "business_id": "1024600-04-151",
+    "name": "Chico's Pizza",
+    "legal_name": "Sados Corporation",
+    "address": "131 6th St",
+    "zip": "94103",
+    "naics": "722513",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4080685,
+      37.780866
+    ]
+  },
+  {
+    "business_id": "1302079-04-221",
+    "name": "Solano Pharmacy #2",
+    "legal_name": "Solano Pharmacy",
+    "address": "1021 Mission St",
+    "zip": "94103",
+    "naics": "456110",
+    "naics4": "4561",
+    "naics_description": "NAICS 4561",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.408919,
+      37.780344
+    ]
+  },
+  {
+    "business_id": "0403990-01-001",
+    "name": "Golden Auto Muffler & Brake",
+    "legal_name": "Golden Auto Muffler & Brake",
+    "address": "998 Folsom St",
+    "zip": "94107",
+    "naics": "8111",
+    "naics4": "8111",
+    "naics_description": "NAICS 8111",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.405607,
+      37.778814
+    ]
+  },
+  {
+    "business_id": "1278937-05-211",
+    "name": "The Bite",
+    "legal_name": "Sahin Inc",
+    "address": "996 Mission St",
+    "zip": "94103",
+    "naics": "722511",
+    "naics4": "7225",
+    "naics_description": "NAICS 7225",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4087165,
+      37.78128
+    ]
+  },
+  {
+    "business_id": "1123854-10-161",
+    "name": "Richmond Area Multi Serv Inc",
+    "legal_name": "Richmond Area Multi Serv Inc",
+    "address": "1235 Mission St",
+    "zip": "94103",
+    "naics": "621498",
+    "naics4": "6214",
+    "naics_description": "NAICS 6214",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4136485,
+      37.776897
+    ]
+  },
+  {
+    "business_id": "1056681-02-161",
+    "name": "Sf City Attorneys Office",
+    "legal_name": "Cra International Inc",
+    "address": "1390 Market St",
+    "zip": "94102",
+    "naics": "541990",
+    "naics4": "5419",
+    "naics_description": "NAICS 5419",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.4174465,
+      37.777077
+    ]
+  },
+  {
+    "business_id": "1137701-02-171",
+    "name": "Dcmn, Inc.",
+    "legal_name": "Dcmn, Inc.",
+    "address": "995 Market Street",
+    "zip": "94103",
+    "naics": "541810",
+    "naics4": "5418",
+    "naics_description": "NAICS 5418",
+    "corridor": "Central Market",
+    "coordinates": [
+      -122.409756,
+      37.78209
+    ]
+  }
+]

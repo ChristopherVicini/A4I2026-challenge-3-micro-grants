@@ -2,6 +2,9 @@
 
 **Agents for Impact 2026**
 
+> 🚀 **LIVE PUBLIC DASHBOARD:** **[https://saishwaryashinde-arch.github.io/A4I2026-challenge-3-micro-grants/](https://saishwaryashinde-arch.github.io/A4I2026-challenge-3-micro-grants/)**  
+> *Interactive Corridor Economic Resilience Command Center — No installation or login required. Works 24/7 on any desktop or mobile browser.*
+
 ---
 
 ## Why this one matters
