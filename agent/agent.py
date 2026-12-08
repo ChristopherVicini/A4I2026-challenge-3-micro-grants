@@ -12,9 +12,14 @@ try:
 except ImportError:
     HAS_GENAI = False
 
-from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
-from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
+try:
+    from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT
+    from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
+    from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
+except ImportError:
+    from .prompts import CIVICGRAPH_SYSTEM_PROMPT
+    from .tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
+    from .tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
 from google.adk.agents import Agent
 
 class CivicGraphAdvisorAgent:
