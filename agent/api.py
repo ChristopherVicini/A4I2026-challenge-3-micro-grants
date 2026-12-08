@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List
 from agent.agent import CivicGraphAdvisorAgent
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
+from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
 
 app = FastAPI(title="CivicGraph Advisor API", version="1.0.0")
 
@@ -46,3 +46,30 @@ def get_business_graph(business_id: str):
         "downstream": downstream,
         "upstream": upstream
     }
+
+@app.get("/api/businesses")
+def get_businesses(
+    corridor: Optional[str] = None,
+    limit: int = 50,
+    search: Optional[str] = None,
+):
+    """
+    Returns a list of businesses in the corridor.
+    Supports optional query filters:
+      - corridor: filter by corridor name (e.g. 'Central Market')
+      - search: text search by business name or address
+      - limit: max number of businesses to return (default 50)
+    """
+    return list_businesses(corridor=corridor, limit=limit, search=search)
+
+@app.get("/api/businesses/{business_id}")
+def get_business(business_id: str):
+    """
+    Returns details for a single business by business_id.
+    """
+    res = list_businesses(search=business_id, limit=1)
+    matching = res.get("businesses", [])
+    if matching:
+        return {"status": "success", "business": matching[0]}
+    return {"status": "error", "message": f"Business '{business_id}' not found"}
+

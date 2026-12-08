@@ -13,8 +13,9 @@ except ImportError:
     HAS_GENAI = False
 
 from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
+from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
 from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
+from google.adk.agents import Agent
 
 class CivicGraphAdvisorAgent:
     """
@@ -127,6 +128,21 @@ We recommend deploying a **Multi-Cluster Resilience Portfolio** totaling $35,000
   * *Modeled Data:* BEA direct requirements industry-to-industry purchase averages and Census LEHD worker footfall allocations.
 • **Limitation:** Commercial lease and arrears records are private and unmeasured; grant impacts model survival probability rather than guaranteed permanent solvency.
 """
+
+# Expose root_agent for ADK (Agent Development Kit) CLI & Web UI
+root_agent = Agent(
+    name="civicgraph_advisor",
+    model="gemini-2.5-flash",
+    description="CivicGraph Advisor: Network-aware municipal micro-grant allocation agent.",
+    instruction=CIVICGRAPH_SYSTEM_PROMPT,
+    tools=[
+        list_businesses,
+        trace_downstream_cascade,
+        check_upstream_vendors,
+        audit_demographic_equity,
+        optimize_grant_portfolio,
+    ],
+)
 
 if __name__ == "__main__":
     agent = CivicGraphAdvisorAgent()
