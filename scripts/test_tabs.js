@@ -15,7 +15,7 @@ const checks = [
   { name: 'Audit content hidden by default', test: indexHtml.includes('id="dossier-tab-content-audit" class="flex flex-col gap-5 hidden"') },
   { name: 'Support content hidden by default', test: indexHtml.includes('id="dossier-tab-content-support" class="flex flex-col gap-5 hidden"') },
   { name: 'Index has switchDossierTab function', test: indexHtml.includes('function switchDossierTab(') },
-  { name: 'switchDossierTab handles leaflet invalidateSize', test: indexHtml.includes('leafletMapInstance.invalidateSize()') },
+  { name: 'Tab 1 reflects Overview & Economic Impact', test: indexHtml.includes('1. 📄 Overview & Economic Impact') },
   { name: 'Print CSS hides tab bar', test: indexHtml.includes('#v1-dossier-tab-bar') && indexHtml.includes('@media print') },
   { name: 'Print CSS displays overview and audit content', test: indexHtml.includes('#dossier-tab-content-overview, #dossier-tab-content-audit') },
   { name: 'frontend/index.html identical to index.html', test: indexHtml === frontendHtml }

@@ -206,76 +206,36 @@
   </header>
 
   <!-- UNDERWRITER TRIAGE & MACRO ALLOCATION TOOLBAR -->
-  <nav class="bg-white border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30 shadow-xs">
-    
-    <!-- Left: Verdict Filters & Sorting -->
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
-        <i data-lucide="filter" class="w-3.5 h-3.5"></i> Triage:
-      </span>
-      
-      <button id="filter-btn-ALL" onclick="setFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-xs">
-        All Files <span class="bg-blue-700 text-blue-100 px-1.5 py-0.2 rounded-full text-[10px]" id="count-all">11</span>
-      </button>
-
-      <button id="filter-btn-APPROVE" onclick="setFilter('APPROVE')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Approved Keystones <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-full text-[10px]" id="count-approve">4</span>
-      </button>
-
-      <button id="filter-btn-REVIEW" onclick="setFilter('REVIEW')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Conditional / Waitlist <span class="bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded-full text-[10px]" id="count-review">3</span>
-      </button>
-
-      <button id="filter-btn-DEFER" onclick="setFilter('DEFER')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <span class="w-2 h-2 rounded-full bg-slate-400"></span> Deferred & Re-Routed <span class="bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded-full text-[10px]" id="count-defer">4</span>
-      </button>
-
-      <div class="h-6 w-px bg-slate-200 mx-1 hidden md:block"></div>
-
-      <!-- Quick Dossier Workflow Stage Switcher in Sticky Nav -->
-      <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-        <span class="text-[10px] uppercase font-bold text-slate-400 px-1.5 hidden xl:inline">Stage:</span>
-        <button id="nav-tab-btn-overview" onclick="switchDossierTab('overview')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white shadow-xs cursor-pointer flex items-center gap-1.5">
-          <i data-lucide="map" class="w-3.5 h-3.5"></i>
-          <span>1. Overview</span>
-        </button>
-        <button id="nav-tab-btn-audit" onclick="switchDossierTab('audit')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
-          <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
-          <span>2. Due Diligence</span>
-        </button>
-        <button id="nav-tab-btn-support" onclick="switchDossierTab('support')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
-          <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
-          <span>3. Alternative Help</span>
-        </button>
+  <nav class="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30 shadow-xs">
+    <!-- Left: Clean Title & Economic Context -->
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shadow-xs shrink-0">
+        SF
       </div>
-
-      <div class="h-6 w-px bg-slate-200 mx-1 hidden md:block"></div>
-
-      <!-- Quick Sort Dropdown -->
-      <div class="flex items-center gap-1.5 text-xs text-slate-600">
-        <span class="font-semibold text-slate-500">Sort:</span>
-        <select id="v1-sort-select" onchange="setSort(this.value)" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="mcsScore">Corridor Impact (MCS Score)</option>
-          <option value="requested_desc">Grant Amount ($ High-Low)</option>
-          <option value="partners_desc">Downstream Partners Relying</option>
-          <option value="jobs_desc">Local Jobs Protected</option>
-        </select>
+      <div>
+        <h1 class="text-sm font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+          Small Business Micro-Grant Underwriting Portal
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+            Central Market & Tenderloin
+          </span>
+        </h1>
+        <p class="text-[11px] text-slate-500">BEA Input-Output Economic Multiplier & Supply Chain Decision Support</p>
       </div>
     </div>
 
-    <!-- Right: Macro Allocation Status Banner -->
-    <div class="flex items-center gap-4 text-xs">
-      <div class="hidden xl:flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5">
+    <!-- Right: Clean Macro Allocation Status Indicators -->
+    <div class="flex items-center gap-3 text-xs">
+      <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
         <div class="flex flex-col">
-          <span class="text-[10px] uppercase font-bold text-slate-400">Target Allocation</span>
-          <span class="font-extrabold text-slate-900">$50,000 / $50,000 (100%)</span>
+          <span class="text-[9px] uppercase font-bold text-slate-400">Total Program Cap</span>
+          <span class="font-extrabold text-slate-900 text-xs">$50,000 / $50,000</span>
         </div>
-        <div class="w-20 bg-slate-200 rounded-full h-2 overflow-hidden">
-          <div class="bg-emerald-500 h-2 rounded-full" style="width: 100%"></div>
+        <div class="w-16 bg-slate-200 rounded-full h-1.5 overflow-hidden">
+          <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%"></div>
         </div>
       </div>
 
-      <div class="hidden lg:flex items-center gap-2">
+      <div class="hidden sm:flex items-center gap-2">
         <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-[11px] flex items-center gap-1.5">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 4 Keystones Funded
         </span>
@@ -283,7 +243,7 @@
           <i data-lucide="users" class="w-3.5 h-3.5"></i> 56 Jobs Protected
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 text-purple-800 font-extrabold text-[11px] flex items-center gap-1.5">
-          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> $1.20M Commerce Preserved
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 26.4x Economic Leverage
         </span>
       </div>
     </div>
@@ -309,12 +269,24 @@
         </button>
       </div>
 
-      <!-- Quick Triage Search Filter -->
-      <div class="p-3 border-b border-slate-100 bg-slate-50/40 flex gap-2">
+      <!-- Quick Triage Search & Sort -->
+      <div class="p-3 border-b border-slate-100 bg-slate-50/50 flex flex-col gap-2.5">
         <div class="relative w-full">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
           <input type="text" id="v1-search-input" placeholder="Search applicant, address, or NAICS..." 
-            class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-medium">
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-600 px-0.5">
+          <span class="font-bold text-slate-500 text-[11px] flex items-center gap-1.5">
+            <i data-lucide="arrow-down-up" class="w-3.5 h-3.5 text-slate-400"></i> Sort Queue:
+          </span>
+          <select id="v1-sort-select" onchange="setSort(this.value)" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 shadow-2xs">
+            <option value="mcsScore">Corridor Impact (MCS Score)</option>
+            <option value="requested_desc">Grant Amount ($ High-Low)</option>
+            <option value="partners_desc">Downstream Partners Relying</option>
+            <option value="jobs_desc">Local Jobs Protected</option>
+          </select>
         </div>
       </div>
 
@@ -395,8 +367,8 @@
           
           <div id="v1-dossier-tab-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200 shadow-xs">
             <button id="dossier-tab-btn-overview" onclick="switchDossierTab('overview')" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-md border-b-2 border-blue-800 cursor-pointer">
-              <i data-lucide="map" class="w-4 h-4 text-white"></i>
-              <span>1. 🗺️ Overview & Supply Web</span>
+              <i data-lucide="file-text" class="w-4 h-4 text-white"></i>
+              <span>1. 📄 Overview & Economic Impact</span>
             </button>
             <button id="dossier-tab-btn-audit" onclick="switchDossierTab('audit')" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 border border-slate-300 shadow-xs cursor-pointer">
               <i data-lucide="clipboard-check" class="w-4 h-4 text-purple-600"></i>
@@ -487,89 +459,24 @@
           </div>
         </div>
 
-        <!-- Geographic Location & Google Maps Corridor Footprint -->
-
-          <div id="map-container-box" class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
-          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-xs text-slate-900 flex items-center gap-2 flex-wrap">
-                  Interactive Corridor Footprint & Commercial Supply Web
-                  <span id="v1-map-transit" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                    Market & 7th St (Civic Center BART)
-                  </span>
-                </h3>
-              </div>
-            </div>
-            
-            <div class="flex items-center gap-2 flex-wrap self-end md:self-center">
-              <!-- Animated Edge Filter Pills -->
-              <div class="bg-slate-200/90 p-0.5 rounded-lg flex text-[10px] font-extrabold shadow-2xs">
-                <button id="conn-filter-all" onclick="setConnectionFilter('ALL')" class="px-2.5 py-1 rounded-md bg-blue-600 text-white transition shadow-2xs">
-                  All Links (<span id="conn-count-all">0</span>)
-                </button>
-                <button id="conn-filter-suppliers" onclick="setConnectionFilter('SUPPLIERS')" class="px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition">
-                  🚚 Upstream (<span id="conn-count-suppliers">0</span>)
-                </button>
-                <button id="conn-filter-buyers" onclick="setConnectionFilter('BUYERS')" class="px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition">
-                  📦 Downstream (<span id="conn-count-buyers">0</span>)
-                </button>
-              </div>
-
-              <!-- Map View Toggle -->
-              <div class="bg-slate-200/80 p-0.5 rounded-lg flex text-[11px] font-bold">
-                <button id="map-mode-corridor" onclick="setMapMode('corridor')" class="px-2.5 py-1 rounded-md bg-blue-600 text-white transition shadow-2xs">
-                  Corridor Cluster (All 11)
-                </button>
-                <button id="map-mode-storefront" onclick="setMapMode('storefront')" class="px-2.5 py-1 rounded-md text-slate-700 hover:text-slate-900 transition">
-                  Google Maps Storefront
-                </button>
-              </div>
-              <a id="v1-gmaps-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" 
-                class="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg transition flex items-center gap-1 shadow-2xs">
-                <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-600"></i> Open in Google Maps
-              </a>
-            </div>
+        <!-- Connected Commercial B2B Supply & Buyer Network -->
+        <div class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-2">
+              <i data-lucide="network" class="w-4 h-4 text-blue-600"></i>
+              Connected Commercial Ecosystem: Upstream Suppliers & Downstream Buyers
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800 border border-blue-200">
+              Verified B2B Links
+            </span>
           </div>
 
-          <!-- Map Viewports -->
-          <div class="relative w-full h-[360px] bg-slate-100">
-            <!-- Mode 1: Leaflet Interactive Cluster Map with supply lines & all 11 pins -->
-            <div id="corridor-leaflet-map" class="w-full h-full z-10"></div>
-
-            <!-- Mode 2: Google Maps Embed iframe -->
-            <iframe id="v1-gmap-iframe" class="hidden w-full h-full border-0 z-20" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
-
-            <!-- Legend Overlay for Corridor Map -->
-            <div id="map-legend-overlay" class="absolute bottom-2 left-2 z-[400] bg-white/95 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-slate-200/80 shadow-xs text-[10px] space-y-1">
-              <div class="font-bold text-slate-700 flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block animate-ping"></span>
-                <span>Commercial Supply Relationships:</span>
-              </div>
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="flex items-center gap-1 text-slate-800 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 border border-white"></span> ⭐ Selected Hub</span>
-                <span class="flex items-center gap-1 text-emerald-800 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white"></span> 📦 Downstream Buyer</span>
-                <span class="flex items-center gap-1 text-purple-800 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 border border-white"></span> 🚚 Upstream Supplier</span>
-                <span class="flex items-center gap-1 text-slate-400 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Other Corridors</span>
-              </div>
-              <div class="text-[9px] text-slate-500 border-t border-slate-100 pt-0.5 flex items-center gap-3">
-                <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-500 inline-block"></span> Green dash = Sells To</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-purple-500 inline-block"></span> Purple dash = Buys From</span>
-                <span class="text-blue-600 font-bold">Labels show $/yr & walking time</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Connected Corridor Ecosystem Ribbon (Intuitive Commercial Pipeline) -->
-          <div id="v1-connected-network-ribbon" class="p-4 bg-slate-50/70 border-t border-slate-200 space-y-3">
-            <!-- Dynamic 3-Column Pipeline Rendered by JavaScript -->
+          <!-- Dynamic 3-Column Pipeline Rendered by JavaScript -->
+          <div id="v1-connected-network-ribbon" class="p-4 bg-white space-y-3">
           </div>
         </div>
-        
-          <!-- Stage 1 Footer: Jump to Stage 2 -->
+
+        <!-- Stage 1 Footer: Jump to Stage 2 -->
           <div class="pt-3 border-t border-slate-200 flex justify-end">
             <button onclick="switchDossierTab('audit')" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
               <span>Next Stage: Due Diligence & Risk Audit</span>
@@ -1586,6 +1493,9 @@
     
 
     // Map & UI State Variables
+    
+
+    // Map & UI State Variables
     let leafletMapInstance = null;
     let leafletMarkers = {};
     // 23 Validated Pairwise Commercial Supply Edges Linking all 11 Mid-Market Businesses
@@ -1697,7 +1607,7 @@
       if (tabKey === 'overview' && typeof leafletMapInstance !== 'undefined' && leafletMapInstance) {
         setTimeout(() => {
           leafletMapInstance.invalidateSize();
-          if (typeof updateMapSelection === 'function') updateMapSelection();
+          // map removed
         }, 80);
       }
 
@@ -2103,9 +2013,7 @@
                   distMeters + 'm • ' + walkMin + ' min walk' +
                 '</span>' +
                 '<div class="flex items-center gap-1">' +
-                  '<button onclick="focusConnectionOnMap(this.dataset.from, this.dataset.to)" data-from="' + supplierApp.id + '" data-to="' + currentApplicant.id + '" class="px-2 py-0.5 text-[10px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 rounded transition">' +
-                    '🎯 Focus Map' +
-                  '</button>' +
+                  '' +
                   '<button onclick="selectApplicant(this.dataset.id)" data-id="' + supplierApp.id + '" class="px-2 py-0.5 text-[10px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded transition">' +
                     '📋 Dossier' +
                   '</button>' +
@@ -2155,9 +2063,7 @@
                   distMeters + 'm • ' + walkMin + ' min walk' +
                 '</span>' +
                 '<div class="flex items-center gap-1">' +
-                  '<button onclick="focusConnectionOnMap(this.dataset.from, this.dataset.to)" data-from="' + currentApplicant.id + '" data-to="' + buyerApp.id + '" class="px-2 py-0.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded transition">' +
-                    '🎯 Focus Map' +
-                  '</button>' +
+                  '' +
                   '<button onclick="selectApplicant(this.dataset.id)" data-id="' + buyerApp.id + '" class="px-2 py-0.5 text-[10px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded transition">' +
                     '📋 Dossier' +
                   '</button>' +
@@ -2642,7 +2548,7 @@
         if (activeDossierTab === 'overview' && typeof leafletMapInstance !== 'undefined' && leafletMapInstance) {
           setTimeout(() => {
             leafletMapInstance.invalidateSize();
-            initCorridorMap();
+            // initCorridorMap removed
           }, 150);
         }
       }
@@ -2652,7 +2558,7 @@
     document.getElementById("v1-search-input").oninput = renderUnderwriterQueue;
     renderUnderwriterQueue();
     renderDossier();
-    setTimeout(initCorridorMap, 300);
+    // setTimeout map removed
 
     // Modal Handlers
     const modal = document.getElementById("supplier-modal");
