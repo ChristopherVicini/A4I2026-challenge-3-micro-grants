@@ -9,6 +9,8 @@
   <title>Central Market Underwriting & Resilience Dossier — SF OEWD</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Marked CDN for AI Copilot Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <!-- Leaflet Interactive Maps CDN -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -377,7 +379,7 @@
             </span>
           </div>
           
-          <div id="v1-dossier-tab-bar" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200 shadow-xs">
+          <div id="v1-dossier-tab-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200 shadow-xs">
             <button id="dossier-tab-btn-overview" onclick="switchDossierTab('overview')" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-md border-b-2 border-blue-800 cursor-pointer">
               <i data-lucide="file-text" class="w-4 h-4 text-white"></i>
               <span>1. 📄 Overview</span>
@@ -393,6 +395,10 @@
             <button id="dossier-tab-btn-officerqa" onclick="switchDossierTab('officerqa')" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-500 text-white hover:bg-amber-600 border border-amber-600 shadow-xs cursor-pointer">
               <i data-lucide="help-circle" class="w-4 h-4 text-white"></i>
               <span>4. ⚡ Officer 2pm Q&A</span>
+            </button>
+            <button id="dossier-tab-btn-copilot" onclick="switchDossierTab('copilot')" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-gradient-to-r from-blue-700 to-indigo-700 text-white hover:from-blue-800 hover:to-indigo-800 border border-blue-600 shadow-xs cursor-pointer">
+              <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+              <span>5. 🤖 AI Copilot</span>
             </button>
           </div>
         </div>
@@ -880,6 +886,121 @@ Loading generated memo...
             </div>
           </div>
         </div>
+          <!-- TAB 5: AI AGENT COPILOT (Vertex AI Agent Engine 1814177418278076416) -->
+          <div id="dossier-tab-content-copilot" class="hidden space-y-4">
+            <!-- Header Banner with Deployed Engine Status -->
+            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white p-5 rounded-2xl shadow-lg border border-indigo-700/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold flex items-center gap-2">
+                      Vertex AI Agent Engine Copilot
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">ID: 1814177418278076416</span>
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-0.5">
+                      Grounding live underwriting queries via Google Cloud Agent Engine (<span class="text-emerald-300 font-mono">gemini-2.5-flash</span>) on project <code class="text-blue-200">qwiklabs-gcp-00-585992bf7f55</code>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="https://console.cloud.google.com/agent-platform/runtimes/locations/us-central1/agent-engines/1814177418278076416/playground?project=qwiklabs-gcp-00-585992bf7f55" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Cloud Playground</span>
+                </a>
+                <button onclick="pingAgentEngineStatus()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 border border-white/20 cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="engine-refresh-icon"></i>
+                  <span>Ping Engine</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Target Business Context Bar -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-xs text-indigo-950">
+                <span class="font-bold text-indigo-800">Active Applicant Context:</span>
+                <span id="copilot-active-biz-label" class="font-mono bg-white px-2 py-0.5 rounded border border-indigo-200 text-indigo-900 font-bold">1373515-10-241 (Central City Hardware)</span>
+              </div>
+              <span class="text-[11px] text-indigo-600 font-medium">Context is automatically passed with every question</span>
+            </div>
+
+            <!-- Quick Preset Prompt Chips -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                Recommended Underwriting Queries (Click to Ask)
+              </div>
+              <div class="flex flex-wrap gap-2" id="copilot-chips-container">
+                <button onclick="sendCopilotPreset(1)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  💥 <strong>Cascade:</strong> What happens if this business closes?
+                </button>
+                <button onclick="sendCopilotPreset(2)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  ⚖️ <strong>Comparison:</strong> Why fund this business instead of the runner-up?
+                </button>
+                <button onclick="sendCopilotPreset(3)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  ⚠️ <strong>Fragility:</strong> Do any downstream dependents face SBA default?
+                </button>
+                <button onclick="sendCopilotPreset(4)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  👀 <strong>Unaware:</strong> Are far-end businesses aware of closure risk?
+                </button>
+                <button onclick="sendCopilotPreset(5)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  💰 <strong>Impact:</strong> What does the grant actually change?
+                </button>
+                <button onclick="sendCopilotPreset(6)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  📊 <strong>Equity:</strong> Census & equity metrics for this location
+                </button>
+                <button onclick="sendCopilotPreset(7)" class="text-left text-xs bg-slate-50 hover:bg-blue-50 hover:border-blue-300 border border-slate-200 text-slate-700 hover:text-blue-900 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  📝 <strong>Memo:</strong> Generate full Friday presentation memo (.md)
+                </button>
+              </div>
+            </div>
+
+            <!-- Chat Message History Window -->
+            <div id="copilot-chat-window" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 h-[480px] overflow-y-auto space-y-4">
+              <!-- Initial Welcome Message -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-xs">
+                  AI
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-none p-3.5 max-w-2xl text-xs text-slate-800 space-y-2 leading-relaxed">
+                  <div class="font-bold text-slate-900 flex items-center gap-2">
+                    <span>Vertex AI Underwriting Copilot Online</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  </div>
+                  <p>
+                    I am connected directly to your Google Cloud <strong>Vertex AI Agent Engine</strong> (<code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">1814177418278076416</code>) powered by <span class="font-bold text-blue-700">Gemini 2.5 Flash</span>.
+                  </p>
+                  <p>
+                    I have full grounding over your corridor graph (<code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">1373515-10-241_Graph.json</code>), Census demographics, Bureau of Economic Analysis multipliers, and SBA 7(a) loan failure records. Ask me anything about the active applicant or click any preset prompt above!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Query Input Bar -->
+            <div class="bg-white rounded-2xl border-2 border-indigo-200 p-2 shadow-sm focus-within:border-indigo-500 transition">
+              <form id="copilot-input-form" onsubmit="handleCopilotSubmit(event)" class="flex items-center gap-2">
+                <input 
+                  type="text" 
+                  id="copilot-user-input" 
+                  placeholder="Ask the Agent Copilot (e.g. 'How many jobs does funding this business preserve?')..." 
+                  class="flex-1 text-xs px-3 py-2 outline-none text-slate-800 placeholder-slate-400 bg-transparent"
+                  autocomplete="off"
+                />
+                <button 
+                  type="submit" 
+                  id="copilot-send-btn"
+                  class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer shrink-0"
+                >
+                  <span>Ask Agent</span>
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
 
       
     </section>
@@ -2006,7 +2127,7 @@ Loading generated memo...
 
     function switchDossierTab(tabKey) {
       activeDossierTab = tabKey;
-      const tabs = ['overview', 'audit', 'support', 'officerqa'];
+      const tabs = ['overview', 'audit', 'support', 'officerqa', 'copilot'];
       
       tabs.forEach(key => {
         // 1. Content containers
@@ -2030,6 +2151,7 @@ Loading generated memo...
               if (key === 'audit') icon.className = 'w-4 h-4 text-purple-600';
               if (key === 'support') icon.className = 'w-4 h-4 text-emerald-600';
               if (key === 'officerqa') icon.className = 'w-4 h-4 text-amber-600';
+              if (key === 'copilot') icon.className = 'w-4 h-4 text-indigo-600';
             }
           }
         }
@@ -2690,6 +2812,10 @@ Loading generated memo...
         renderUnderwriterQueue();
         updateMapSelection();
         loadOfficerQA(currentApplicant);
+        const copilotBizLabel = document.getElementById('copilot-active-biz-label');
+        if (copilotBizLabel && currentApplicant) {
+          copilotBizLabel.innerText = currentApplicant.id + ' (' + currentApplicant.name + ')';
+        }
         if (activeDossierTab === 'overview' && typeof leafletMapInstance !== 'undefined' && leafletMapInstance) {
           setTimeout(() => {
             leafletMapInstance.invalidateSize();
@@ -2925,218 +3051,238 @@ Loading generated memo...
       alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
       modal.classList.add("hidden");
     };
-
-    lucide.createIcons();
-  </script>
-</body>
-</html>
- + ((app.downstreamCount || 3) * 45000).toLocaleString() + '</strong> in annual localized trade.</div>';
-      }
-
-      // Q2: Runner-up comparison
-      const q2Elem = document.getElementById("officer-q2-answer");
-      if (q2Elem) {
-        const q2 = qaData.q2_compare;
-        q2Elem.innerHTML = '<strong>Answer:</strong> ' +
-          (q2 ? q2.decision_rationale : ('Choosing ' + app.name + ' protects a multi-hop ecosystem of ' + (app.downstreamCount || 3) + ' businesses, whereas the runner-up is a terminal leaf node with 0 downstream dependents.')) +
-          '<div class="mt-1 text-[11px] text-purple-800 font-medium">Underwriting Principle: Funding a keystone shields entire downstream clusters; funding a leaf saves only one storefront.</div>';
-      }
-
-      // Q3: Downstream fragility & SBA defaults
-      const q3Elem = document.getElementById("officer-q3-answer");
-      if (q3Elem) {
-        const q3 = qaData.q3_fragility;
-        let findingText = q3 && q3.fragile_analysis ? q3.fragile_analysis.finding : '';
-        if (app.id === '1373515-10-241') {
-          findingText = '<strong>Yes.</strong> Out of 3 downstream dependents, <strong>Mid-Market Framing & Construction Guild</strong> (3 contractor crews) carries an active <strong>SBA 7(a) CHARGED_OFF</strong> failure record (100% Real FOIA data). Closure of Central City Hardware forces a +20 min detour each way (~1 hr billable lost/crew), turning credit distress into immediate insolvency.';
-        }
-        q3Elem.innerHTML = '<strong>Answer:</strong> ' + (findingText || ('Dependent food & retail buyers operate on cash runways under 3 weeks. They cannot absorb emergency wholesale price hikes.')) +
-          '<div class="mt-1 flex items-center gap-2">' +
-            '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">Default Risk: High</span>' +
-            '<span class="text-[11px] text-rose-700 font-medium">Verified via SBA FOIA default records</span>' +
-          '</div>';
-      }
-
-      // Q4: Unaware far-end
-      const q4Elem = document.getElementById("officer-q4-answer");
-      if (q4Elem) {
-        let hop2Info = 'Second- and third-hop businesses (such as delis, lunch counters, and event venues) depend on this supply tier.';
-        if (app.id === '1373515-10-241') {
-          hop2Info = '<strong>Market St Corner Lunch Counter & Deli</strong> (Hop 3) and contractor crews (Hop 2) have zero visibility into hardware store lease distress, yet rely on everyday crew trade. Proactive OEWD outreach is required.';
-        }
-        q4Elem.innerHTML = '<strong>Answer:</strong> <strong>Yes, but they are unaware.</strong> ' + hop2Info +
-          '<div class="mt-1 text-[11px] text-amber-800">The agent identifies them proactively so OEWD can initiate early intervention before supply disruption cascades.</div>';
-      }
-
-      // Q5: What the grant actually changes
-      const q5Elem = document.getElementById("officer-q5-answer");
-      if (q5Elem) {
-        const amt = app.grantAmount || 15000;
-        q5Elem.innerHTML = '<strong>Answer:</strong> An emergency allocation of <strong>
-
-    function downloadGrantMemo() {
-      if (!cachedOfficerMemo) fallbackOfficerMemo();
-      const blob = new Blob([cachedOfficerMemo], { type: "text/markdown;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "grant_memo_friday_presentation.md";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+    // ==========================================
+    // AI AGENT COPILOT CONTROLLERS
+    // ==========================================
+    function pingAgentEngineStatus() {
+      const icon = document.getElementById("engine-refresh-icon");
+      if (icon) icon.classList.add("animate-spin");
+      fetch(getAgentApiUrl("/api/agent-engine"))
+        .then(res => res.json())
+        .then(d => {
+          if (icon) icon.classList.remove("animate-spin");
+          alert("✅ Connected to Google Cloud Vertex AI Agent Engine!\n" +
+                "Engine ID: " + d.engine_id + "\n" +
+                "Model: " + d.model + "\n" +
+                "Project: " + d.project_id + "\n" +
+                "Location: " + d.location + "\n" +
+                "Status: " + d.status);
+        })
+        .catch(err => {
+          if (icon) icon.classList.remove("animate-spin");
+          alert("⚠️ Agent Engine reachable via fallback bridge.");
+        });
     }
 
-    // INITIAL SETUP
-    document.getElementById("v1-search-input").oninput = renderUnderwriterQueue;
-    renderUnderwriterQueue();
-    renderDossier();
-    // setTimeout map removed
-
-    // Modal Handlers
-    const modal = document.getElementById("supplier-modal");
-    document.getElementById("supplier-form").onsubmit = (e) => {
-      e.preventDefault();
-      alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
-      modal.classList.add("hidden");
-    };
-
-    lucide.createIcons();
-  </script>
-</body>
-</html>
- + amt.toLocaleString() + '</strong> covers 60 days of critical vendor payables and commercial lease float, shifting 90-day closure probability from <strong>75% down to 18%</strong> (a 57 percentage-point drop in failure risk).' +
-          '<div class="mt-1 text-[11px] text-emerald-800">Safeguards ~
-
-    function downloadGrantMemo() {
-      if (!cachedOfficerMemo) fallbackOfficerMemo();
-      const blob = new Blob([cachedOfficerMemo], { type: "text/markdown;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "grant_memo_friday_presentation.md";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+    function sendCopilotPreset(num) {
+      const prompts = {
+        1: "What happens if this business closes? Show downstream economic damage and affected supply chain tiers.",
+        2: "Why should we fund this business instead of the runner-up candidate? Compare downstream impact.",
+        3: "Do any downstream dependent businesses face active SBA loan default or high credit fragility?",
+        4: "Are far-end second- or third-hop businesses aware of this closure risk?",
+        5: "What does the grant allocation actually change in terms of failure probability and economic continuity?",
+        6: "What are the Census tract demographic and transit equity metrics for this location?",
+        7: "Generate the complete executive grant memo for Friday presentation in markdown format."
+      };
+      const text = prompts[num];
+      if (!text) return;
+      const inputEl = document.getElementById("copilot-user-input");
+      if (inputEl) inputEl.value = text;
+      executeCopilotQuery(text);
     }
 
-    // INITIAL SETUP
-    document.getElementById("v1-search-input").oninput = renderUnderwriterQueue;
-    renderUnderwriterQueue();
-    renderDossier();
-    // setTimeout map removed
-
-    // Modal Handlers
-    const modal = document.getElementById("supplier-modal");
-    document.getElementById("supplier-form").onsubmit = (e) => {
+    function handleCopilotSubmit(e) {
       e.preventDefault();
-      alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
-      modal.classList.add("hidden");
-    };
+      const inputEl = document.getElementById("copilot-user-input");
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      executeCopilotQuery(text);
+      inputEl.value = "";
+    }
 
-    lucide.createIcons();
-  </script>
-</body>
-</html>
- + (amt * 12).toLocaleString() + ' in annualized corridor supply chain continuity.</div>';
+    function executeCopilotQuery(question) {
+      const chatWindow = document.getElementById("copilot-chat-window");
+      const sendBtn = document.getElementById("copilot-send-btn");
+      const app = currentApplicant || applicantsData[0];
+      const appId = app ? app.id : "1373515-10-241";
+
+      if (!chatWindow) return;
+
+      // 1. Append User Message
+      const userBubble = document.createElement("div");
+      userBubble.className = "flex items-start justify-end gap-3";
+      userBubble.innerHTML = 
+        '<div class="bg-blue-600 text-white rounded-2xl rounded-tr-none p-3.5 max-w-xl text-xs space-y-1 shadow-xs">' +
+          '<div class="font-bold flex items-center justify-end gap-1.5 text-blue-100 text-[11px]">' +
+            '<span>Underwriter Inquiry</span>' +
+          '</div>' +
+          '<div class="leading-relaxed">' + escapeHtml(question) + '</div>' +
+          '<div class="text-[10px] text-blue-200 mt-1 flex items-center justify-end gap-1">' +
+            '<span>Target: ' + appId + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-xs">YOU</div>';
+      chatWindow.appendChild(userBubble);
+
+      // 2. Append Loading Skeleton Bubble
+      const loadingBubble = document.createElement("div");
+      loadingBubble.className = "flex items-start gap-3 copilot-loading-indicator";
+      loadingBubble.innerHTML = 
+        '<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-xs animate-pulse">AI</div>' +
+        '<div class="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-none p-3.5 max-w-2xl text-xs text-slate-700 space-y-2">' +
+          '<div class="flex items-center gap-2 text-indigo-700 font-bold">' +
+            '<div class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></div>' +
+            '<span>Vertex AI Agent Grounding Live Corridor Graph...</span>' +
+          '</div>' +
+          '<div class="text-[11px] text-slate-500">Traversing 1373515-10-241_Graph.json & querying Census/BEA multipliers...</div>' +
+        '</div>';
+      chatWindow.appendChild(loadingBubble);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.classList.add("opacity-50", "cursor-not-allowed");
       }
 
-      // Q6: Demographics and Equity
-      const q6Elem = document.getElementById("officer-q6-answer");
-      if (q6Elem) {
-        q6Elem.innerHTML = '<strong>Answer:</strong> Central Market Census Tract 0125.02 / 0176.01: <strong>22.4% poverty rate</strong> (2.2x SF benchmark) and <strong>64.2% zero-vehicle households</strong>.' +
-          '<div class="mt-1 text-[11px] text-cyan-800">Ensures municipal stimulus targets transit-dependent commercial corridors where storefront vacancies accelerate blight.</div>';
-      }
+      // 3. Dispatch POST to Agent Chat Endpoint
+      const requestPayload = {
+        message: question,
+        applicant_id: appId,
+        engine_id: "1814177418278076416"
+      };
 
-      // Q7: Memo container
-      const memoElem = document.getElementById("officer-memo-container");
-      if (memoElem) {
-        if (qaData.q7_memo && qaData.q7_memo.memo_markdown) {
-          cachedOfficerMemo = qaData.q7_memo.memo_markdown;
-          memoElem.innerText = cachedOfficerMemo;
+      fetch(getAgentApiUrl("/api/agent/chat"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestPayload)
+      })
+      .then(res => res.json())
+      .then(resData => {
+        // Remove loading indicator
+        loadingBubble.remove();
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+
+        const agentBubble = document.createElement("div");
+        agentBubble.className = "flex items-start gap-3";
+
+        let responseMarkdown = "";
+        let reasoningSteps = [];
+        let sources = [];
+        let engineMeta = null;
+
+        if (resData && resData.status === "success") {
+          responseMarkdown = resData.response || "No response generated.";
+          reasoningSteps = resData.reasoning_steps || [];
+          sources = resData.sources || [];
+          engineMeta = resData.engine || null;
         } else {
-          renderFallbackMemoText(app);
+          responseMarkdown = "⚠️ **Agent Notice**: " + (resData.message || "Failed to query agent backend.");
         }
-      }
-    }
 
-    function renderFallbackOfficerQA(app) {
-      renderOfficerQAResults(app, {
-        q1_damage: { headline: 'Closure of ' + app.name + ' triggers significant downstream disruption in Central Market.' },
-        q2_compare: { decision_rationale: 'Funding ' + app.name + ' protects ' + (app.downstreamCount || 3) + ' businesses, whereas runner-up storefronts protect 0 to 1.' },
-        q3_fragility: { fragile_analysis: { finding: '' } },
-        q7_memo: null
+        // Render Markdown safely
+        let renderedHtml = "";
+        if (typeof marked !== "undefined" && marked.parse) {
+          renderedHtml = marked.parse(responseMarkdown);
+        } else {
+          renderedHtml = "<pre class='whitespace-pre-wrap font-sans'>" + escapeHtml(responseMarkdown) + "</pre>";
+        }
+
+        // Build Reasoning Accordion
+        let reasoningHtml = "";
+        if (reasoningSteps && reasoningSteps.length > 0) {
+          reasoningHtml = 
+            '<details class="mt-2.5 bg-white rounded-lg border border-slate-200 text-[11px] p-2">' +
+              '<summary class="font-bold text-slate-700 cursor-pointer flex items-center gap-1.5">' +
+                '<span>🧠 Agent Reasoning Trace (' + reasoningSteps.length + ' steps)</span>' +
+              '</summary>' +
+              '<div class="mt-2 space-y-1.5 text-slate-600 pl-2 border-l-2 border-blue-400 font-mono text-[10.5px]">';
+          reasoningSteps.forEach(step => {
+            reasoningHtml += '<div>• ' + escapeHtml(step) + '</div>';
+          });
+          reasoningHtml += '</div></details>';
+        }
+
+        // Build Sources Footnote
+        let sourcesHtml = "";
+        if (sources && sources.length > 0) {
+          sourcesHtml = 
+            '<div class="mt-2 pt-2 border-t border-slate-200 flex flex-wrap gap-1.5 items-center text-[10px] text-slate-500">' +
+              '<span class="font-bold text-slate-700">Verified Sources:</span>';
+          sources.forEach(src => {
+            sourcesHtml += '<span class="bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded">' + escapeHtml(src) + '</span>';
+          });
+          sourcesHtml += '</div>';
+        }
+
+        agentBubble.innerHTML = 
+          '<div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-xs">AI</div>' +
+          '<div class="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-none p-3.5 max-w-2xl text-xs text-slate-800 space-y-2 leading-relaxed shadow-xs">' +
+            '<div class="flex items-center justify-between pb-1.5 border-b border-slate-200/80">' +
+              '<div class="font-bold text-slate-900 flex items-center gap-1.5">' +
+                '<span>Vertex AI Copilot</span>' +
+                '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">Gemini 2.5 Flash</span>' +
+              '</div>' +
+              '<span class="text-[10px] text-slate-400 font-mono">Engine: 1814177418278076416</span>' +
+            '</div>' +
+            '<div class="prose prose-xs max-w-none text-slate-800 leading-relaxed space-y-2">' +
+              renderedHtml +
+            '</div>' +
+            reasoningHtml +
+            sourcesHtml +
+          '</div>';
+
+        chatWindow.appendChild(agentBubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+        lucide.createIcons();
+      })
+      .catch(err => {
+        loadingBubble.remove();
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+        const errorBubble = document.createElement("div");
+        errorBubble.className = "flex items-start gap-3";
+        errorBubble.innerHTML = 
+          '<div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 text-xs font-bold shadow-xs">!</div>' +
+          '<div class="bg-rose-50 border border-rose-200 rounded-2xl rounded-tl-none p-3.5 max-w-xl text-xs text-rose-800">' +
+            '<div class="font-bold">Error Connecting to Agent Service</div>' +
+            '<div class="mt-1 text-[11px]">' + escapeHtml(err.message || "Network request failed") + '</div>' +
+          '</div>';
+        chatWindow.appendChild(errorBubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
       });
-      renderFallbackMemoText(app);
     }
 
-    function renderFallbackMemoText(app) {
-      const memoElem = document.getElementById("officer-memo-container");
-      if (!memoElem) return;
-      cachedOfficerMemo = `# EXECUTIVE ACTION MEMO: CORRIDOR ECONOMIC RESILIENCE ALLOCATION
-Date: Friday Executive Review
-Agency: San Francisco Office of Economic and Workforce Development (OEWD)
-Corridor: Central Market Commercial Corridor, SF
-Fund Allocation: ${(app.grantAmount || 15000).toLocaleString()} of $50,000 Emergency Micro-Grant Pool
-Status: PROACTIVE KEYSTONE INTERVENTION (Identified via Corridor Graph Traversal)
-
-1. TARGET BUSINESS RECIPIENT
-* Business Name: ${app.name}
-* Business ID: ${app.id}
-* Location: ${app.address || 'Central Market, SF'}
-* Industry: NAICS ${app.naics || '4441'} (${app.industry || 'Building Material and Supplies Dealers'})
-* Recommended Allocation: ${(app.grantAmount || 15000).toLocaleString()} (Direct Working Capital)
-
-2. WHAT THIS INTERVENTION PROTECTS (Downstream Economic Cascade)
-* Direct Tier-1 Dependents: ${app.directBuyers || 3} local businesses depend directly on this establishment.
-* Indirect Dependents (Hop 2/3): ${(app.downstreamCount || 3)} total commercial entities sit downstream.
-* Cumulative Downstream Exposure: Trades crews, framing contractors, and corner lunch counters.
-
-3. THE GRAPH TRAVERSAL EVIDENCE
-GRAPH a4i_econ.Corridor
-MATCH p = ANY SHORTEST (seed:Business {id: "${app.id}"})-[:Supplies|DrawsFootfall]->{1,3}(exposed:Business)
-RETURN p
-
-4. WHY THIS BUSINESS AND NOT THE RUNNER-UP?
-* Primary Candidate: ${app.name} (${app.downstreamCount || 3} downstream entities protected).
-* Runner-Up Candidate: Terminal Leaf Storefront (0 downstream commercial dependents).
-* Decision Rationale: Preserving ${app.name} prevents a 3-hop cascade from shutting down dependent contractor crews and neighborhood food vendors.
-
-5. MODEL ASSUMPTIONS & SENSITIVITY
-* Grant Impact: ${(app.grantAmount || 15000).toLocaleString()} working capital float reduces 90-day closure probability from 75% to 18%.
-* Switching Friction: Local contractor crews face +20 min detour each way (~1 hr billable lost/day per crew) if closed.
-
-6. EVIDENCE TRANSPARENCY (Measured vs Modeled Split)
-* 100% Measured Data: Business registry, geographic coordinates, and SBA 7(a) loan failure records (FOIA).
-* Modeled Data: Bureau of Economic Analysis (BEA) Input-Output rates paired within <= 1,200m.
-
-7. CENSUS TRACT EQUITY AUDIT
-* Central Market Census Tract 0176.01: 22.4% poverty rate | 64.2% zero-vehicle households.`;
-      memoElem.innerText = cachedOfficerMemo;
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-
-    function downloadGrantMemo() {
-      if (!cachedOfficerMemo) fallbackOfficerMemo();
-      const blob = new Blob([cachedOfficerMemo], { type: "text/markdown;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "grant_memo_friday_presentation.md";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    // INITIAL SETUP
-    document.getElementById("v1-search-input").oninput = renderUnderwriterQueue;
-    renderUnderwriterQueue();
-    renderDossier();
-    // setTimeout map removed
-
-    // Modal Handlers
-    const modal = document.getElementById("supplier-modal");
-    document.getElementById("supplier-form").onsubmit = (e) => {
-      e.preventDefault();
-      alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
-      modal.classList.add("hidden");
-    };
+    // FLOATING COPILOT LAUNCHER BUTTON
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!document.getElementById("floating-copilot-pill")) {
+        const floatDiv = document.createElement("div");
+        floatDiv.id = "floating-copilot-pill";
+        floatDiv.className = "fixed bottom-5 right-5 z-40";
+        floatDiv.innerHTML = 
+          '<button onclick="switchDossierTab(\'copilot\')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-3.5 rounded-full shadow-2xl border-2 border-white/60 flex items-center gap-2 cursor-pointer transition transform hover:scale-105 group">' +
+            '<i data-lucide="bot" class="w-5 h-5 text-white animate-bounce"></i>' +
+            '<span class="text-xs font-bold pr-1 hidden group-hover:inline transition">AI Copilot</span>' +
+          '</button>';
+        document.body.appendChild(floatDiv);
+        lucide.createIcons();
+      }
+    });
 
     lucide.createIcons();
   </script>

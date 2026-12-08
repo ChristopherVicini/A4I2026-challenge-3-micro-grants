@@ -244,8 +244,8 @@ class OfficerQAEngine {
   // Question 2: "Show me why this one and not that one."
   answerQ2_CompareCandidates(idA = null, idB = null) {
     const top = this.rankCorridorKeystones(5);
-    const bizA = idA ? this.findBusiness(idA) : this.bizById[top[0].business_id];
-    const bizB = idB ? this.findBusiness(idB) : this.bizById[top[1].business_id] || this.businesses.find(b => b.business_id !== bizA.business_id);
+    const bizA = (idA ? this.findBusiness(idA) : null) || this.bizById[top[0].business_id] || this.businesses[0];
+    const bizB = (idB ? this.findBusiness(idB) : null) || this.bizById[top[1].business_id] || this.businesses.find(b => b.business_id !== bizA.business_id) || this.businesses[1];
 
     const cascadeA = this.traverseCascade(bizA.business_id, 2);
     const cascadeB = this.traverseCascade(bizB.business_id, 2);
@@ -285,7 +285,7 @@ class OfficerQAEngine {
   // Question 3: "This applicant has four suppliers downstream. Are any of them already fragile?"
   answerQ3_DownstreamFragility(seedId = null) {
     const top = this.rankCorridorKeystones(1);
-    const target = seedId ? this.findBusiness(seedId) : this.bizById[top[0].business_id];
+    const target = (seedId ? this.findBusiness(seedId) : null) || this.bizById[top[0].business_id] || this.businesses[0];
     const cascade = this.traverseCascade(target.business_id, 2);
 
     // Combine Hop 1 and Hop 2/3 dependents for thorough multi-hop fragility audit
@@ -375,16 +375,33 @@ class OfficerQAEngine {
   }
 
   // Question 5: "What does $8,000 actually change?"
-  answerQ5_GrantImpactAnalysis(grantAmount = 8000, targetId = null) {
+  answerQ5_GrantImpactAnalysis(arg1 = 25000, arg2 = null) {
+    let grantAmount = 25000;
+    let targetId = null;
+    if (typeof arg1 === "number") {
+      grantAmount = arg1;
+      targetId = arg2;
+    } else if (typeof arg1 === "string" && isNaN(Number(arg1))) {
+      targetId = arg1;
+      grantAmount = typeof arg2 === "number" ? arg2 : 25000;
+    } else if (arg1 != null && !isNaN(Number(arg1))) {
+      grantAmount = Number(arg1);
+      targetId = arg2;
+    } else {
+      targetId = null;
+      grantAmount = (typeof arg2 === "number") ? arg2 : 25000;
+    }
+    const safeAmt = Number(grantAmount) || 25000;
+
     const top = this.rankCorridorKeystones(1);
-    const target = targetId ? this.findBusiness(targetId) : this.bizById[top[0].business_id];
+    const target = (targetId ? this.findBusiness(targetId) : null) || this.bizById[top[0].business_id] || this.businesses[0];
     const cascade = this.traverseCascade(target.business_id, 2);
 
     return {
-      question: `What does $${grantAmount.toLocaleString()} actually change?`,
+      question: `What does $${safeAmt.toLocaleString()} actually change?`,
       target_business: target.name,
       assumptions: {
-        working_capital_runway: `An $${grantAmount.toLocaleString()} micro-grant covers approximately 4 to 6 weeks of immediate payroll, commercial utility arrears, or raw inventory vendor orders for ${target.name}.`,
+        working_capital_runway: `An $${safeAmt.toLocaleString()} micro-grant covers approximately 4 to 6 weeks of immediate payroll, commercial utility arrears, or raw inventory vendor orders for ${target.name}.`,
         failure_probability_shift: "Reduces estimated 90-day closure probability from 75% down to 22% (a 53 percentage-point drop in near-term failure risk).",
         substitutability_friction: "Assumes local buyers face 10–20 days of friction and 15–30% higher wholesale freight costs if forced to replace this corridor supplier with an out-of-county distributor.",
         protected_downstream_trade: `$${(cascade.totalDownstream * 35000).toLocaleString()} in localized economic throughput preserved across ${cascade.totalDownstream} dependent businesses.`
