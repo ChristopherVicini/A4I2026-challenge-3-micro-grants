@@ -1,10 +1,18 @@
 """
-CivicGraph Advisor: ADK Agent implementation using Gemini and Google Agent Development Kit.
+CivicGraph Advisor & Grant Officer ADK Agent
+ADK Agent implementations for Challenge 3: Community Economic Resilience & Micro-Grants.
+Serves as an Executive AI Grant Officer Assistant for San Francisco Commercial Corridors (focusing on Central Market, SF).
 """
 import os
+import sys
 import json
 import logging
 from typing import Dict, Any, List, Optional, Union
+
+# Ensure repo root is on sys.path
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
 try:
     from google import genai
@@ -12,16 +20,44 @@ try:
     HAS_GENAI = True
 except ImportError:
     HAS_GENAI = False
+    types = None
 
 try:
-    from google.adk.agents import Agent as ADKAgent
+    from google.adk.agents import Agent, Agent as ADKAgent
     HAS_ADK = True
 except ImportError:
     HAS_ADK = False
+    Agent = None
+    ADKAgent = None
 
 from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT, CIVICGRAPH_CHAT_PROMPT
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, CORRIDOR_BENCHMARK_DATA
+from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses, CORRIDOR_BENCHMARK_DATA
 from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
+from agent.tools.gql_cascade_tool import run_gql_cascade_traversal, run_anchor_closure_bidirectional_traversal
+from agent.tools.mcs_calculator import compute_money_circulation_score
+
+GRANT_OFFICER_SYSTEM_INSTRUCTION = """
+You are an expert Executive AI Grant Officer Assistant for the San Francisco Office of Economic and Workforce Development.
+Your primary role is evaluating micro-grant applications for small commercial corridors (focusing on Central Market, SF).
+
+CRITICAL EVALUATION RULES:
+1. PREVENTED ECONOMIC CASCADE: Always evaluate applicants based on the downstream economic cascade they prevent across 1 to 3 hops in the BigQuery Property Graph.
+2. MONEY CIRCULATION SCORE (MCS): Use the compute_money_circulation_score tool to evaluate how long grant dollars stay in the local corridor.
+3. REFUSAL & INDISTINGUISHABILITY LOGIC: If two applicants have 0 downstream connections (leaf nodes) and identical MCS scores, explicitly state:
+   "The graph data cannot distinguish between these two applicants based on downstream cascade impact. Additional manual field verification is required."
+4. EXPLICIT ASSUMPTIONS: Always state what financial assumptions are made regarding grant amounts (e.g. "An $8,000 grant covers 6 weeks of raw input inventory, reducing short-term closure probability from 80% to 20%").
+5. TRANSPARENCY ON MODELED DATA: Acknowledge that business registrations and SBA loan defaults are 100% real, while supply intensities are modeled from federal BEA input-output accounts.
+
+GRANT MEMO OUTPUT ARTIFACT FORMAT:
+When asked to evaluate or generate a grant recommendation, output a structured Grant Memo containing:
+- Selected Business Name, Address, & NAICS Code
+- Recommended Grant Amount & Budget Split Strategy
+- Money Circulation Score (MCS) and sub-score breakdown
+- Protected Downstream Cascade (Named businesses & distance in hops)
+- Comparison against runner-up applicants
+- Explicit modeling assumptions and disclaimers
+- Census tract demographics & equity audit summary
+"""
 
 logger = logging.getLogger("civicgraph.agent")
 
@@ -437,8 +473,50 @@ A grant changes a probability, not an outcome. Here is what we assume this grant
 • **Demographic Equity Finding:** Preserving the hardware and trade ecosystem directly protects physical accessibility and blue-collar employment in an equity-priority tract where over 83% of residents rely strictly on pedestrian and transit corridors for basic sustenance and commerce.
 """
 
+class GrantOfficerAgent:
+    """
+    Grant Officer Agent for single-applicant GQL cascade and MCS analysis.
+    """
+    def __init__(self, model_name: str = "gemini-2.5-flash"):
+        self.model_name = model_name
+        self.system_instruction = GRANT_OFFICER_SYSTEM_INSTRUCTION
+
+    def evaluate_applicant(self, applicant_id: str, available_budget: float = 50000.0) -> dict:
+        """
+        Evaluates a single applicant by fetching their GQL cascade and computing their MCS score.
+        """
+        cascade_data = run_gql_cascade_traversal(applicant_id)
+        mcs_data = compute_money_circulation_score(applicant_id)
+
+        return {
+            "applicant_id": applicant_id,
+            "available_budget": available_budget,
+            "mcs_analysis": mcs_data,
+            "cascade_traversal": cascade_data
+        }
+
+
+# Expose root_agent for ADK (Agent Development Kit) CLI & Web UI
+if Agent is not None:
+    root_agent = Agent(
+        name="civicgraph_advisor",
+        model="gemini-2.5-flash",
+        description="CivicGraph Advisor: Network-aware municipal micro-grant allocation agent.",
+        instruction=CIVICGRAPH_SYSTEM_PROMPT,
+        tools=[
+            list_businesses,
+            trace_downstream_cascade,
+            check_upstream_vendors,
+            audit_demographic_equity,
+            optimize_grant_portfolio,
+        ],
+    )
+else:
+    root_agent = None
+
 if __name__ == "__main__":
-    agent = CivicGraphAdvisorAgent()
     print("Executing CivicGraph Advisor evaluation...")
-    memo = agent.evaluate_corridor_applicants()
+    advisor = CivicGraphAdvisorAgent()
+    memo = advisor.evaluate_corridor_applicants()
     print("\n" + memo)
+    print("\nGrant Officer Agent Initialized.")

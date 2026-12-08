@@ -520,3 +520,72 @@ def check_upstream_vendors(business_id: str, project_id: Optional[str] = None) -
         "source": "Corridor Graph Snapshot (Upstream Check)",
         "vendors": data["upstream_vendors"]
     }
+
+
+def list_businesses(
+    corridor: Optional[str] = None,
+    limit: int = 50,
+    search: Optional[str] = None,
+    project_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Lists businesses in the commercial corridor with optional filtering.
+    Queries BigQuery `a4i_econ.businesses` if connected, or falls back to benchmark snapshot.
+    """
+    target_project = project_id or os.environ.get("GOOGLE_CLOUD_PROJECT")
+    if HAS_BQ and target_project:
+        try:
+            client = bigquery.Client(project=target_project)
+            sql = f"""
+            SELECT business_id, name, legal_name, address, zip, naics, naics4, corridor, latitude, longitude
+            FROM `{target_project}.a4i_econ.businesses`
+            """
+            conditions = []
+            if corridor:
+                clean_corridor = corridor.replace("'", "''").lower()
+                conditions.append(f"LOWER(corridor) LIKE '%{clean_corridor}%'")
+            if search:
+                clean_search = search.replace("'", "''").lower()
+                conditions.append(
+                    f"(LOWER(name) LIKE '%{clean_search}%' OR LOWER(address) LIKE '%{clean_search}%' OR business_id = '{clean_search}')"
+                )
+            if conditions:
+                sql += " WHERE " + " AND ".join(conditions)
+            sql += f" ORDER BY name ASC LIMIT {limit}"
+
+            query_job = client.query(sql)
+            rows = [dict(r) for r in query_job.result()]
+            return {
+                "status": "success",
+                "source": "BigQuery Live (`a4i_econ.businesses`)",
+                "count": len(rows),
+                "businesses": rows,
+            }
+        except Exception as err:
+            pass  # Fall back to benchmark data
+
+    # Benchmark fallback
+    results = []
+    for bid, data in CORRIDOR_BENCHMARK_DATA.items():
+        if search:
+            s_lower = search.lower()
+            if s_lower not in data["name"].lower() and s_lower not in bid.lower():
+                continue
+        results.append({
+            "business_id": data["id"],
+            "name": data["name"],
+            "address": data["address"],
+            "industry": data["industry"],
+            "tract_id": data["tract_id"],
+            "requested_amount": data["requested_amount"],
+            "distress_score": data["direct_distress_score"],
+            "corridor": "Central Market"
+        })
+
+    return {
+        "status": "success",
+        "source": "Corridor Benchmark Snapshot (Central Market)",
+        "count": len(results),
+        "businesses": results[:limit]
+    }
+

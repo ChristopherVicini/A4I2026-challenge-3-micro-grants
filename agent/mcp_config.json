@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "bigquery": {
+      "command": "python",
+      "args": ["-m", "mcp_server_bigquery"],
+      "env": {
+        "BIGQUERY_PROJECT": "${GOOGLE_CLOUD_PROJECT}",
+        "BIGQUERY_DATASET": "a4i_econ"
+      }
+    },
+    "mcp-toolbox": {
+      "url": "http://localhost:8080/sse",
+      "transport": "sse",
+      "note": "Google Cloud Run deployed MCP Toolbox for Databases"
+    }
+  }
+}
