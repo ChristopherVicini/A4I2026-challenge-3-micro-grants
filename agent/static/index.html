@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicGraph Advisor | Municipal Micro-Grant Allocation Copilot</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Vis.js Network for Graph Visualization -->
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <!-- Marked for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background-color: #0b0f19; color: #f1f5f9; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    #network-canvas { width: 100%; height: 420px; background: #0f172a; border-radius: 0.75rem; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <i data-lucide="network" class="h-5 w-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-lg text-white tracking-tight">CivicGraph Advisor</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 font-medium">Cloud Run Live</span>
+          </div>
+          <p class="text-xs text-slate-400">Network-Aware Municipal Relief Allocation Engine</p>
+        </div>
+      </div>
+
+      <!-- Center Status / Corridor -->
+      <div class="hidden md:flex items-center space-x-4">
+        <div class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60 text-xs">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-300 font-medium">BigQuery Property Graph:</span>
+          <span class="text-emerald-400 font-mono">corridor_graph (1,217 nodes)</span>
+        </div>
+        <div class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60 text-xs">
+          <i data-lucide="map-pin" class="h-3.5 w-3.5 text-sky-400"></i>
+          <span class="text-slate-300">Central Market, SF</span>
+        </div>
+      </div>
+
+      <!-- Right Action / Budget Control -->
+      <div class="flex items-center space-x-3">
+        <div class="text-right">
+          <div class="text-xs text-slate-400 font-medium">Relief Pool Budget</div>
+          <div class="text-sm font-bold text-emerald-400 font-mono" id="budget-display">$50,000</div>
+        </div>
+        <input type="range" id="budget-slider" min="20000" max="100000" step="5000" value="50000" 
+          class="w-24 accent-sky-500 cursor-pointer" oninput="updateBudget(this.value)">
+      </div>
+    </div>
+  </header>
+
+  <!-- Metric Summary KPI Cards -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+        <div class="flex justify-between items-center text-slate-400 text-xs mb-1">
+          <span>Corridor Businesses</span>
+          <i data-lucide="building-2" class="h-4 w-4 text-sky-400"></i>
+        </div>
+        <div class="text-xl font-bold font-mono text-white" id="stat-biz-count">233</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Central Market registry verified</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+        <div class="flex justify-between items-center text-slate-400 text-xs mb-1">
+          <span>Downstream Commerce Protected</span>
+          <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+        </div>
+        <div class="text-xl font-bold font-mono text-emerald-400" id="stat-commerce">$220,000+</div>
+        <div class="text-[11px] text-emerald-400/80 mt-0.5">Across 6 interdependent partners</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+        <div class="flex justify-between items-center text-slate-400 text-xs mb-1">
+          <span>Tract Equity Priority</span>
+          <i data-lucide="users" class="h-4 w-4 text-indigo-400"></i>
+        </div>
+        <div class="text-xl font-bold font-mono text-indigo-300">22.4% Poverty</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">68% transit dependent (Tract 012502)</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+        <div class="flex justify-between items-center text-slate-400 text-xs mb-1">
+          <span>Active Allocation Strategy</span>
+          <i data-lucide="pie-chart" class="h-4 w-4 text-purple-400"></i>
+        </div>
+        <div class="text-sm font-bold text-purple-300 truncate mt-1" id="stat-strategy">Multi-Cluster Resilience</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Hardware + Commercial Bakery</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+
+    <!-- Left Column: Business Applicant Explorer (4 Cols) -->
+    <div class="lg:col-span-4 flex flex-col space-y-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col h-[750px]">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div>
+            <h2 class="font-bold text-sm text-white flex items-center space-x-2">
+              <i data-lucide="clipboard-list" class="h-4 w-4 text-sky-400"></i>
+              <span>Corridor Applicants</span>
+            </h2>
+            <p class="text-xs text-slate-400">Select candidates to evaluate cascade</p>
+          </div>
+          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono" id="selected-count">2 Selected</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="my-3 relative">
+          <input type="text" id="biz-search" placeholder="Search by name, NAICS, or address..."
+            class="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
+            oninput="handleSearch(this.value)">
+          <i data-lucide="search" class="h-4 w-4 text-slate-500 absolute left-2.5 top-2"></i>
+        </div>
+
+        <!-- Preset Candidates Quick Selector -->
+        <div class="flex items-center space-x-1.5 mb-2 overflow-x-auto pb-1 text-[11px]">
+          <span class="text-slate-500 shrink-0 font-medium">Presets:</span>
+          <button onclick="loadPreset('anchors')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0 transition-colors">Intermediary Hubs</button>
+          <button onclick="loadPreset('leaf')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0 transition-colors">Isolated Retail</button>
+          <button onclick="loadPreset('all')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0 transition-colors">Reset</button>
+        </div>
+
+        <!-- Business List Container -->
+        <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="business-list">
+          <div class="text-center py-8 text-xs text-slate-500">Loading corridor businesses...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center & Right: Graph Canvas & Decision Memo Engine (8 Cols) -->
+    <div class="lg:col-span-8 flex flex-col space-y-4">
+
+      <!-- Interactive Network Graph Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <h2 class="font-bold text-sm text-white flex items-center space-x-2">
+              <i data-lucide="git-fork" class="h-4 w-4 text-sky-400"></i>
+              <span>Bidirectional Cascade Graph</span>
+            </h2>
+            <span class="text-xs text-slate-400" id="active-graph-name">• Central City Hardware</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center space-x-3 text-[11px]">
+            <span class="flex items-center space-x-1"><span class="h-2 w-2 rounded-full bg-sky-400"></span><span class="text-slate-300">Applicant</span></span>
+            <span class="flex items-center space-x-1"><span class="h-2 w-2 rounded-full bg-indigo-400"></span><span class="text-slate-300">Downstream Buyer</span></span>
+            <span class="flex items-center space-x-1"><span class="h-2 w-2 rounded-full bg-amber-400"></span><span class="text-slate-300">Fragile (SBA Default)</span></span>
+            <span class="flex items-center space-x-1"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span class="text-slate-300">Upstream Supplier</span></span>
+          </div>
+        </div>
+
+        <!-- Vis.js Canvas -->
+        <div id="network-canvas" class="relative">
+          <div id="graph-loading" class="absolute inset-0 bg-slate-900/80 backdrop-blur flex items-center justify-center text-xs text-slate-400 z-10 hidden">
+            <i data-lucide="loader" class="h-5 w-5 animate-spin text-sky-400 mr-2"></i> Tracing GQL Multi-Hop Cascade...
+          </div>
+        </div>
+
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between">
+          <span>Click any node to view contract intensity and supply relationship</span>
+          <span class="text-slate-500 font-mono">Algorithm: GQL Multi-Hop MATCH (Max 3 Hops)</span>
+        </div>
+      </div>
+
+      <!-- Decision Memo & Evaluation Section -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col flex-1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+          <div>
+            <h2 class="font-bold text-sm text-white flex items-center space-x-2">
+              <i data-lucide="file-text" class="h-4 w-4 text-emerald-400"></i>
+              <span>Executive Grant Recommendation Memo</span>
+            </h2>
+            <p class="text-xs text-slate-400">Synthesized by CivicGraph Advisor via Gemini 2.5 Flash on Vertex AI</p>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button onclick="runEvaluation()" id="btn-evaluate"
+              class="px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-medium text-xs flex items-center space-x-2 shadow-lg shadow-sky-500/20 transition-all">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>Synthesize Board Memo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Memo Content Area -->
+        <div class="mt-4 p-5 rounded-lg bg-slate-950 border border-slate-800/80 flex-1 overflow-y-auto max-h-[420px]">
+          <div id="memo-output" class="prose prose-invert prose-xs max-w-none text-slate-300">
+            <p class="text-slate-400 text-xs italic">
+              Click <strong>"Synthesize Board Memo"</strong> above to run portfolio optimization and generate the full board-ready grant recommendation memo for your selected candidates.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-3 text-center text-xs text-slate-500">
+    CivicGraph Advisor • Challenge 3: Community Economic Resilience • Google Cloud Agent Platform & BigQuery
+  </footer>
+
+  <script>
+    let network = null;
+    let allBusinesses = [];
+    let selectedBusinessIds = new Set(["biz_hw_01", "biz_bakery_03"]);
+    let currentActiveGraphId = "biz_hw_01";
+    let currentBudget = 50000;
+
+    // Benchmark candidate cards data
+    const benchmarkCandidates = [
+      {
+        id: "biz_hw_01",
+        name: "Central City Hardware & Building Supply",
+        address: "1082 Market St, San Francisco",
+        industry: "Building Material & Supplies Dealers (4441)",
+        requested_amount: 15000,
+        distress_score: 7.2,
+        network_badge: "Vital Intermediary (6 Partners)",
+        badge_color: "bg-sky-500/10 text-sky-400 border-sky-500/20",
+        hops: 3
+      },
+      {
+        id: "biz_bakery_03",
+        name: "Golden Gate Artisan Breads & Bakery",
+        address: "988 Market St, San Francisco",
+        industry: "Commercial Bakeries (311812)",
+        requested_amount: 20000,
+        distress_score: 6.8,
+        network_badge: "Key Supplier (Daily Baker)",
+        badge_color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+        hops: 2
+      },
+      {
+        id: "biz_gift_02",
+        name: "Market Artisan Gifts & Novelties",
+        address: "1124 Market St, San Francisco",
+        industry: "Gift, Novelty, & Souvenir Stores (453220)",
+        requested_amount: 15000,
+        distress_score: 9.1,
+        network_badge: "Leaf Node (0 Downstream)",
+        badge_color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+        hops: 0
+      }
+    ];
+
+    async function init() {
+      lucide.createIcons();
+      await fetchBusinesses();
+      loadGraph("biz_hw_01");
+      runEvaluation(); // generate initial memo
+    }
+
+    function updateBudget(val) {
+      currentBudget = parseInt(val, 10);
+      document.getElementById('budget-display').innerText = '$' + currentBudget.toLocaleString();
+    }
+
+    async function fetchBusinesses() {
+      try {
+        const res = await fetch('/api/businesses?limit=250');
+        const data = await res.json();
+        allBusinesses = data.businesses || [];
+        document.getElementById('stat-biz-count').innerText = data.count || allBusinesses.length;
+        renderBusinessList(allBusinesses);
+      } catch (e) {
+        console.warn("Falling back to benchmark list:", e);
+        renderBusinessList([]);
+      }
+    }
+
+    function renderBusinessList(apiList) {
+      const container = document.getElementById('business-list');
+      container.innerHTML = '';
+
+      // First render our 3 core evaluation candidates with full badges
+      benchmarkCandidates.forEach(c => {
+        const isChecked = selectedBusinessIds.has(c.id);
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-lg border transition-all cursor-pointer ${
+          currentActiveGraphId === c.id ? 'bg-slate-800/90 border-sky-500/60 shadow-md' : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+        }`;
+        card.onclick = (e) => {
+          if (e.target.type !== 'checkbox') {
+            currentActiveGraphId = c.id;
+            loadGraph(c.id);
+            renderBusinessList(apiList);
+          }
+        };
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} 
+                onchange="toggleSelection('${c.id}', this.checked)"
+                class="rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0 cursor-pointer">
+              <div>
+                <h3 class="text-xs font-bold text-white tracking-tight">${c.name}</h3>
+                <p class="text-[11px] text-slate-400">${c.industry}</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono font-bold text-emerald-400 shrink-0">$${c.requested_amount.toLocaleString()}</span>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded border text-[10px] font-medium ${c.badge_color}">${c.network_badge}</span>
+            <div class="text-slate-500 font-mono text-[10px]">Distress: <span class="text-slate-300 font-bold">${c.distress_score}/10</span></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Then render items from BigQuery businesses table
+      if (apiList && apiList.length > 0) {
+        const divider = document.createElement('div');
+        divider.className = "py-2 px-1 text-[11px] text-slate-500 font-medium uppercase tracking-wider border-t border-slate-800/80 my-2";
+        divider.innerText = `All Corridor Businesses (${apiList.length})`;
+        container.appendChild(divider);
+
+        apiList.slice(0, 40).forEach(b => {
+          const bid = b.business_id;
+          const isChecked = selectedBusinessIds.has(bid);
+          const item = document.createElement('div');
+          item.className = `p-2.5 rounded-lg border text-xs transition-colors cursor-pointer ${
+            currentActiveGraphId === bid ? 'bg-slate-800/80 border-sky-500/50' : 'bg-slate-950/40 border-slate-800/60 hover:border-slate-700'
+          }`;
+          item.onclick = (e) => {
+            if (e.target.type !== 'checkbox') {
+              currentActiveGraphId = bid;
+              loadGraph(bid);
+              renderBusinessList(apiList);
+            }
+          };
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2 truncate">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} 
+                  onchange="toggleSelection('${bid}', this.checked)"
+                  class="rounded bg-slate-800 border-slate-700 text-sky-500 focus:ring-0 cursor-pointer">
+                <span class="font-medium text-slate-200 truncate">${b.name}</span>
+              </div>
+              <span class="text-[10px] font-mono text-slate-400 shrink-0">${b.address || ''}</span>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      }
+
+      document.getElementById('selected-count').innerText = `${selectedBusinessIds.size} Selected`;
+      lucide.createIcons();
+    }
+
+    function toggleSelection(id, checked) {
+      if (checked) {
+        selectedBusinessIds.add(id);
+      } else {
+        selectedBusinessIds.delete(id);
+      }
+      document.getElementById('selected-count').innerText = `${selectedBusinessIds.size} Selected`;
+    }
+
+    function handleSearch(query) {
+      if (!query) {
+        renderBusinessList(allBusinesses);
+        return;
+      }
+      const q = query.toLowerCase();
+      const filtered = allBusinesses.filter(b => 
+        (b.name && b.name.toLowerCase().includes(q)) || 
+        (b.address && b.address.toLowerCase().includes(q)) ||
+        (b.naics && b.naics.includes(q))
+      );
+      renderBusinessList(filtered);
+    }
+
+    function loadPreset(type) {
+      if (type === 'anchors') {
+        selectedBusinessIds = new Set(["biz_hw_01", "biz_bakery_03"]);
+        currentActiveGraphId = "biz_hw_01";
+      } else if (type === 'leaf') {
+        selectedBusinessIds = new Set(["biz_gift_02"]);
+        currentActiveGraphId = "biz_gift_02";
+      } else {
+        selectedBusinessIds = new Set(["biz_hw_01", "biz_bakery_03"]);
+        currentActiveGraphId = "biz_hw_01";
+      }
+      loadGraph(currentActiveGraphId);
+      renderBusinessList(allBusinesses);
+      runEvaluation();
+    }
+
+    async function loadGraph(businessId) {
+      const loader = document.getElementById('graph-loading');
+      loader.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`/api/graph/${businessId}`);
+        const data = await res.json();
+        renderVisGraph(data);
+        document.getElementById('active-graph-name').innerText = `• ${data.downstream?.name || businessId}`;
+      } catch (err) {
+        console.error("Error loading graph:", err);
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+
+    function renderVisGraph(graphData) {
+      const container = document.getElementById('network-canvas');
+      const nodes = [];
+      const edges = [];
+
+      const seedId = graphData.business_id || "seed";
+      const seedName = graphData.downstream?.name || seedId;
+
+      // Center Seed Node (Applicant)
+      nodes.push({
+        id: seedId,
+        label: `${seedName}\n(Applicant)`,
+        shape: 'box',
+        margin: 10,
+        color: { background: '#0284c7', border: '#38bdf8' },
+        font: { color: '#ffffff', face: 'DM Sans', size: 13, bold: true },
+        level: 1
+      });
+
+      // Upstream Vendors (Suppliers)
+      const vendors = graphData.upstream?.vendors || [];
+      vendors.forEach((v, idx) => {
+        const vId = `v_${idx}`;
+        nodes.push({
+          id: vId,
+          label: `${v.vendor_name}\n[Upstream Supplier]`,
+          shape: 'ellipse',
+          color: { background: '#064e3b', border: '#10b981' },
+          font: { color: '#6ee7b7', face: 'DM Sans', size: 11 },
+          level: 0
+        });
+        edges.push({
+          from: vId,
+          to: seedId,
+          label: `${Math.round((v.input_share || 0.4)*100)}% Supply`,
+          arrows: 'to',
+          color: { color: '#10b981' },
+          font: { color: '#a7f3d0', size: 10 }
+        });
+      });
+
+      // Downstream Cascade
+      const cascade = graphData.downstream?.cascade || [];
+      let prevId = seedId;
+
+      cascade.forEach((item, idx) => {
+        const cId = `c_${idx}`;
+        const isFragile = item.has_sba_charge_off;
+        nodes.push({
+          id: cId,
+          label: `Hop ${item.hop}: ${item.name}\n${isFragile ? '⚠ SBA Charge-off Flag' : ''}`,
+          shape: 'box',
+          margin: 8,
+          color: isFragile 
+            ? { background: '#78350f', border: '#f59e0b' }
+            : { background: '#1e1b4b', border: '#6366f1' },
+          font: { color: isFragile ? '#fef3c7' : '#e0e7ff', face: 'DM Sans', size: 11 },
+          level: item.hop + 1
+        });
+
+        const fromNode = (item.hop === 1) ? seedId : `c_${idx - 1}`;
+        edges.push({
+          from: fromNode,
+          to: cId,
+          label: item.relationship || 'Pass-through',
+          arrows: 'to',
+          color: { color: isFragile ? '#f59e0b' : '#6366f1' },
+          font: { color: '#94a3b8', size: 9 }
+        });
+      });
+
+      if (cascade.length === 0 && vendors.length === 0) {
+        // Isolated leaf node indicator
+        nodes.push({
+          id: 'leaf_note',
+          label: 'Leaf Node\n(No Downstream Interdependencies)',
+          shape: 'dot',
+          size: 10,
+          color: { background: '#64748b', border: '#94a3b8' },
+          font: { color: '#cbd5e1', size: 11 }
+        });
+        edges.push({ from: seedId, to: 'leaf_note', dashes: true, color: { color: '#475569' } });
+      }
+
+      const data = {
+        nodes: new vis.DataSet(nodes),
+        edges: new vis.DataSet(edges)
+      };
+
+      const options = {
+        layout: {
+          hierarchical: {
+            direction: 'LR',
+            sortMethod: 'directed',
+            nodeSpacing: 160,
+            levelSeparation: 180
+          }
+        },
+        physics: false,
+        interaction: { hover: true, zoomView: true, dragView: true }
+      };
+
+      if (network) { network.destroy(); }
+      network = new vis.Network(container, data, options);
+    }
+
+    async function runEvaluation() {
+      const btn = document.getElementById('btn-evaluate');
+      const memoDiv = document.getElementById('memo-output');
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader" class="h-4 w-4 animate-spin mr-1"></i> Analyzing...`;
+      lucide.createIcons();
+
+      memoDiv.innerHTML = `
+        <div class="py-12 flex flex-col items-center justify-center space-y-3">
+          <div class="h-8 w-8 rounded-full border-2 border-sky-500 border-t-transparent animate-spin"></div>
+          <span class="text-xs text-slate-400 font-medium">CivicGraph Advisor is analyzing multi-hop network paths and synthesizing grant memo...</span>
+        </div>
+      `;
+
+      try {
+        const candidateIds = Array.from(selectedBusinessIds);
+        const res = await fetch('/api/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            budget: currentBudget,
+            candidate_ids: candidateIds.length > 0 ? candidateIds : ["biz_hw_01", "biz_bakery_03"]
+          })
+        });
+
+        const data = await res.json();
+        const rawMarkdown = data.grant_memo || "# Grant Memo synthesis failed";
+        memoDiv.innerHTML = marked.parse(rawMarkdown);
+
+        // Update strategy stat if available
+        if (candidateIds.length > 1) {
+          document.getElementById('stat-strategy').innerText = "Multi-Cluster Resilience";
+        } else {
+          document.getElementById('stat-strategy').innerText = "Anchor Stabilization";
+        }
+
+      } catch (err) {
+        memoDiv.innerHTML = `<div class="text-red-400 text-xs">Failed to generate memo: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="h-3.5 w-3.5"></i> <span>Synthesize Board Memo</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
