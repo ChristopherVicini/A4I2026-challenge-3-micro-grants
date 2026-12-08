@@ -13,7 +13,7 @@ except ImportError:
     HAS_GENAI = False
 
 from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
+from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
 from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
 from google.adk.agents import Agent
 
@@ -136,6 +136,7 @@ root_agent = Agent(
     description="CivicGraph Advisor: Network-aware municipal micro-grant allocation agent.",
     instruction=CIVICGRAPH_SYSTEM_PROMPT,
     tools=[
+        list_businesses,
         trace_downstream_cascade,
         check_upstream_vendors,
         audit_demographic_equity,
