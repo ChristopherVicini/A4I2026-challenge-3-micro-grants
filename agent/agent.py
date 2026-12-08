@@ -22,10 +22,17 @@ except ImportError:
     types = None
 
 from agent.prompts import CIVICGRAPH_SYSTEM_PROMPT
-from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
+from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors, list_businesses
 from agent.tools.resilience_tools import audit_demographic_equity, optimize_grant_portfolio
 from agent.tools.gql_cascade_tool import run_gql_cascade_traversal, run_anchor_closure_bidirectional_traversal
 from agent.tools.mcs_calculator import compute_money_circulation_score
+
+try:
+    from google.adk.agents import Agent
+    HAS_ADK = True
+except ImportError:
+    HAS_ADK = False
+    Agent = None
 
 GRANT_OFFICER_SYSTEM_INSTRUCTION = """
 You are an expert Executive AI Grant Officer Assistant for the San Francisco Office of Economic and Workforce Development.
@@ -49,7 +56,6 @@ When asked to evaluate or generate a grant recommendation, output a structured G
 - Explicit modeling assumptions and disclaimers
 - Census tract demographics & equity audit summary
 """
-
 
 class CivicGraphAdvisorAgent:
     """
@@ -163,7 +169,6 @@ We recommend deploying a **Multi-Cluster Resilience Portfolio** totaling $35,000
 • **Limitation:** Commercial lease and arrears records are private and unmeasured; grant impacts model survival probability rather than guaranteed permanent solvency.
 """
 
-
 class GrantOfficerAgent:
     """
     Grant Officer Agent for single-applicant GQL cascade and MCS analysis.
@@ -186,6 +191,24 @@ class GrantOfficerAgent:
             "cascade_traversal": cascade_data
         }
 
+
+# Expose root_agent for ADK (Agent Development Kit) CLI & Web UI
+if Agent is not None:
+    root_agent = Agent(
+        name="civicgraph_advisor",
+        model="gemini-2.5-flash",
+        description="CivicGraph Advisor: Network-aware municipal micro-grant allocation agent.",
+        instruction=CIVICGRAPH_SYSTEM_PROMPT,
+        tools=[
+            list_businesses,
+            trace_downstream_cascade,
+            check_upstream_vendors,
+            audit_demographic_equity,
+            optimize_grant_portfolio,
+        ],
+    )
+else:
+    root_agent = None
 
 if __name__ == "__main__":
     print("Executing CivicGraph Advisor evaluation...")
