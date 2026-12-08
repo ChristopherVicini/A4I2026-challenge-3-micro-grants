@@ -50,7 +50,7 @@ def get_business_graph(business_id: str):
 @app.get("/api/businesses")
 def get_businesses(
     corridor: Optional[str] = None,
-    limit: int = 50,
+    limit: int = 1000,
     search: Optional[str] = None,
 ):
     """
