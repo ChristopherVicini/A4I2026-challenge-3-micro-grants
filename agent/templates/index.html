@@ -57,6 +57,16 @@
       </div>
     </div>
     <div class="flex items-center space-x-2 text-xs">
+      <!-- LLM Backend Status Pill -->
+      <div id="llmStatusBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+        <span class="w-1.5 h-1.5 mr-1.5 bg-indigo-500 rounded-full animate-pulse"></span>
+        <span id="llmStatusText">Detecting Backend LLM...</span>
+      </div>
+      <!-- Configure Settings Button -->
+      <button onclick="openSettingsModal()" title="LLM & Key Settings" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium transition flex items-center space-x-1.5">
+        <i class="fa-solid fa-key text-slate-500"></i>
+        <span class="hidden md:inline">LLM Key</span>
+      </button>
       <a href="/docs" target="_blank" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium transition flex items-center space-x-1.5">
         <i class="fa-solid fa-book"></i>
         <span>API Docs</span>
@@ -239,6 +249,26 @@
       handleChatSubmit(new Event('submit'));
     }
 
+    // Fetch and display active LLM backend status
+    async function checkLlmBackendStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        const badge = document.getElementById('llmStatusBadge');
+        const text = document.getElementById('llmStatusText');
+        if (data.llm_active) {
+          badge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          text.innerHTML = `🟢 LLM: ${data.model} (${data.backend.split('(')[0].trim()})`;
+        } else {
+          badge.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+          text.innerHTML = '🟡 Standby / Rule Fallback';
+        }
+      } catch (e) {
+        console.warn('Status check notice:', e);
+      }
+    }
+    checkLlmBackendStatus();
+
     async function handleChatSubmit(e) {
       e.preventDefault();
       const text = messageInput.value.trim();
@@ -246,6 +276,7 @@
 
       const budget = parseFloat(budgetInput.value) || 50000.0;
       const candidates = getSelectedCandidates();
+      const storedKey = localStorage.getItem('civicgraph_gemini_api_key') || null;
 
       // Append User message
       appendMessage('user', text);
@@ -262,7 +293,8 @@
           body: JSON.stringify({
             message: text,
             budget: budget,
-            candidate_ids: candidates
+            candidate_ids: candidates,
+            api_key: storedKey
           })
         });
 
@@ -270,7 +302,7 @@
         removeLoadingIndicator(loadingId);
 
         if (data.status === 'success' || data.reply) {
-          appendMessage('assistant', data.reply || data.grant_memo || 'Evaluation complete.');
+          appendMessage('assistant', data.reply || data.grant_memo || 'Evaluation complete.', data);
         } else {
           appendMessage('assistant', '⚠️ Error: ' + (data.detail || 'Could not process query.'));
         }
@@ -283,7 +315,7 @@
       }
     }
 
-    function appendMessage(role, content) {
+    function appendMessage(role, content, meta = null) {
       const msgDiv = document.createElement('div');
       msgDiv.className = role === 'user' ? 'flex justify-end' : 'flex items-start space-x-3 max-w-4xl';
 
@@ -296,6 +328,10 @@
       } else {
         const parsedHtml = marked.parse(content);
         const uniqueId = 'memo-' + Date.now();
+        const backendLabel = meta && meta.backend ? meta.backend : 'Gemini 2.5 Flash / Vertex AI';
+        const isLlm = meta && meta.llm_active;
+        const pillColor = isLlm ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+
         msgDiv.innerHTML = `
           <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 shadow">
             AG
@@ -305,9 +341,15 @@
               <i class="fa-regular fa-copy mr-1"></i> Copy
             </button>
             <div id="${uniqueId}">${parsedHtml}</div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <span class="inline-flex items-center px-2 py-0.5 rounded border ${pillColor}">
+                <i class="fa-solid fa-microchip mr-1.5 text-[10px]"></i>
+                ${escapeHtml(backendLabel)}
+              </span>
+              <span>GQL Graph: a4i_econ.corridor_graph</span>
+            </div>
           </div>
         `;
-        // Store raw markdown for easy copy
         msgDiv.dataset.raw = content;
       }
 
@@ -321,12 +363,12 @@
       loadDiv.id = id;
       loadDiv.className = 'flex items-start space-x-3 max-w-4xl';
       loadDiv.innerHTML = `
-        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 shadow animate-pulse">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 shadow animate-pulse">
           AG
         </div>
         <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm text-slate-600 text-xs flex items-center space-x-2">
-          <i class="fa-solid fa-circle-notch fa-spin text-blue-600"></i>
-          <span>Traversing corridor graph & calculating resilience cascade...</span>
+          <i class="fa-solid fa-brain fa-spin text-indigo-600"></i>
+          <span>Reasoning with Gemini 2.5 Flash, traversing GQL graph & evaluating resilience...</span>
         </div>
       `;
       chatMessages.appendChild(loadDiv);
@@ -357,6 +399,62 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
     }
+
+    // Settings Modal Handlers
+    function openSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      const input = document.getElementById('geminiApiKeyInput');
+      input.value = localStorage.getItem('civicgraph_gemini_api_key') || '';
+      modal.classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      const input = document.getElementById('geminiApiKeyInput');
+      const val = input.value.trim();
+      if (val) {
+        localStorage.setItem('civicgraph_gemini_api_key', val);
+      } else {
+        localStorage.removeItem('civicgraph_gemini_api_key');
+      }
+      closeSettingsModal();
+      checkLlmBackendStatus();
+      alert('LLM settings updated!');
+    }
   </script>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-sliders text-indigo-600"></i>
+          <h3 class="font-bold text-slate-800 text-sm">LLM Backend & Key Configuration</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-sm">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-slate-600">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Server Backend (Active Default)</label>
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-mono text-[11px]">
+            Google Cloud Vertex AI • Gemini 2.5 Flash
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Authenticated via Cloud Run Application Default Credentials.</p>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Custom Gemini API Key (Optional)</label>
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs">
+          <p class="text-[11px] text-slate-400 mt-1">Leave empty to use the server's default Vertex AI Gemini model.</p>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end space-x-2">
+        <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium text-xs">Cancel</button>
+        <button onclick="saveSettings()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs">Save Settings</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
