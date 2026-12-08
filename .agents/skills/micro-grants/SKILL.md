@@ -1,21 +1,31 @@
 ---
-name: civicgraph-advisor
+name: micro-grants
 description: >-
   Decision-support copilot and grant allocation advisor for municipal commercial corridors.
-  Use this skill when evaluating emergency micro-grant applicants, running BigQuery Property
-  Graph multi-hop GQL traversals (Supplies, DrawsFootfall), checking upstream vendor viability
-  and SBA loan fragility, auditing census tract demographic equity, or synthesizing defensible
-  Executive Grant Recommendation Memos.
+  Triggered directly by the /micro-grants slash command or when evaluating emergency micro-grant
+  applicants, running BigQuery Property Graph multi-hop GQL traversals (Supplies, DrawsFootfall),
+  checking upstream vendor viability and SBA loan fragility, auditing census tract demographic equity,
+  or synthesizing defensible Executive Grant Recommendation Memos.
 ---
 
-# CivicGraph Advisor Skill
+# Micro-Grants Advisor Skill (`/micro-grants`)
 
-The **CivicGraph Advisor** skill enables Antigravity to act as a principal economic resilience analyst for municipal grant officers. Rather than allocating scarce relief funds ($50,000 budget) to businesses based merely on isolated distress or simple centrality scores, this skill models commercial corridors as living property graphs to maximize **downstream economic continuity**.
+The **Micro-Grants Advisor** skill (`/micro-grants`) enables Antigravity to act as a principal economic resilience analyst for municipal grant officers. Rather than allocating scarce relief funds ($50,000 budget) to businesses based merely on isolated distress or simple centrality scores, this skill models commercial corridors as living property graphs to maximize **downstream economic continuity**.
 
 ---
 
-## When to Use This Skill
+## Slash Command & Triggers
 
+### 1. Direct Slash Command
+Type `/micro-grants` in the Antigravity chat box:
+```text
+/micro-grants
+/micro-grants evaluate Central Market corridor with $50,000 budget
+/micro-grants test
+/micro-grants compare biz_hw_01 against biz_gift_02
+```
+
+### 2. Semantic Triggers
 Activate this skill whenever the user asks to:
 - Evaluate, rank, or allocate relief grants among commercial corridor applicants.
 - Trace downstream supply or footfall cascades (`-[:Supplies]->{1,3}`, `-[:DrawsFootfall]->`).
@@ -45,26 +55,26 @@ Activate this skill whenever the user asks to:
 ### 1. Run Automated Skill Verification
 Validate the entire pipeline in seconds:
 ```bash
-python3 .agents/skills/civicgraph-advisor/scripts/verify_skill.py
+python3 .agents/skills/micro-grants/scripts/verify_skill.py
 ```
 
 ### 2. Run an Evaluation CLI
 Run an evaluation with custom budget and candidate parameters:
 ```bash
 # Markdown Grant Memo to stdout:
-python3 .agents/skills/civicgraph-advisor/scripts/evaluate.py --budget 50000
+python3 .agents/skills/micro-grants/scripts/evaluate.py --budget 50000
 
 # JSON payload for data inspection or API integration:
-python3 .agents/skills/civicgraph-advisor/scripts/evaluate.py --budget 50000 --json-only
+python3 .agents/skills/micro-grants/scripts/evaluate.py --budget 50000 --json-only
 
 # Save output to a specific file:
-python3 .agents/skills/civicgraph-advisor/scripts/evaluate.py --budget 50000 --output ./memo.md
+python3 .agents/skills/micro-grants/scripts/evaluate.py --budget 50000 --output ./memo.md
 ```
 
 ### 3. Launch the API Service
 To test with a web UI or external frontend:
 ```bash
-bash .agents/skills/civicgraph-advisor/scripts/start_api.sh
+bash .agents/skills/micro-grants/scripts/start_api.sh
 # Endpoints available at http://localhost:8000/docs
 ```
 
