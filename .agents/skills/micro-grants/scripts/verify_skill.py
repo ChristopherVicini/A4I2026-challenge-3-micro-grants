@@ -7,9 +7,17 @@ Tests all internal tools, data models, and Grant Memo synthesis.
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+# Ensure repository root / agent package is on sys.path
+search_paths = [
+    Path.cwd(),
+    Path(__file__).resolve().parents[1],
+    Path(__file__).resolve().parents[4],
+    Path("/Users/roman/.gemini/antigravity/scratch/A4I2026-challenge-3-micro-grants")
+]
+for p in search_paths:
+    if (p / "agent").exists() and str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+        break
 
 from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
 from agent.tools.resilience_tools import optimize_grant_portfolio, audit_demographic_equity
