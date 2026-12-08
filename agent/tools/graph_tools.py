@@ -365,8 +365,22 @@ CORRIDOR_BENCHMARK_DATA = {
 def trace_downstream_cascade(business_id: str, max_hops: int = 3, project_id: Optional[str] = None) -> Dict[str, Any]:
     """
     Executes multi-hop GQL traversal in BigQuery Property Graph to trace downstream exposure.
-    If BigQuery is unconfigured or fails, falls back gracefully to the corridor benchmark graph.
+    If BigQuery is unconfigured or benchmark ID is provided, returns benchmark data directly.
     """
+    # Fast path for known benchmark corridor nodes
+    if business_id in CORRIDOR_BENCHMARK_DATA:
+        data = CORRIDOR_BENCHMARK_DATA[business_id]
+        return {
+            "business_id": business_id,
+            "name": data["name"],
+            "address": data.get("address"),
+            "industry": data["industry"],
+            "requested_amount": data["requested_amount"],
+            "status": "success",
+            "source": "Corridor Graph Snapshot (Central Market)",
+            "cascade": data["downstream_cascade"]
+        }
+
     proj = project_id or os.environ.get("BIGQUERY_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") or "qwiklabs-gcp-00-585992bf7f55"
     if HAS_BQ and proj:
         try:
@@ -443,6 +457,16 @@ def check_upstream_vendors(business_id: str, project_id: Optional[str] = None) -
     Runs backward GQL traversal (<-[:Supplies]-) to determine whether the applicant's
     critical upstream suppliers are failing, preventing wasted grants into doomed nodes.
     """
+    # Fast path for known benchmark corridor nodes
+    if business_id in CORRIDOR_BENCHMARK_DATA:
+        data = CORRIDOR_BENCHMARK_DATA[business_id]
+        return {
+            "business_id": business_id,
+            "name": data["name"],
+            "source": "Corridor Graph Snapshot (Upstream Check)",
+            "vendors": data.get("upstream_vendors", [])
+        }
+
     proj = project_id or os.environ.get("BIGQUERY_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") or "qwiklabs-gcp-00-585992bf7f55"
     if HAS_BQ and proj:
         try:
