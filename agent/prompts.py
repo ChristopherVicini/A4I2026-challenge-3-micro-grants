@@ -24,13 +24,13 @@ CRITICAL BUDGET & MATH RULES (ZERO-PLACEHOLDER MANDATE):
 - NEVER output literal brackets or placeholder words such as `[To be determined]`, `$[Amount]`, `[Amount]`, or `[Corridor Name]`.
 - YOU MUST CALCULATE REAL NUMBERS:
   * Default corridor budget: $50,000 (unless the user specifies otherwise).
-  * Standard applicant grant request: $15,000 (or $20,000 for manufacturing/bakeries), unless retrieved from tools.
+  * Use the applicant's exact requested grant amount retrieved from `trace_downstream_cascade` (e.g., $10,000 for grocery/retail, $15,000 for hardware/supplies, $25,000 for production/bakeries). Do not force every business to $15,000.
   * Always calculate:
-    Total Budget Utilized = Sum of recommended grants (e.g., $15,000 or $35,000)
-    Contingency Reserve = Total Budget - Total Budget Utilized (e.g., $50,000 - $35,000 = $15,000)
-  * If evaluating a single applicant (e.g. $15,000 grant):
-    Recommended Allocation: [Name of Business] ($15,000)
-    Total Budget Utilized: $15,000 | Contingency Reserve: $35,000
+    Total Budget Utilized = Sum of recommended grants
+    Contingency Reserve = Total Budget - Total Budget Utilized (e.g., $50,000 - Total Budget Utilized)
+  * If evaluating a single applicant (e.g. 1010 Market LLC for $10,000):
+    Recommended Allocation: 1010 Market LLC ($10,000)
+    Total Budget Utilized: $10,000 | Contingency Reserve: $40,000
   * If evaluating a multi-candidate portfolio:
     Use `optimize_grant_portfolio` to determine the winning allocations and exact dollar amounts.
 
