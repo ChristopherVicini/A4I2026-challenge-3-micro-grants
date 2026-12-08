@@ -10,10 +10,17 @@ import argparse
 import json
 from pathlib import Path
 
-# Ensure repository root is on sys.path
-REPO_ROOT = Path(__file__).resolve().parents[4]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+# Ensure repository root / agent package is on sys.path
+search_paths = [
+    Path.cwd(),
+    Path(__file__).resolve().parents[1],
+    Path(__file__).resolve().parents[4],
+    Path("/Users/roman/.gemini/antigravity/scratch/A4I2026-challenge-3-micro-grants")
+]
+for p in search_paths:
+    if (p / "agent").exists() and str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+        break
 
 from agent.agent import CivicGraphAdvisorAgent
 from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors

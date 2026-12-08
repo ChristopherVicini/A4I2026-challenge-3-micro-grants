@@ -12,7 +12,7 @@
 - **SBA Ground-Truth Fragility:** Detects whether downstream partners carry historical loan charge-offs, amplifying priority for nodes protecting fragile local businesses.
 - **Leaf Node vs. Hub Heuristic:** Distinguishes standalone retail leaves (high immediate distress, 0 multiplier) from intermediary supply hubs (moderate distress, high multiplier).
 - **Responsible AI Equity Audit:** Audits funding distribution across Census ACS tracts (poverty rates, zero-vehicle transit dependency).
-- **Executive Grant Recommendation Memo:** Synthesizes a board-ready 5-part memo comparing allocations against the runner-up.
+- **The Grant Memo (Output Artifact):** Synthesizes a board-ready 7-part memo meeting all municipal requirements: exact recipient name/address/amount, named cascade with hop distance and link strength, traversal shown (not described), direct defense against the runner-up, probabilistic assumptions, modeled evidence disclosure in one honest line, and tract demographics where the money lands.
 
 ---
 

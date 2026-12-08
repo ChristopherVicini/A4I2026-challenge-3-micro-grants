@@ -7,9 +7,17 @@ Tests all internal tools, data models, and Grant Memo synthesis.
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+# Ensure repository root / agent package is on sys.path
+search_paths = [
+    Path.cwd(),
+    Path(__file__).resolve().parents[1],
+    Path(__file__).resolve().parents[4],
+    Path("/Users/roman/.gemini/antigravity/scratch/A4I2026-challenge-3-micro-grants")
+]
+for p in search_paths:
+    if (p / "agent").exists() and str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+        break
 
 from agent.tools.graph_tools import trace_downstream_cascade, check_upstream_vendors
 from agent.tools.resilience_tools import optimize_grant_portfolio, audit_demographic_equity
@@ -71,14 +79,36 @@ def run_tests():
     assert len(equity.get("tract_audits", [])) == 2
     print("   ✓ Census tract demographic equity audit verified.")
 
-    # 6. Executive Grant Recommendation Memo Synthesis
-    print("6. Testing Executive Grant Recommendation Memo Synthesis...")
+    # 6. Executive Grant Recommendation Memo Synthesis (Challenge 3 Output Requirements)
+    print("6. Testing Executive Grant Recommendation Memo Output Requirements...")
     agent = CivicGraphAdvisorAgent()
     memo = agent.evaluate_corridor_applicants(budget=50000.0)
     assert "# EXECUTIVE GRANT RECOMMENDATION MEMO" in memo
-    assert "Central City Hardware" in memo
-    assert "Runner-Up Bypassed" in memo
-    print("   ✓ Executive Grant Memo formatted and verified with all required sections.")
+    
+    # Requirement 1: Which business, by name and address, and how much
+    assert "1082 Market St" in memo and "$15,000" in memo, "Missing recipient name, address, or amount"
+    
+    # Requirement 2: What it protects—the cascade, named, distance in hops, link strength
+    assert "Distance: 1 hop" in memo or "Hop 1" in memo, "Missing hop distance in cascade"
+    assert "intensity" in memo or "Link Strength" in memo, "Missing link strength in cascade"
+    assert "Mission & 6th Lumber" in memo, "Missing named downstream businesses in cascade"
+    
+    # Requirement 3: The traversal itself, shown. Not described—shown
+    assert "[:Supplies" in memo or "GRAPH_TABLE" in memo, "Missing explicit shown graph traversal diagram"
+    
+    # Requirement 4: Why this one and not the runner-up
+    assert "runner-up" in memo.lower() and "comparison" in memo.lower(), "Missing runner-up comparison argument"
+    assert "Market Artisan Gifts" in memo, "Missing named runner-up candidate"
+    
+    # Requirement 5: What you are assuming (probability change)
+    assert "probability" in memo.lower(), "Missing probabilistic assumption explanation"
+    
+    # Requirement 6: Which parts of the evidence are modeled, in one honest line
+    assert "modeled" in memo.lower() and ("administrative" in memo.lower() or "ground-truth" in memo.lower() or "real data" in memo.lower()), "Missing honest line disclosing modeled evidence"
+    
+    # Requirement 7: Who the neighborhood is—tract demographics where money lands
+    assert "06075012502" in memo and "poverty" in memo.lower(), "Missing tract demographics"
+    print("   ✓ All 7 Grant Memo output requirements verified successfully.")
 
     print("\n" + "=" * 60)
     print("🎉 ALL VERIFICATION CHECKS PASSED SUCCESSFULLY!")
