@@ -136,11 +136,11 @@ def estimate_requested_grant(naics: Optional[str] = None) -> int:
     - Default: $10,000
     """
     if not naics:
-        return 15000
+        return 10000
     n = str(naics).strip()
     if n.startswith(("31", "32", "33")):
         return 25000
-    elif n.startswith("42"):
+    elif n.startswith(("23", "42")):
         return 20000
     elif n.startswith("722"):
         return 15000
