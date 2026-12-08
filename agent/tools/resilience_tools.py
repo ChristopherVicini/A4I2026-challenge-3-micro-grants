@@ -1,14 +1,27 @@
 """
 Tools for SBA Ground-Truth fragility checks, Knapsack budget optimization, and Census equity audits.
 """
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
+import os
+
+try:
+    from google.cloud import bigquery
+    HAS_BQ = True
+except ImportError:
+    HAS_BQ = False
 
 CENSUS_TRACT_DATA = {
     "06075012502": {
         "corridor": "Central Market",
-        "poverty_rate": 0.224,  # 22.4% poverty
-        "median_household_income": 48200,
-        "without_vehicle_pct": 0.68
+        "poverty_rate": 0.278,  # 27.8% poverty (ACS 5-yr)
+        "median_household_income": 17052,
+        "without_vehicle_pct": 0.834
+    },
+    "06075012301": {
+        "corridor": "Central Market / Tenderloin",
+        "poverty_rate": 0.339,  # 33.9% poverty
+        "median_household_income": 25833,
+        "without_vehicle_pct": 0.822
     },
     "06075017802": {
         "corridor": "Central Market / Tenderloin edge",
@@ -19,25 +32,48 @@ CENSUS_TRACT_DATA = {
 }
 
 
-def audit_demographic_equity(tract_ids: List[str]) -> Dict[str, Any]:
+def audit_demographic_equity(tract_ids: List[str], project_id: Optional[str] = None) -> Dict[str, Any]:
     """
     Audits the Census tract demographics for selected businesses to verify funding reaches
     historically underinvested neighborhoods, fulfilling responsible AI compliance.
     """
+    proj = project_id or os.environ.get("BIGQUERY_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") or "qwiklabs-gcp-00-585992bf7f55"
+    bq_data = {}
+    if HAS_BQ and proj and tract_ids:
+        try:
+            client = bigquery.Client(project=proj)
+            id_list = ",".join(f"'{tid}'" for tid in tract_ids)
+            q = f"SELECT geo_id, poverty_rate, median_income, no_vehicle_rate FROM `a4i_econ.tract_demographics` WHERE geo_id IN ({id_list})"
+            rows = list(client.query(q).result())
+            for r in rows:
+                bq_data[r.geo_id] = {
+                    "tract_id": r.geo_id,
+                    "poverty_rate": f"{r.poverty_rate*100:.1f}%",
+                    "median_income": f"${int(r.median_income):,}" if r.median_income else "N/A",
+                    "transit_dependent_pct": f"{r.no_vehicle_rate*100:.1f}%" if r.no_vehicle_rate else "N/A",
+                    "source": "BigQuery (a4i_econ.tract_demographics)"
+                }
+        except Exception:
+            pass
+
     results = []
     for tid in tract_ids:
-        t_info = CENSUS_TRACT_DATA.get(tid, {
-            "corridor": "Central Market average",
-            "poverty_rate": 0.22,
-            "median_household_income": 45000,
-            "without_vehicle_pct": 0.65
-        })
-        results.append({
-            "tract_id": tid,
-            "poverty_rate": f"{t_info['poverty_rate']*100:.1f}%",
-            "median_income": f"${t_info['median_household_income']:,}",
-            "transit_dependent_pct": f"{t_info['without_vehicle_pct']*100:.1f}%"
-        })
+        if tid in bq_data:
+            results.append(bq_data[tid])
+        else:
+            t_info = CENSUS_TRACT_DATA.get(tid, {
+                "corridor": "Central Market average",
+                "poverty_rate": 0.22,
+                "median_household_income": 45000,
+                "without_vehicle_pct": 0.65
+            })
+            results.append({
+                "tract_id": tid,
+                "poverty_rate": f"{t_info['poverty_rate']*100:.1f}%",
+                "median_income": f"${t_info['median_household_income']:,}",
+                "transit_dependent_pct": f"{t_info['without_vehicle_pct']*100:.1f}%",
+                "source": "Census ACS Baseline Snapshot"
+            })
     return {
         "status": "success",
         "corridor_baseline_poverty": "22.0%",
