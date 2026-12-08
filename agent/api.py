@@ -37,6 +37,15 @@ def evaluate(req: EvaluationRequest):
         "grant_memo": memo
     }
 
+@app.get("/api/graph")
+@app.get("/api/graph/")
+def get_graph_default(business_id: Optional[str] = "biz_hw_01"):
+    """
+    Returns graph cascade and upstream vendors.
+    If no business_id is specified in path, defaults to 'biz_hw_01' (or query param ?business_id=...).
+    """
+    return get_business_graph(business_id=business_id)
+
 @app.get("/api/graph/{business_id}")
 def get_business_graph(business_id: str):
     downstream = trace_downstream_cascade(business_id)
