@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Corridor Economic Resilience Command Center — Central Market, SF</title>
+  <title>Central Market Underwriting & Resilience Dossier — SF OEWD</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Leaflet Interactive Maps CDN -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    /* Custom Leaflet Map styling */
     .leaflet-popup-content-wrapper {
       border-radius: 0.75rem;
       padding: 0.25rem;
@@ -31,25 +34,53 @@
       z-index: 9999 !important;
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.4);
     }
-  </style>
-  <!-- Vis.js Network CDN -->
-  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    #cascade-network {
-      width: 100%;
-      height: 480px;
-      background-color: #f8fafc;
-      border-radius: 0.75rem;
+    /* Smooth Scrollbar for queue */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
     }
-    .domino-step {
-      transition: all 0.3s ease;
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
     }
-    .domino-collapsed {
-      border-color: #ef4444 !important;
-      background-color: #fef2f2 !important;
-      transform: translateY(2px);
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Print Optimization for 1-Page Committee Memo */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 11pt !important;
+      }
+      header, nav, #applicant-queue-col, #map-container-box, #v1-alt-support-box, .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        display: block !important;
+      }
+      #dossier-main-col {
+        width: 100% !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-2xs, .shadow-xs {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+    }
+    @media screen {
+      .print-only-header {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -63,15 +94,15 @@
       </div>
       <div>
         <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
-          Corridor Economic Resilience Command Center
+          Central Market Underwriting & Resilience Command Center
           <span class="text-xs font-semibold px-2 py-0.5 bg-blue-900 text-blue-300 rounded border border-blue-700">SF OEWD • Challenge 3</span>
         </h1>
         <p class="text-xs text-slate-400 flex flex-wrap items-center gap-2 mt-0.5">
-          <span>Corridor: <b class="text-slate-200">Central Market, San Francisco</b></span>
+          <span>Target Corridor: <b class="text-slate-200">Central Market / Tenderloin, SF</b></span>
           <span>•</span>
-          <span class="text-emerald-400 font-medium">118 Verified Storefronts | 515 Modeled Supply Edges</span>
+          <span class="text-emerald-400 font-medium">118 Storefronts Ingested | 515 BEA Modeled Supply Edges</span>
           <span>•</span>
-          <span class="text-blue-400">Tract 176.01 (22.4% Poverty Rate)</span>
+          <span class="text-blue-400 font-medium">Census Tract 176.01 (22.4% Poverty Baseline)</span>
         </p>
       </div>
     </div>
@@ -79,102 +110,164 @@
     <div class="flex items-center gap-3">
       <div class="hidden sm:flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-slate-300 font-mono">SF Socrata API: <b>CONNECTED</b></span>
+        <span class="text-slate-300 font-mono">DataSF Socrata Registry: <b>LIVE</b></span>
       </div>
       <div class="flex items-center gap-3 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 shadow-sm">
         <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
         <div>
-          <div class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Emergency Relief Pool</div>
+          <div class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Pilot Emergency Relief Pool</div>
           <div class="text-lg font-bold text-emerald-400" id="header-budget-display">$50,000 USD</div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- VIEW SWITCHER NAVIGATION BAR (Options 1, 2, 3 & 4) -->
-  <nav class="bg-white border-b border-slate-200 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 shadow-xs">
+  <!-- UNDERWRITER TRIAGE & MACRO ALLOCATION TOOLBAR -->
+  <nav class="bg-white border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30 shadow-xs">
+    
+    <!-- Left: Verdict Filters & Sorting -->
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Loan Review Mode:</span>
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+        <i data-lucide="filter" class="w-3.5 h-3.5"></i> Triage:
+      </span>
       
-      <button id="tab-btn-1" onclick="switchView(1)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-xs">
-        <i data-lucide="clipboard-check" class="w-4 h-4"></i> Option 1: Loan Officer Dossier
+      <button id="filter-btn-ALL" onclick="setFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-xs">
+        All Files <span class="bg-blue-700 text-blue-100 px-1.5 py-0.2 rounded-full text-[10px]" id="count-all">11</span>
       </button>
 
-      <button id="tab-btn-2" onclick="switchView(2)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <i data-lucide="flame" class="w-4 h-4"></i> Option 2: Domino Stress-Tester
+      <button id="filter-btn-APPROVE" onclick="setFilter('APPROVE')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Approved Keystones <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-full text-[10px]" id="count-approve">4</span>
       </button>
 
-      <button id="tab-btn-3" onclick="switchView(3)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Option 3: $50k Smart Cart
+      <button id="filter-btn-REVIEW" onclick="setFilter('REVIEW')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Conditional / Waitlist <span class="bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded-full text-[10px]" id="count-review">3</span>
       </button>
 
-      <button id="tab-btn-4" onclick="switchView(4)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-        <i data-lucide="git-fork" class="w-4 h-4"></i> Option 4: Full Graph Network
+      <button id="filter-btn-DEFER" onclick="setFilter('DEFER')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <span class="w-2 h-2 rounded-full bg-slate-400"></span> Deferred & Re-Routed <span class="bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded-full text-[10px]" id="count-defer">4</span>
       </button>
+
+      <div class="h-6 w-px bg-slate-200 mx-1 hidden md:block"></div>
+
+      <!-- Quick Sort Dropdown -->
+      <div class="flex items-center gap-1.5 text-xs text-slate-600">
+        <span class="font-semibold text-slate-500">Sort:</span>
+        <select id="v1-sort-select" onchange="setSort(this.value)" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="mcsScore">Corridor Impact (MCS Score)</option>
+          <option value="requested_desc">Grant Amount ($ High-Low)</option>
+          <option value="partners_desc">Downstream Partners Relying</option>
+          <option value="jobs_desc">Local Jobs Protected</option>
+        </select>
+      </div>
     </div>
 
-    <div class="text-xs text-slate-500 font-medium flex items-center gap-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span id="view-mode-description">Tailored for fast credit & grant committee decisions</span>
+    <!-- Right: Macro Allocation Status Banner -->
+    <div class="flex items-center gap-4 text-xs">
+      <div class="hidden xl:flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5">
+        <div class="flex flex-col">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Target Allocation</span>
+          <span class="font-extrabold text-slate-900">$50,000 / $50,000 (100%)</span>
+        </div>
+        <div class="w-20 bg-slate-200 rounded-full h-2 overflow-hidden">
+          <div class="bg-emerald-500 h-2 rounded-full" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-[11px] flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 4 Keystones Funded
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 font-extrabold text-[11px] flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> 56 Jobs Protected
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 text-purple-800 font-extrabold text-[11px] flex items-center gap-1.5">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> $1.20M Commerce Preserved
+        </span>
+      </div>
     </div>
   </nav>
 
   <!-- ========================================================================= -->
-  <!-- VIEW 1: UNDERWRITER'S TRAFFIC-LIGHT DOSSIER (RECOMMENDED FOR LOAN PERSON) -->
+  <!-- MAIN WORKSPACE: UNDERWRITER'S CREDIT & RESILIENCE DOSSIER                -->
   <!-- ========================================================================= -->
-  <main id="view-1-container" class="view-panel flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1850px] w-full mx-auto">
+  <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1850px] w-full mx-auto">
     
-    <!-- Left: Applicant Queue with Traffic Lights -->
-    <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-      <div class="p-4 border-b border-slate-100 bg-slate-50/70 flex justify-between items-center">
+    <!-- LEFT: APPLICANT QUEUE -->
+    <section id="applicant-queue-col" class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden self-start sticky top-20">
+      <div class="p-4 border-b border-slate-100 bg-slate-50/80 flex justify-between items-center">
         <div>
           <h2 class="font-bold text-slate-900 flex items-center gap-2 text-sm">
             <i data-lucide="inbox" class="w-4 h-4 text-blue-600"></i>
-            Loan / Grant Triage Queue
+            Underwriting & Grant Triage Queue
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Click an applicant to review their credit dossier</p>
+          <p class="text-xs text-slate-500 mt-0.5" id="queue-count-label">Showing 11 applicant files</p>
         </div>
-        <span class="px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-full border border-blue-200">
-          11 Files
-        </span>
+        <button onclick="document.getElementById('supplier-modal').classList.remove('hidden')" class="px-2.5 py-1 text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-200 transition flex items-center gap-1 shadow-2xs">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-blue-600"></i> Verify Edge
+        </button>
       </div>
 
-      <!-- Quick Triage Filters -->
+      <!-- Quick Triage Search Filter -->
       <div class="p-3 border-b border-slate-100 bg-slate-50/40 flex gap-2">
-        <input type="text" id="v1-search-input" placeholder="Search applicant or business..." 
-          class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+          <input type="text" id="v1-search-input" placeholder="Search applicant, address, or NAICS..." 
+            class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+        </div>
       </div>
 
       <!-- Scrollable List of Applicants -->
-      <div id="v1-applicant-list" class="divide-y divide-slate-100 overflow-y-auto max-h-[680px]">
+      <div id="v1-applicant-list" class="divide-y divide-slate-100 overflow-y-auto max-h-[720px] custom-scroll">
         <!-- Injected via JavaScript -->
       </div>
     </section>
 
-    <!-- Right: Detailed Credit & Community Resilience Dossier -->
-    <section class="lg:col-span-8 flex flex-col gap-5">
+    <!-- RIGHT: DETAILED UNDERWRITING & RESILIENCE DOSSIER -->
+    <section id="dossier-main-col" class="lg:col-span-8 flex flex-col gap-5">
       
+      <!-- Print Header (Official San Francisco OEWD Memo Header - appears only on print) -->
+      <div class="print-only-header border-b-2 border-slate-900 pb-4 mb-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h1 class="text-xl font-bold uppercase tracking-wide text-slate-900">City and County of San Francisco</h1>
+            <h2 class="text-sm font-semibold text-slate-700">Office of Economic and Workforce Development (OEWD)</h2>
+            <p class="text-xs text-slate-500 mt-1">Central Market Small Business Resilience Micro-Grant Fund • Underwriting Memorandum</p>
+          </div>
+          <div class="text-right text-xs">
+            <div class="font-bold">FORM OEWD-2026-C3</div>
+            <div id="print-date"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Top Dossier Card -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-5">
         
-        <!-- Header with Traffic Light Verdict -->
+        <!-- Header with Traffic Light Verdict & Official Sign-off -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-100">
           <div>
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 flex-wrap">
               <h2 class="text-xl font-bold text-slate-900" id="v1-dossier-name">Cumaica Coffee Roasters</h2>
               <span id="v1-traffic-verdict" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> STRONG APPROVAL
               </span>
+              <span id="v1-signoff-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Status: Underwriting In Progress
+              </span>
             </div>
-            <p class="text-xs text-slate-500 mt-1 flex items-center gap-2">
-              <span id="v1-dossier-address">1061 Market St, San Francisco, CA</span>
+            <p class="text-xs text-slate-500 mt-1.5 flex flex-wrap items-center gap-2">
+              <span id="v1-dossier-address" class="font-medium text-slate-700">1061 Market St, San Francisco, CA</span>
               <span>•</span>
               <span id="v1-dossier-naics" class="font-medium text-slate-600">NAICS 3119 Commercial Roasting</span>
+              <span>•</span>
+              <span id="v1-dossier-landmark" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                Civic Center BART
+              </span>
             </p>
           </div>
 
-          <!-- Ask vs Recommendation -->
-          <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <!-- Ask vs Recommended Allocation -->
+          <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 shrink-0">
             <div class="text-right">
               <div class="text-[10px] uppercase font-bold text-slate-400">Requested Amount</div>
               <div class="text-base font-bold text-slate-700" id="v1-dossier-ask">$15,000</div>
@@ -187,43 +280,59 @@
           </div>
         </div>
 
-        <!-- 4 Big Underwriting KPI Cards -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-          <div class="p-3.5 bg-blue-50/70 rounded-xl border border-blue-100 flex flex-col">
-            <span class="text-[11px] font-semibold text-blue-700 flex items-center gap-1">
-              <i data-lucide="users" class="w-3.5 h-3.5"></i> Downstream Partners
+        <!-- 6 Core Underwriting Metric Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3 bg-blue-50/70 rounded-xl border border-blue-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-blue-700 flex items-center gap-1">
+              <i data-lucide="users" class="w-3 h-3"></i> Downstream Partners
             </span>
-            <span class="text-xl font-extrabold text-blue-900 mt-1" id="v1-kpi-partners">14 Businesses</span>
-            <span class="text-[10px] text-blue-600 mt-0.5">Rely on them for wholesale</span>
+            <span class="text-lg font-extrabold text-blue-900 mt-1" id="v1-kpi-partners">14 Businesses</span>
+            <span class="text-[9px] text-blue-600 mt-0.5">Wholesale reliance</span>
           </div>
 
-          <div class="p-3.5 bg-emerald-50/70 rounded-xl border border-emerald-100 flex flex-col">
-            <span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
-              <i data-lucide="banknote" class="w-3.5 h-3.5"></i> Annual Payroll at Risk
+          <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
+              <i data-lucide="banknote" class="w-3 h-3"></i> Payroll at Risk
             </span>
-            <span class="text-xl font-extrabold text-emerald-900 mt-1" id="v1-kpi-payroll">$380,000</span>
-            <span class="text-[10px] text-emerald-600 mt-0.5">Corridor commerce protected</span>
+            <span class="text-lg font-extrabold text-emerald-900 mt-1" id="v1-kpi-payroll">$380,000</span>
+            <span class="text-[9px] text-emerald-600 mt-0.5">Wages safeguarded</span>
           </div>
 
-          <div class="p-3.5 bg-purple-50/70 rounded-xl border border-purple-100 flex flex-col">
-            <span class="text-[11px] font-semibold text-purple-700 flex items-center gap-1">
-              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Cost per Job Saved
+          <div class="p-3 bg-purple-50/70 rounded-xl border border-purple-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-purple-700 flex items-center gap-1">
+              <i data-lucide="zap" class="w-3 h-3"></i> Cost per Job Saved
             </span>
-            <span class="text-xl font-extrabold text-purple-900 mt-1" id="v1-kpi-cost">$714 / job</span>
-            <span class="text-[10px] text-purple-600 mt-0.5">Extremely high efficiency</span>
+            <span class="text-lg font-extrabold text-purple-900 mt-1" id="v1-kpi-cost">$714 / job</span>
+            <span class="text-[9px] text-purple-600 mt-0.5">High fiscal leverage</span>
           </div>
 
-          <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-100 flex flex-col">
-            <span class="text-[11px] font-semibold text-amber-700 flex items-center gap-1">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Community Need
+          <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-amber-700 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3"></i> Community Equity
             </span>
-            <span class="text-xl font-extrabold text-amber-900 mt-1" id="v1-kpi-poverty">Tract 176.01</span>
-            <span class="text-[10px] text-amber-600 mt-0.5">22.4% poverty baseline</span>
+            <span class="text-lg font-extrabold text-amber-900 mt-1" id="v1-kpi-poverty">Tract 176.01</span>
+            <span class="text-[9px] text-amber-600 mt-0.5">22.4% poverty rate</span>
+          </div>
+
+          <div class="p-3 bg-cyan-50/70 rounded-xl border border-cyan-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-cyan-700 flex items-center gap-1">
+              <i data-lucide="store" class="w-3 h-3"></i> Annual Commerce
+            </span>
+            <span class="text-lg font-extrabold text-cyan-900 mt-1" id="v1-kpi-commerce">$420,000</span>
+            <span class="text-[9px] text-cyan-600 mt-0.5">Commercial volume</span>
+          </div>
+
+          <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-100 flex flex-col">
+            <span class="text-[10px] font-semibold text-rose-700 flex items-center gap-1">
+              <i data-lucide="trending-up" class="w-3 h-3"></i> Multiplier ROI
+            </span>
+            <span class="text-lg font-extrabold text-rose-900 mt-1" id="v1-kpi-roi">28.0x</span>
+            <span class="text-[9px] text-rose-600 mt-0.5">Economic multiplier</span>
           </div>
         </div>
 
         <!-- Geographic Location & Google Maps Corridor Footprint -->
-        <div class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
+        <div id="map-container-box" class="rounded-xl border border-slate-200 overflow-hidden shadow-2xs bg-white">
           <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div class="flex items-center gap-2">
               <div class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
@@ -231,7 +340,7 @@
               </div>
               <div>
                 <h3 class="font-bold text-xs text-slate-900 flex items-center gap-2">
-                  Corridor Footprint & Embedded Google Maps
+                  Corridor Footprint & Embedded Google Maps Storefront
                   <span id="v1-map-transit" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                     Market & 7th St (Civic Center BART)
                   </span>
@@ -302,12 +411,27 @@
           </div>
         </div>
 
-        <!-- Plain English: Who Goes Down If They Close? -->
+        <!-- Integrated Cascading Failure Ripple Sequence (Domino Risk Timeline) -->
+        <div class="rounded-xl border border-red-200 bg-red-50/20 overflow-hidden shadow-2xs">
+          <div class="p-3.5 bg-red-50/70 border-b border-red-200 flex justify-between items-center">
+            <h3 class="font-bold text-xs text-red-950 flex items-center gap-2">
+              <i data-lucide="git-commit" class="w-4 h-4 text-red-600"></i>
+              Cascading Failure Shockwave: Projected Ripple if Liquidity Deficit Unresolved
+            </h3>
+            <span class="text-[10px] font-mono text-red-700 font-semibold uppercase">Chronological Risk Sequence</span>
+          </div>
+
+          <div class="p-4 bg-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="v1-domino-steps-container">
+            <!-- Dynamic 4-step Domino ripple injected here -->
+          </div>
+        </div>
+
+        <!-- Collateral Impact: Who Goes Down If They Close? -->
         <div class="rounded-xl border border-slate-200 overflow-hidden">
           <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
             <h3 class="font-bold text-xs text-slate-800 flex items-center gap-2">
               <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
-              Collateral Impact Assessment: Who Goes Down If They Close?
+              Downstream Commercial Partners at Risk: Direct Supply Severance
             </h3>
             <span class="text-[11px] text-slate-500 font-medium">Derived from BEA direct requirement linkages</span>
           </div>
@@ -317,33 +441,55 @@
           </div>
         </div>
 
-        <!-- Committee Memo Text Box & Actions -->
+        <!-- Underwriter Due Diligence & Audit Verification Checklist -->
+        <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50/30">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-blue-600"></i>
+              <h3 class="font-bold text-xs text-slate-800">
+                Underwriting Due Diligence & Audit Verification Checklist
+              </h3>
+            </div>
+            <span id="v1-audit-counter" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800 border border-blue-200">
+              5 of 5 Verified
+            </span>
+          </div>
+
+          <div class="p-4 bg-white grid grid-cols-1 md:grid-cols-2 gap-3" id="v1-audit-checklist">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Committee Memo Text Box & Sign-off Actions -->
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col gap-3">
           <div class="flex justify-between items-center">
             <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
               <i data-lucide="file-check" class="w-4 h-4 text-blue-600"></i>
-              Formal Loan Committee Decision Memo
+              Formal Loan Committee Decision Memorandum
             </span>
             <span class="text-[10px] font-mono text-slate-400">OEWD-FORM-2026-C3</span>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed bg-white p-3.5 rounded-lg border border-slate-200" id="v1-memo-text">
+          <p class="text-xs text-slate-700 leading-relaxed bg-white p-3.5 rounded-lg border border-slate-200" id="v1-memo-text">
             <!-- Dynamic Memo -->
           </p>
-          <div class="flex justify-between items-center pt-2">
-            <span class="text-[11px] text-slate-500 italic">Ready to present to grant review committee</span>
-            <div class="flex items-center gap-2">
-              <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-2">
+            <div class="text-[11px] text-slate-500 italic flex items-center gap-1.5">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="v1-signoff-caption">Audit trail stored in Socrata Ledger • Sign-off pending</span>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button onclick="printMemo()" class="px-3.5 py-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
                 <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print 1-Page Memo
               </button>
-              <button onclick="alert('✅ Loan file marked as APPROVED for Committee Sign-off!')" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Approve Loan File
+              <button id="v1-btn-signoff" onclick="toggleCommitteeSignOff()" class="px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Approve & Sign Off File
               </button>
             </div>
           </div>
         </div>
 
         <!-- Alternative Support Pathways & City Referrals ("How Else We Can Help That Business") -->
-        <div class="rounded-xl border border-blue-200 overflow-hidden bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/40 shadow-xs">
+        <div id="v1-alt-support-box" class="rounded-xl border border-blue-200 overflow-hidden bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/40 shadow-xs">
           <div class="p-3.5 bg-blue-50/90 border-b border-blue-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div class="flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
@@ -354,7 +500,7 @@
                   Alternative Support & City Referral Pathways
                   <span class="px-2 py-0.5 rounded text-[9px] font-extrabold bg-blue-200 text-blue-900 tracking-wide uppercase">No Dead Ends</span>
                 </h3>
-                <p class="text-[10px] text-blue-700">Immediate relief programs so struggling businesses receive support even if deferred from this B2B fund</p>
+                <p class="text-[10px] text-blue-700">Immediate relief programs so struggling businesses receive support even if deferred from this specific B2B fund</p>
               </div>
             </div>
             <button onclick="copyReferralLetter()" class="px-3 py-1.5 text-xs font-bold bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 rounded-lg shadow-2xs transition flex items-center gap-1.5 shrink-0">
@@ -371,382 +517,6 @@
     </section>
   </main>
 
-  <!-- ========================================================================= -->
-  <!-- VIEW 2: DOMINO STRESS-TESTER (INTERACTIVE WHAT-IF SCENARIO)              -->
-  <!-- ========================================================================= -->
-  <main id="view-2-container" class="view-panel hidden flex-1 p-6 max-w-[1500px] w-full mx-auto flex-col gap-6">
-    
-    <!-- Top Selector & Simulation Controls -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-      <div>
-        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="flame" class="w-5 h-5 text-red-500"></i>
-          Corridor Domino Collapse Stress-Tester
-        </h2>
-        <p class="text-xs text-slate-500 mt-0.5">Simulate what happens to Central Market if a specific business defaults</p>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <label class="text-xs font-semibold text-slate-700">Test Business:</label>
-        <select id="v2-applicant-select" onchange="updateDominoView()" class="text-xs rounded-lg border border-slate-300 px-3 py-2 bg-white text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <!-- Populated via JS -->
-        </select>
-      </div>
-    </div>
-
-    <!-- The Interactive Simulator Box -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-6" id="v2-stress-box">
-      
-      <!-- Simulation Status Banner with Toggle -->
-      <div class="p-4 rounded-xl border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-colors" id="v2-status-banner">
-        <div class="flex items-center gap-3">
-          <div class="p-3 rounded-xl bg-slate-200 text-slate-700" id="v2-status-icon-box">
-            <i data-lucide="activity" class="w-6 h-6" id="v2-status-icon"></i>
-          </div>
-          <div>
-            <div class="text-xs uppercase font-bold tracking-wider text-slate-500">Simulation Scenario</div>
-            <div class="text-base font-bold text-slate-900" id="v2-status-title">Status: Normal Operation (No Closure)</div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button id="v2-simulate-btn" onclick="toggleDominoCollapse()" class="px-5 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-2 shadow-sm bg-red-600 hover:bg-red-700 text-white">
-            <i data-lucide="power" class="w-4 h-4"></i> Simulate Default & Closure
-          </button>
-        </div>
-      </div>
-
-      <!-- Step-by-Step Domino Fall Sequence -->
-      <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Cascading Failure Sequence</h3>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="v2-domino-steps">
-          
-          <div class="domino-step p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">STEP 1: ROOT SHOCK</span>
-            <div class="font-bold text-xs text-slate-800" id="v2-step1-title">Storefront Closes</div>
-            <p class="text-[11px] text-slate-500" id="v2-step1-desc">Fails on $15,000 lease shortfall. Commercial storefront goes dark on Market St.</p>
-          </div>
-
-          <div class="domino-step p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">STEP 2: SUPPLY RUPTURE</span>
-            <div class="font-bold text-xs text-slate-800" id="v2-step2-title">14 Cafes Lose Direct Supply</div>
-            <p class="text-[11px] text-slate-500" id="v2-step2-desc">Immediate disruption to daily wholesale ingredients across Central Market.</p>
-          </div>
-
-          <div class="domino-step p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">STEP 3: COST SURCHARGE</span>
-            <div class="font-bold text-xs text-slate-800" id="v2-step3-title">+18% Margin Hit</div>
-            <p class="text-[11px] text-slate-500" id="v2-step3-desc">Partners forced to buy from regional distributors with freight surcharges.</p>
-          </div>
-
-          <div class="domino-step p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 w-fit">STEP 4: SECONDARY FAILURE</span>
-            <div class="font-bold text-xs text-slate-800" id="v2-step4-title">2 Vulnerable Partners Tip</div>
-            <p class="text-[11px] text-slate-500" id="v2-step4-desc">Low-margin neighborhood spots flip into negative operating cash flow.</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Quantitative Economic Fallout Ticker -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center">
-          <span class="text-xs text-slate-500 font-medium">Total Storefronts Destabilized</span>
-          <span class="text-2xl font-black text-slate-800 mt-1" id="v2-stat-storefronts">15 Storefronts</span>
-          <span class="text-[10px] text-slate-400 mt-0.5">Direct & indirect partners</span>
-        </div>
-
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center">
-          <span class="text-xs text-slate-500 font-medium">Lost Annual Corridor Commerce</span>
-          <span class="text-2xl font-black text-slate-800 mt-1" id="v2-stat-dollars">$420,000 / yr</span>
-          <span class="text-[10px] text-slate-400 mt-0.5">Corridor spending extracted</span>
-        </div>
-
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center">
-          <span class="text-xs text-slate-500 font-medium">Downstream Jobs at Risk</span>
-          <span class="text-2xl font-black text-slate-800 mt-1" id="v2-stat-jobs">28 Workers</span>
-          <span class="text-[10px] text-slate-400 mt-0.5">High poverty census tract</span>
-        </div>
-      </div>
-
-      <!-- The Rescue Action Solution -->
-      <div class="p-5 bg-blue-50/80 rounded-xl border border-blue-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div class="font-bold text-sm text-blue-900 flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
-            Strategic Preventive Intervention
-          </div>
-          <p class="text-xs text-blue-700 mt-1">
-            Awarding a targeted <b id="v2-rescue-grant">$15,000 Micro-Grant</b> stops the domino fall before Step 2.
-            Yields a <b class="underline" id="v2-rescue-roi">28.0x Return on Public Capital</b>.
-          </p>
-        </div>
-        <button onclick="rescueBusiness()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5 shrink-0">
-          <i data-lucide="heart-handshake" class="w-4 h-4"></i> Apply Relief Grant & Stabilize
-        </button>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- ========================================================================= -->
-  <!-- VIEW 3: $50,000 PORTFOLIO SMART CART (OPTIMIZER FOR PROGRAM MANAGERS)    -->
-  <!-- ========================================================================= -->
-  <main id="view-3-container" class="view-panel hidden flex-1 p-6 max-w-[1600px] w-full mx-auto flex-col gap-6">
-    
-    <!-- Top Budget Pool Allocation Bar -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-4">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-600"></i>
-            $50,000 Micro-Grant Portfolio Smart Cart
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Select applicants to build your relief portfolio and test resilience vs traditional methods</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="autoAllocateOptimal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> 1-Click AI Optimal Allocation
-          </button>
-          <button onclick="clearBasket()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- Progress Meter -->
-      <div class="space-y-1.5">
-        <div class="flex justify-between text-xs font-semibold">
-          <span class="text-slate-600">Total Allocated: <b class="text-slate-900" id="v3-budget-used">$0</b> / $50,000</span>
-          <span id="v3-budget-remaining-text" class="text-emerald-600 font-bold">$50,000 Remaining</span>
-        </div>
-        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-          <div id="v3-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Quick Stats on Selected Portfolio -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Grants Awarded</div>
-          <div class="text-lg font-extrabold text-slate-800 mt-0.5" id="v3-count-awarded">0 / 11</div>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Downstream Partners Protected</div>
-          <div class="text-lg font-extrabold text-blue-600 mt-0.5" id="v3-total-protected">0 Partners</div>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Corridor Commerce Preserved</div>
-          <div class="text-lg font-extrabold text-emerald-600 mt-0.5" id="v3-total-commerce">$0 / yr</div>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Average Efficiency</div>
-          <div class="text-lg font-extrabold text-purple-600 mt-0.5" id="v3-avg-efficiency">0.0x ROI</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- The Side-by-Side Comparison Matrix (The Judge Winner) -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
-            <i data-lucide="scale" class="w-4 h-4 text-purple-600"></i>
-            Evaluation Benchmark: Traditional First-Come Granting vs Our AI Resilience Model
-          </h3>
-          <p class="text-xs text-slate-500 mt-0.5">Why our graph model delivers 15x more impact with the exact same budget</p>
-        </div>
-        <span class="text-xs font-bold px-2.5 py-1 bg-purple-100 text-purple-800 rounded-full border border-purple-200">
-          Hackathon Evaluation Core
-        </span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left">
-          <thead class="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[10px] border-y border-slate-200">
-            <tr>
-              <th class="py-3 px-4">Evaluation Dimension</th>
-              <th class="py-3 px-4 bg-red-50/50 text-red-900 border-x border-slate-200">Traditional "First-Come / Need-Based" Approach</th>
-              <th class="py-3 px-4 bg-emerald-50/50 text-emerald-900 border-x border-slate-200">Our AI Resilience Model (Keystone Targeting)</th>
-              <th class="py-3 px-4 text-blue-900 font-black">Net Impact Advantage</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 font-medium">
-            <tr>
-              <td class="py-3 px-4 text-slate-700 font-bold">Selection Rationale</td>
-              <td class="py-3 px-4 bg-red-50/30 text-slate-600 border-x border-slate-200">First 4 to apply who show revenue drop</td>
-              <td class="py-3 px-4 bg-emerald-50/30 text-slate-900 font-semibold border-x border-slate-200">Identifies highest downstream multiplier in 5-25 sweet spot</td>
-              <td class="py-3 px-4 text-emerald-600 font-bold">Prevents catastrophic cascades</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 text-slate-700 font-bold">Corridor Partners Protected</td>
-              <td class="py-3 px-4 bg-red-50/30 text-slate-600 border-x border-slate-200">3 businesses (mostly isolated retail leaf nodes)</td>
-              <td class="py-3 px-4 bg-emerald-50/30 text-emerald-900 font-extrabold border-x border-slate-200">91 local storefronts across Central Market</td>
-              <td class="py-3 px-4 text-emerald-600 font-black text-sm">+2,933% Impact</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 text-slate-700 font-bold">Local Commerce Kept in Corridor</td>
-              <td class="py-3 px-4 bg-red-50/30 text-slate-600 border-x border-slate-200">$85,000 / year</td>
-              <td class="py-3 px-4 bg-emerald-50/30 text-emerald-900 font-extrabold border-x border-slate-200">$485,000 / year</td>
-              <td class="py-3 px-4 text-emerald-600 font-black text-sm">+$400,000 / yr (+470%)</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 text-slate-700 font-bold">Cost per Business Protected</td>
-              <td class="py-3 px-4 bg-red-50/30 text-slate-600 border-x border-slate-200">$16,666 per entity</td>
-              <td class="py-3 px-4 bg-emerald-50/30 text-emerald-900 font-extrabold border-x border-slate-200">$549 per entity</td>
-              <td class="py-3 px-4 text-emerald-600 font-black text-sm">30x Greater Capital Efficiency</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- The Interactive Cart Items List -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-4">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-sm text-slate-800">Select Businesses for Your Relief Portfolio:</h3>
-        <span class="text-xs text-slate-500">Check or uncheck to simulate fund allocation</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="v3-cart-grid">
-        <!-- Injected via JavaScript -->
-      </div>
-    </div>
-  </main>
-
-  <!-- ========================================================================= -->
-  <!-- VIEW 4: FULL GRAPH NETWORK & GQL EXPLORER (ORIGINAL TECHNICAL VIEW)      -->
-  <!-- ========================================================================= -->
-  <main id="view-4-container" class="view-panel hidden flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1850px] w-full mx-auto">
-    
-    <!-- LEFT PANEL: Applicant Queue -->
-    <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-      <div class="p-4 border-b border-slate-100 bg-slate-50/70 flex justify-between items-center">
-        <div>
-          <h2 class="font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
-            Micro-Grant Applicants
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Ranked by Money Circulation Score (MCS)</p>
-        </div>
-        <span class="px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-full border border-blue-200" id="applicant-count">
-          11 Applicants
-        </span>
-      </div>
-
-      <div class="p-3 border-b border-slate-100 bg-slate-50/40 flex flex-col gap-2">
-        <div class="flex gap-2">
-          <input type="text" id="search-input" placeholder="Search applicant, NAICS, or address..." 
-            class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-        </div>
-      </div>
-
-      <div id="applicant-list-container" class="divide-y divide-slate-100 overflow-y-auto max-h-[620px]">
-        <!-- Injected via JS -->
-      </div>
-    </section>
-
-    <!-- RIGHT MAIN PANEL: Graph Visualizer, GQL, Budget Slider -->
-    <section class="lg:col-span-8 flex flex-col gap-6">
-      
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col gap-4">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2">
-              <i data-lucide="git-fork" class="w-5 h-5 text-blue-600"></i>
-              Interactive Multi-Hop Cascade Visualizer
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">BigQuery Property Graph GQL Traversal (ANY SHORTEST, 1-2 Hops)</p>
-          </div>
-
-          <div class="flex items-center gap-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200 w-full md:w-auto">
-            <div class="flex flex-col">
-              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Fund Budget:</span>
-              <span class="text-sm font-bold text-slate-800" id="slider-value-display">$50,000</span>
-            </div>
-            <input type="range" id="budget-slider" min="10000" max="100000" step="5000" value="50000" 
-              class="w-32 sm:w-44 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
-            <button id="add-supplier-btn" class="px-3 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1 shadow-sm">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Verify Supplier
-            </button>
-          </div>
-        </div>
-
-        <div class="relative">
-          <div id="cascade-network" class="border border-slate-200 shadow-inner"></div>
-
-          <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm p-3 rounded-xl border border-slate-200 shadow-sm text-xs flex flex-wrap gap-4">
-            <div class="flex items-center gap-1.5 font-medium">
-              <span class="w-3.5 h-3.5 rotate-45 bg-blue-600 inline-block rounded-xs"></span> Seed Applicant
-            </div>
-            <div class="flex items-center gap-1.5 font-medium">
-              <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span> 1-Hop Direct Buyer
-            </div>
-            <div class="flex items-center gap-1.5 font-medium">
-              <span class="w-3.5 h-3.5 rounded-full bg-amber-500 inline-block"></span> 2-Hop Indirect Cascade
-            </div>
-            <div class="flex items-center gap-1.5 font-medium">
-              <span class="w-3.5 h-3.5 bg-pink-500 inline-block"></span> LEHD Footfall Block
-            </div>
-          </div>
-
-          <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm p-2 rounded-xl border border-slate-200 shadow-sm text-xs flex items-center gap-3">
-            <span class="font-bold text-slate-700 flex items-center gap-1">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-600"></i>
-              <span id="traversal-stats">35 Downstream Dependents Protected</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- GQL QUERY LIVE INSPECTOR -->
-        <div class="bg-slate-900 rounded-xl p-3 border border-slate-800 text-xs text-slate-300 font-mono flex flex-col gap-1.5">
-          <div class="flex justify-between items-center text-[11px] text-slate-400">
-            <span class="flex items-center gap-1.5 text-blue-400 font-semibold">
-              <i data-lucide="terminal" class="w-3.5 h-3.5"></i> BigQuery GQL Property Graph Execution (Section 13)
-            </span>
-            <span class="text-emerald-400 font-mono">Status: 200 OK (0.14s)</span>
-          </div>
-          <div class="text-slate-300 overflow-x-auto whitespace-pre p-2 bg-slate-950 rounded border border-slate-800" id="gql-display-box">
-GRAPH a4i_econ.Corridor
-MATCH p = ANY SHORTEST (seed:Business WHERE seed.name = 'Cumaica Coffee')
-          -[:Supplies]->{1,2}(exposed:Business)
-RETURN TO_JSON(p) AS paths
-          </div>
-        </div>
-      </div>
-
-      <!-- MEMO & AUDIT IN VIEW 4 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col gap-3">
-          <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i>
-              Grant Officer Decision Memo
-            </h3>
-            <span class="text-[11px] px-2 py-0.5 rounded-full font-bold" id="memo-funding-badge">
-              APPROVED
-            </span>
-          </div>
-          <div id="grant-memo-content" class="text-xs text-slate-600 leading-relaxed space-y-2 flex-1"></div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col gap-3">
-          <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
-              Responsible AI & Data Attribution Audit
-            </h3>
-            <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-              A4I Criteria
-            </span>
-          </div>
-          <div class="space-y-3 text-xs" id="equity-audit-container"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
   <!-- MODAL: ADD VERIFIED SUPPLIER -->
   <div id="supplier-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 flex flex-col gap-4">
@@ -755,7 +525,7 @@ RETURN TO_JSON(p) AS paths
           <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
           Verify New Local Supplier Edge
         </h3>
-        <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="document.getElementById('supplier-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <form id="supplier-form" class="space-y-3.5 text-xs">
@@ -773,16 +543,11 @@ RETURN TO_JSON(p) AS paths
             <option value="invoices">Past 60-day invoices / Purchase orders</option>
             <option value="commercial_lease">Commercial lease agreement & landlord check</option>
             <option value="merchant_statement">Square / POS merchant settlement statement</option>
-            <option value="site_visit">On-site physical audit & photo evidence</option>
           </select>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Estimated Annual Local Volume ($ USD)</label>
-          <input type="number" id="modal-volume" required placeholder="e.g. 24000" class="w-full border border-slate-200 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-        </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition shadow-sm">Save Verified Edge</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="document.getElementById('supplier-modal').classList.add('hidden')" class="px-3.5 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-sm">Save Verified Edge</button>
         </div>
       </form>
     </div>
@@ -1620,11 +1385,36 @@ RETURN TO_JSON(p) AS paths
       }
     });
 
+    
+
+    // Map & UI State Variables
     let leafletMapInstance = null;
     let leafletMarkers = {};
     let leafletSupplyLines = [];
     let currentMapMode = 'corridor'; // 'corridor' or 'storefront'
+    let currentApplicant = applicantsData[0];
+    let currentFilter = 'ALL'; // 'ALL', 'APPROVE', 'REVIEW', 'DEFER'
+    let currentSort = 'mcsScore';
 
+    // Interactive Underwriting Audit Checklist State per applicant
+    const auditChecklists = {};
+    const committeeSignOffs = {};
+
+    applicantsData.forEach(app => {
+      // Default checklist state: Keystones have all 5 verified; review/defer have some pending
+      const isApproved = app.trafficLight === 'APPROVE';
+      const isReview = app.trafficLight === 'REVIEW';
+      auditChecklists[app.id] = {
+        license: true,
+        lease: isApproved || isReview,
+        invoices: isApproved,
+        no_duplication: true,
+        ach: isApproved
+      };
+      committeeSignOffs[app.id] = isApproved; // Default approved keystones to pre-signed by working group
+    });
+
+    // MAP INITIALIZATION
     function initCorridorMap() {
       const mapContainer = document.getElementById('corridor-leaflet-map');
       if (!mapContainer || leafletMapInstance) return;
@@ -1637,14 +1427,14 @@ RETURN TO_JSON(p) AS paths
         scrollWheelZoom: false
       });
 
-      // Professional clean CartoDB Voyager tiles (Google Maps / Clean municipal style)
+      // CartoDB Voyager tiles
       L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
         subdomains: 'abcd',
         maxZoom: 19
       }).addTo(leafletMapInstance);
 
-      // Render physical supply chain linkages along Market St
+      // Supply chain linkages along Market St
       const supplyFlows = [
         { from: "1051477-01-161", to: "1336966-07-231", color: "#2563EB" }, // Cumaica -> Bay Food Market
         { from: "1051477-01-161", to: "1096064-08-161", color: "#2563EB" }, // Cumaica -> Dough Bakery
@@ -1684,7 +1474,7 @@ RETURN TO_JSON(p) AS paths
 
         const customIcon = L.divIcon({
           className: 'custom-map-icon-wrapper',
-          html: `<div id="pin-${app.id}" class="custom-marker" style="background-color: ${pinColor}; width: 28px; height: 28px; border: 2px solid white;">${pinSymbol}</div>`,
+          html: '<div id="pin-' + app.id + '" class="custom-marker" style="background-color: ' + pinColor + '; width: 28px; height: 28px; border: 2px solid white;">' + pinSymbol + '</div>',
           iconSize: [28, 28],
           iconAnchor: [14, 14],
           popupAnchor: [0, -16]
@@ -1692,19 +1482,19 @@ RETURN TO_JSON(p) AS paths
 
         const marker = L.marker([app.lat, app.lng], { icon: customIcon }).addTo(leafletMapInstance);
         
-        marker.bindPopup(`
-          <div class="text-xs p-1" style="min-width: 170px;">
-            <div class="font-bold text-slate-900">${app.name}</div>
-            <div class="text-[10px] text-slate-500 mt-0.5">${app.address}</div>
-            <div class="mt-1 flex items-center justify-between text-[10px]">
-              <span class="font-extrabold" style="color: ${pinColor}">${app.trafficLight}</span>
-              <span class="text-slate-600 font-bold">${app.partnersCount} partners</span>
-            </div>
-            <button onclick="selectApplicant('${app.id}')" class="mt-2 w-full py-1 text-[10px] font-bold bg-blue-600 text-white rounded transition hover:bg-blue-700">
-              Select in Dossier
-            </button>
-          </div>
-        `);
+        marker.bindPopup(
+          '<div class="text-xs p-1" style="min-width: 170px;">' +
+            '<div class="font-bold text-slate-900">' + app.name + '</div>' +
+            '<div class="text-[10px] text-slate-500 mt-0.5">' + app.address + '</div>' +
+            '<div class="mt-1 flex items-center justify-between text-[10px]">' +
+              '<span class="font-extrabold" style="color: ' + pinColor + '">' + app.trafficLight + '</span>' +
+              '<span class="text-slate-600 font-bold">' + app.partnersCount + ' partners</span>' +
+            '</div>' +
+            '<button onclick="selectApplicant(\'' + app.id + '\')" class="mt-2 w-full py-1 text-[10px] font-bold bg-blue-600 text-white rounded transition hover:bg-blue-700">' +
+              'Select in Dossier' +
+            '</button>' +
+          '</div>'
+        );
 
         marker.on('click', () => {
           selectApplicant(app.id);
@@ -1751,10 +1541,10 @@ RETURN TO_JSON(p) AS paths
       const query = encodeURIComponent(currentApplicant.name + " " + currentApplicant.address);
       
       if (iframeEl) {
-        iframeEl.src = `https://maps.google.com/maps?q=${query}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+        iframeEl.src = 'https://maps.google.com/maps?q=' + query + '&t=&z=17&ie=UTF8&iwloc=&output=embed';
       }
       if (gmapsLink) {
-        gmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+        gmapsLink.href = 'https://www.google.com/maps/search/?api=1&query=' + query;
       }
     }
 
@@ -1771,7 +1561,7 @@ RETURN TO_JSON(p) AS paths
       const query = encodeURIComponent(currentApplicant.name + " " + currentApplicant.address);
       const gmapsLink = document.getElementById('v1-gmaps-link');
       if (gmapsLink) {
-        gmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+        gmapsLink.href = 'https://www.google.com/maps/search/?api=1&query=' + query;
       }
 
       // If in storefront mode, update iframe
@@ -1781,10 +1571,9 @@ RETURN TO_JSON(p) AS paths
 
       // If Leaflet is active, highlight current marker
       if (leafletMapInstance) {
-        // Remove active class from all pins
         document.querySelectorAll('.custom-marker').forEach(el => el.classList.remove('active-pin'));
         
-        const activePinEl = document.getElementById(`pin-${currentApplicant.id}`);
+        const activePinEl = document.getElementById('pin-' + currentApplicant.id);
         if (activePinEl) {
           activePinEl.classList.add('active-pin');
         }
@@ -1796,119 +1585,156 @@ RETURN TO_JSON(p) AS paths
       }
     }
 
-    let currentApplicant = applicantsData[0];
-    let selectedCart = {
-      "1051477-01-161": true, // Cumaica $15k
-      "1088753-08-161": true, // Sour Flour $14k
-      "1071477-01-161": true, // Enertia $12k
-      "1380319-02-251": true  // Pump.Co $9k (Total = $50k)
-    };
-    let isDominoCollapsed = false;
-    let networkInstance = null;
-    let currentFundBudget = 50000;
-
-    // View Navigation Switcher
-    function switchView(tabNum) {
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.add("hidden"));
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.remove("bg-blue-600", "text-white", "shadow-xs");
-        b.classList.add("bg-slate-100", "text-slate-700");
+    // TRIAGE FILTER & SORT CONTROLS
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-xs');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
       });
-
-      const activeBtn = document.getElementById(`tab-btn-${tabNum}`);
+      const activeBtn = document.getElementById('filter-btn-' + filter);
       if (activeBtn) {
-        activeBtn.classList.add("bg-blue-600", "text-white", "shadow-xs");
-        activeBtn.classList.remove("bg-slate-100", "text-slate-700");
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-xs');
       }
-
-      const activePanel = document.getElementById(`view-${tabNum}-container`);
-      if (activePanel) {
-        activePanel.classList.remove("hidden");
-      }
-
-      const descMap = {
-        1: "Option 1: Clean, fast underwriter credit dossier & committee memo",
-        2: "Option 2: Interactive 'What-If' domino collapse simulator",
-        3: "Option 3: $50,000 smart relief cart & evaluation benchmark",
-        4: "Option 4: Deep BigQuery GQL multi-hop graph network"
-      };
-      document.getElementById("view-mode-description").innerText = descMap[tabNum];
-
-      if (tabNum === 4 && !networkInstance) {
-        setTimeout(initNetworkGraph, 100);
-      }
-      lucide.createIcons();
-      updateMapSelection();
+      renderUnderwriterQueue();
     }
 
-    // ==========================================
-    // VIEW 1 LOGIC: UNDERWRITER'S DOSSIER
-    // ==========================================
-    function renderView1() {
+    function setSort(sortKey) {
+      currentSort = sortKey;
+      renderUnderwriterQueue();
+    }
+
+    // RENDER UNDERWRITER QUEUE
+    function renderUnderwriterQueue() {
       const listEl = document.getElementById("v1-applicant-list");
       const searchVal = (document.getElementById("v1-search-input")?.value || "").toLowerCase();
 
-      const filtered = applicantsData.filter(a => 
-        a.name.toLowerCase().includes(searchVal) || 
-        a.naics.toLowerCase().includes(searchVal) ||
-        a.address.toLowerCase().includes(searchVal)
-      );
+      let filtered = applicantsData.filter(a => {
+        const matchesSearch = a.name.toLowerCase().includes(searchVal) || 
+                              a.naics.toLowerCase().includes(searchVal) ||
+                              a.address.toLowerCase().includes(searchVal);
+        if (!matchesSearch) return false;
+        if (currentFilter === 'ALL') return true;
+        return a.trafficLight === currentFilter;
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        if (currentSort === 'mcsScore') return b.mcsScore - a.mcsScore;
+        if (currentSort === 'requested_desc') return b.requested - a.requested;
+        if (currentSort === 'partners_desc') return b.partnersCount - a.partnersCount;
+        if (currentSort === 'jobs_desc') return (b.jobsProtected || 0) - (a.jobsProtected || 0);
+        return 0;
+      });
+
+      document.getElementById('queue-count-label').innerText = 'Showing ' + filtered.length + ' of ' + applicantsData.length + ' applicant files';
 
       listEl.innerHTML = filtered.map(app => {
         const isSelected = app.id === currentApplicant.id;
+        const isSigned = committeeSignOffs[app.id];
         let verdictBadge = "";
         if (app.trafficLight === "APPROVE") {
-          verdictBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">🟢 APPROVE</span>`;
+          verdictBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">🟢 APPROVE</span>';
         } else if (app.trafficLight === "REVIEW") {
-          verdictBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🟡 REVIEW</span>`;
+          verdictBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🟡 REVIEW</span>';
         } else {
-          verdictBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-300">🔴 DEFER</span>`;
+          verdictBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-300">🔴 DEFER</span>';
         }
 
-        return `
-          <div onclick="selectApplicant('${app.id}')" 
-            class="p-3.5 cursor-pointer transition flex flex-col gap-1.5 ${isSelected ? 'bg-blue-50/80 border-l-4 border-blue-600' : 'hover:bg-slate-50'}">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-xs text-slate-900">${app.name}</span>
-              ${verdictBadge}
-            </div>
-            <div class="text-[11px] text-slate-500 truncate">${app.role}</div>
-            <div class="flex justify-between items-center text-[10px] text-slate-600 pt-1">
-              <span>Ask: <b>$${app.requested.toLocaleString()}</b></span>
-              <span>Protects: <b class="text-blue-700">${app.partnersCount} partners</b></span>
-              <span>Cost/Job: <b>${app.costPerJob}</b></span>
-            </div>
-          </div>
-        `;
+        const signIcon = isSigned 
+          ? '<span title="Committee Sign-off Completed" class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>' 
+          : '';
+
+        return (
+          '<div onclick="selectApplicant(\'' + app.id + '\')" ' +
+            'class="p-3.5 cursor-pointer transition flex flex-col gap-1.5 ' + (isSelected ? 'bg-blue-50/80 border-l-4 border-blue-600' : 'hover:bg-slate-50') + '">' +
+            '<div class="flex justify-between items-center">' +
+              '<div class="flex items-center gap-1.5 font-bold text-xs text-slate-900">' +
+                signIcon +
+                '<span>' + app.name + '</span>' +
+              '</div>' +
+              verdictBadge +
+            '</div>' +
+            '<div class="text-[11px] text-slate-500 truncate">' + app.role + '</div>' +
+            '<div class="flex justify-between items-center text-[10px] text-slate-600 pt-1">' +
+              '<span>Ask: <b>$' + app.requested.toLocaleString() + '</b></span>' +
+              '<span>Protects: <b class="text-blue-700">' + app.partnersCount + ' partners</b></span>' +
+              '<span>Cost/Job: <b>' + app.costPerJob + '</b></span>' +
+            '</div>' +
+          '</div>'
+        );
       }).join("");
 
-      // Render Active Dossier Card
+      // Update Filter Counter Badges
+      const countApprove = applicantsData.filter(a => a.trafficLight === 'APPROVE').length;
+      const countReview = applicantsData.filter(a => a.trafficLight === 'REVIEW').length;
+      const countDefer = applicantsData.filter(a => a.trafficLight === 'DEFER').length;
+      document.getElementById('count-all').innerText = applicantsData.length;
+      document.getElementById('count-approve').innerText = countApprove;
+      document.getElementById('count-review').innerText = countReview;
+      document.getElementById('count-defer').innerText = countDefer;
+    }
+
+    // RENDER DETAILED DOSSIER
+    function renderDossier() {
+      // Header details
       document.getElementById("v1-dossier-name").innerText = currentApplicant.name;
       document.getElementById("v1-dossier-address").innerText = currentApplicant.address;
       document.getElementById("v1-dossier-naics").innerText = currentApplicant.naics;
-      document.getElementById("v1-dossier-ask").innerText = `$${currentApplicant.requested.toLocaleString()}`;
-      document.getElementById("v1-dossier-recommend").innerText = currentApplicant.trafficLight === "APPROVE" 
-        ? `$${currentApplicant.requested.toLocaleString()}` 
-        : (currentApplicant.trafficLight === "REVIEW" ? `$${(currentApplicant.requested * 0.75).toLocaleString()}` : "$0 (Defer)");
+      document.getElementById("v1-dossier-landmark").innerText = currentApplicant.landmark || "Central Market";
+      document.getElementById("v1-dossier-ask").innerText = "$" + currentApplicant.requested.toLocaleString();
+      
+      const recAmount = currentApplicant.trafficLight === "APPROVE" 
+        ? "$" + currentApplicant.requested.toLocaleString() 
+        : (currentApplicant.trafficLight === "REVIEW" ? "$" + (currentApplicant.requested * 0.75).toLocaleString() : "$0 (Defer)");
+      document.getElementById("v1-dossier-recommend").innerText = recAmount;
 
+      // Traffic light verdict pill
       const verdictEl = document.getElementById("v1-traffic-verdict");
       if (currentApplicant.trafficLight === "APPROVE") {
         verdictEl.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5";
-        verdictEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> STRONG APPROVAL`;
+        verdictEl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> STRONG APPROVAL (KEYSTONE)';
       } else if (currentApplicant.trafficLight === "REVIEW") {
         verdictEl.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1.5";
-        verdictEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> CONDITIONAL / WAITLIST`;
+        verdictEl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> CONDITIONAL / WAITLIST';
       } else {
         verdictEl.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 border border-slate-300 flex items-center gap-1.5";
-        verdictEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> LOW MULTIPLIER / DEFER`;
+        verdictEl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> LOW MULTIPLIER / DEFER & RE-ROUTE';
       }
 
-      document.getElementById("v1-kpi-partners").innerText = `${currentApplicant.partnersCount} Businesses`;
-      document.getElementById("v1-kpi-payroll").innerText = currentApplicant.payrollRisk;
-      document.getElementById("v1-kpi-cost").innerText = `${currentApplicant.costPerJob} / job`;
-      document.getElementById("v1-kpi-poverty").innerText = `Tract ${currentApplicant.tract}`;
+      // Committee Sign-off Status
+      const signBadge = document.getElementById("v1-signoff-badge");
+      const signBtn = document.getElementById("v1-btn-signoff");
+      const signCaption = document.getElementById("v1-signoff-caption");
+      const isSigned = committeeSignOffs[currentApplicant.id];
 
-      // Render Decision Rationale (Why are we approving or deferring?)
+      if (isSigned) {
+        signBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5";
+        signBadge.innerHTML = '<i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-600"></i> Status: ✅ Approved & Signed Off';
+        signBtn.className = "px-4 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs";
+        signBtn.innerHTML = '<i data-lucide="check-check" class="w-3.5 h-3.5"></i> File Signed (Click to Revoke)';
+        signCaption.innerHTML = '<span class="text-emerald-700 font-bold">Approved by Underwriting Committee</span> • Audit token recorded';
+      } else {
+        signBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1.5";
+        signBadge.innerHTML = '<i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> Status: ⏳ Pending Committee Sign-off';
+        signBtn.className = "px-4 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs";
+        signBtn.innerHTML = '<i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Approve & Sign Off File';
+        signCaption.innerHTML = 'Audit trail ready for submission • Sign-off pending';
+      }
+
+      // 6 Core Metrics
+      document.getElementById("v1-kpi-partners").innerText = currentApplicant.partnersCount + " Businesses";
+      document.getElementById("v1-kpi-payroll").innerText = currentApplicant.payrollRisk;
+      document.getElementById("v1-kpi-cost").innerText = currentApplicant.costPerJob + " / job";
+      document.getElementById("v1-kpi-poverty").innerText = "Tract " + currentApplicant.tract;
+      document.getElementById("v1-kpi-commerce").innerText = currentApplicant.annualCommerce || "$320,000";
+
+      const numericCommerce = parseInt((currentApplicant.annualCommerce || "$320,000").replace(/[^0-9]/g, '')) || 320000;
+      const multiplier = (numericCommerce / currentApplicant.requested).toFixed(1);
+      document.getElementById("v1-kpi-roi").innerText = multiplier + "x Leverage";
+
+      // Render Decision Rationale
       const rationaleBadge = document.getElementById("v1-rationale-badge");
       const rationaleHeadline = document.getElementById("v1-rationale-headline");
       const rationalePoints = document.getElementById("v1-rationale-points");
@@ -1917,85 +1743,172 @@ RETURN TO_JSON(p) AS paths
         if (currentApplicant.trafficLight === "APPROVE") {
           rationaleBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300";
           rationaleBadge.innerText = "🟢 APPROVED (KEYSTONE)";
-          rationaleHeadline.className = "text-xs font-extrabold text-emerald-950 flex items-center gap-2";
         } else if (currentApplicant.trafficLight === "REVIEW") {
           rationaleBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300";
           rationaleBadge.innerText = "🟡 CONDITIONAL / WAITLIST";
-          rationaleHeadline.className = "text-xs font-extrabold text-amber-950 flex items-center gap-2";
         } else {
           rationaleBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-300";
           rationaleBadge.innerText = "🔴 DEFERRED / RE-ROUTE";
-          rationaleHeadline.className = "text-xs font-extrabold text-slate-900 flex items-center gap-2";
         }
 
-        rationaleHeadline.innerHTML = `<span>${currentApplicant.decisionRationale.headline}</span>`;
-        rationalePoints.innerHTML = currentApplicant.decisionRationale.bullets.map(b => `
-          <div class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0"></span>
-            <div class="text-[11px] text-slate-700 leading-snug">${b}</div>
-          </div>
-        `).join("");
+        rationaleHeadline.innerHTML = '<span>' + currentApplicant.decisionRationale.headline + '</span>';
+        rationalePoints.innerHTML = currentApplicant.decisionRationale.bullets.map(b => (
+          '<div class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0"></span>' +
+            '<div class="text-[11px] text-slate-700 leading-snug">' + b + '</div>' +
+          '</div>'
+        )).join("");
       }
 
-      // Render Casualty List
+      // Render Cascading Failure Sequence (Domino Risk Assessment)
+      const dominoContainer = document.getElementById("v1-domino-steps-container");
+      if (currentApplicant.dominoSteps) {
+        const steps = [
+          { phase: "Stage 1: Direct Collapse", icon: "flame", text: currentApplicant.dominoSteps.step1, color: "text-red-700 bg-red-100 border-red-200" },
+          { phase: "Stage 2: Supply Rupture", icon: "zap-off", text: currentApplicant.dominoSteps.step2, color: "text-orange-700 bg-orange-100 border-orange-200" },
+          { phase: "Stage 3: Margin Surcharge", icon: "trending-down", text: currentApplicant.dominoSteps.step3, color: "text-amber-700 bg-amber-100 border-amber-200" },
+          { phase: "Stage 4: Secondary Distress", icon: "alert-octagon", text: currentApplicant.dominoSteps.step4, color: "text-rose-700 bg-rose-100 border-rose-200" }
+        ];
+
+        dominoContainer.innerHTML = steps.map((s, idx) => (
+          '<div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col gap-1.5 shadow-2xs">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase ' + s.color + ' border">' + s.phase + '</span>' +
+              '<span class="text-[10px] font-bold text-slate-400">Step ' + (idx + 1) + '</span>' +
+            '</div>' +
+            '<p class="text-[11px] text-slate-700 leading-relaxed font-medium mt-1">' + s.text + '</p>' +
+          '</div>'
+        )).join("");
+      } else {
+        dominoContainer.innerHTML = '<p class="text-xs text-slate-400 italic">No cascading failure trajectory modeled.</p>';
+      }
+
+      // Render Downstream Commercial Partners List
       const casualtyEl = document.getElementById("v1-casualty-list");
       if (currentApplicant.casualtyList && currentApplicant.casualtyList.length > 0) {
-        casualtyEl.innerHTML = currentApplicant.casualtyList.map((item, idx) => `
-          <div class="flex items-start justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-            <div class="flex items-start gap-2">
-              <span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 text-[10px]">
-                ${idx + 1}
-              </span>
-              <div>
-                <span class="font-bold text-slate-900">${item.name}</span>
-                <p class="text-[11px] text-slate-500 mt-0.5">${item.impact}</p>
-              </div>
-            </div>
-            <span class="font-mono font-bold text-slate-700 bg-white px-2 py-1 rounded border border-slate-200 text-[11px]">
-              ${item.spend}
-            </span>
-          </div>
-        `).join("");
+        casualtyEl.innerHTML = currentApplicant.casualtyList.map((item, idx) => (
+          '<div class="flex items-start justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">' +
+            '<div class="flex items-start gap-2">' +
+              '<span class="w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 text-[10px]">' +
+                (idx + 1) +
+              '</span>' +
+              '<div>' +
+                '<span class="font-bold text-slate-900">' + item.name + '</span>' +
+                '<p class="text-[11px] text-slate-500 mt-0.5">' + item.impact + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<span class="font-mono font-bold text-slate-700 bg-white px-2 py-1 rounded border border-slate-200 text-[11px] shrink-0">' +
+              item.spend +
+            '</span>' +
+          '</div>'
+        )).join("");
       } else {
-        casualtyEl.innerHTML = `<p class="text-xs text-slate-400 italic">No significant downstream commercial buyers identified (leaf retail node).</p>`;
+        casualtyEl.innerHTML = '<p class="text-xs text-slate-400 italic">No significant downstream commercial buyers identified (consumer-facing retail node).</p>';
       }
 
+      // Render Underwriting Due Diligence & Audit Verification Checklist
+      renderAuditChecklist();
+
+      // Memo text
       document.getElementById("v1-memo-text").innerHTML = currentApplicant.memo;
 
-      // Render Alternative Support Pathways ("How Else We Can Help That Business")
+      // Alternative Support Pathways
       const altContainer = document.getElementById("v1-alt-support-container");
       if (currentApplicant.altSupport && currentApplicant.altSupport.length > 0) {
-        altContainer.innerHTML = currentApplicant.altSupport.map((prog, idx) => `
-          <div class="p-3.5 rounded-xl bg-white border border-blue-100 hover:border-blue-300 transition flex flex-col md:flex-row justify-between items-start md:items-center gap-3 shadow-2xs">
-            <div class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 font-extrabold flex items-center justify-center shrink-0 text-xs">
-                ${idx + 1}
-              </span>
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-xs text-slate-900">${prog.name}</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${prog.type}</span>
-                </div>
-                <div class="text-[10px] text-blue-700 font-medium mt-0.5">Administered by: ${prog.agency}</div>
-                <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${prog.desc}</p>
-                <div class="text-[10px] text-slate-400 font-mono mt-1">Contact: ${prog.contact}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
-              <button onclick="alert('Routing referral package for ${currentApplicant.name} to ${prog.name}...') " class="px-3 py-1.5 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-200 transition flex items-center gap-1 shadow-2xs">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Connect to Partner
-              </button>
-            </div>
-          </div>
-        `).join("");
+        altContainer.innerHTML = currentApplicant.altSupport.map((prog, idx) => (
+          '<div class="p-3.5 rounded-xl bg-white border border-blue-100 hover:border-blue-300 transition flex flex-col md:flex-row justify-between items-start md:items-center gap-3 shadow-2xs">' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 font-extrabold flex items-center justify-center shrink-0 text-xs">' +
+                (idx + 1) +
+              '</span>' +
+              '<div>' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span class="font-bold text-xs text-slate-900">' + prog.name + '</span>' +
+                  '<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">' + prog.type + '</span>' +
+                '</div>' +
+                '<div class="text-[10px] text-blue-700 font-medium mt-0.5">Administered by: ' + prog.agency + '</div>' +
+                '<p class="text-[11px] text-slate-600 mt-1 leading-relaxed">' + prog.desc + '</p>' +
+                '<div class="text-[10px] text-slate-400 font-mono mt-1">Direct Contact: ' + prog.contact + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0 self-end md:self-center">' +
+              '<button onclick="alert(\'Routing priority intake file for ' + currentApplicant.name + ' to ' + prog.name + ' (' + prog.contact + ')...\')" class="px-3 py-1.5 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-200 transition flex items-center gap-1 shadow-2xs">' +
+                '<i data-lucide="external-link" class="w-3.5 h-3.5"></i> Connect to Program' +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        )).join("");
       } else {
-        altContainer.innerHTML = `<p class="text-xs text-slate-400 italic">No alternative referrals necessary at this stage.</p>`;
+        altContainer.innerHTML = '<p class="text-xs text-slate-400 italic">No alternative referrals required for this keystone file.</p>';
       }
 
       lucide.createIcons();
     }
 
-    // Copy Official Referral Letter Template to Clipboard
+    // AUDIT CHECKLIST CONTROLLER
+    function renderAuditChecklist() {
+      const state = auditChecklists[currentApplicant.id] || { license: true, lease: true, invoices: true, no_duplication: true, ach: true };
+      const items = [
+        { key: 'license', title: 'Active SF Business License & Socrata Registration', desc: 'Verified active in DataSF registry with matching NAICS code' },
+        { key: 'lease', title: '60-Day Commercial Lease & Physical Storefront Good Standing', desc: 'Commercial lease verified with landlord; no notice of eviction filed' },
+        { key: 'invoices', title: 'Commercial B2B Supplier Verification (>3 Local Buyers)', desc: 'Purchase orders and invoices confirm active B2B wholesale distribution' },
+        { key: 'no_duplication', title: 'Non-Duplication of Emergency Financial Assistance', desc: 'Confirmed no active duplicate relief under SBA EIDL, SVOG, or OEWD' },
+        { key: 'ach', title: 'Direct Deposit / ACH Banking Authorization Verified', desc: 'Voided check and commercial bank account verified for wire disbursement' }
+      ];
+
+      const verifiedCount = Object.values(state).filter(Boolean).length;
+      document.getElementById('v1-audit-counter').innerText = verifiedCount + ' of 5 Requirements Verified';
+      if (verifiedCount === 5) {
+        document.getElementById('v1-audit-counter').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+      } else {
+        document.getElementById('v1-audit-counter').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200';
+      }
+
+      const container = document.getElementById('v1-audit-checklist');
+      container.innerHTML = items.map(item => {
+        const checked = state[item.key];
+        return (
+          '<label class="flex items-start gap-3 p-2.5 rounded-lg border cursor-pointer transition ' + 
+            (checked ? 'bg-emerald-50/40 border-emerald-200 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500') + '">' +
+            '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleAuditItem(\'' + item.key + '\')" ' +
+              'class="mt-0.5 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-slate-300">' +
+            '<div>' +
+              '<div class="text-xs font-bold leading-tight ' + (checked ? 'text-slate-900' : 'text-slate-600') + '">' + item.title + '</div>' +
+              '<div class="text-[10px] text-slate-500 mt-0.5">' + item.desc + '</div>' +
+            '</div>' +
+          '</label>'
+        );
+      }).join('');
+    }
+
+    function toggleAuditItem(key) {
+      if (!auditChecklists[currentApplicant.id]) return;
+      auditChecklists[currentApplicant.id][key] = !auditChecklists[currentApplicant.id][key];
+      renderAuditChecklist();
+    }
+
+    // COMMITTEE SIGN-OFF TOGGLE
+    function toggleCommitteeSignOff() {
+      if (!currentApplicant) return;
+      const current = !!committeeSignOffs[currentApplicant.id];
+      committeeSignOffs[currentApplicant.id] = !current;
+      
+      if (!current) {
+        alert('✅ File [' + currentApplicant.name + '] APPROVED and signed off for disbursement!\n\nLogged to OEWD Committee Audit Ledger with timestamp: ' + new Date().toLocaleString());
+      } else {
+        alert('File [' + currentApplicant.name + '] sign-off revoked. Returned to underwriter triage queue.');
+      }
+      renderDossier();
+      renderUnderwriterQueue();
+    }
+
+    // PRINT 1-PAGE MEMORANDUM
+    function printMemo() {
+      document.getElementById('print-date').innerText = 'Date: ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      window.print();
+    }
+
+    // COPY REFERRAL LETTER
     function copyReferralLetter() {
       if (!currentApplicant) return;
       const isApproved = currentApplicant.trafficLight === "APPROVE";
@@ -2044,281 +1957,29 @@ RETURN TO_JSON(p) AS paths
       });
     }
 
+    // SELECT APPLICANT
     function selectApplicant(id) {
-      updateMapSelection();
       const found = applicantsData.find(a => a.id === id);
       if (found) {
         currentApplicant = found;
-        renderView1();
-    setTimeout(initCorridorMap, 200);
-        updateDominoView();
-        if (networkInstance) {
-          renderCascadeNetwork();
-        }
+        renderDossier();
+        renderUnderwriterQueue();
+        updateMapSelection();
+        setTimeout(initCorridorMap, 150);
       }
     }
 
-    // ==========================================
-    // VIEW 2 LOGIC: DOMINO STRESS-TESTER
-    // ==========================================
-    function initDominoSelect() {
-      const sel = document.getElementById("v2-applicant-select");
-      sel.innerHTML = applicantsData.map(a => `
-        <option value="${a.id}" ${a.id === currentApplicant.id ? 'selected' : ''}>${a.name} (${a.trafficLight === 'APPROVE' ? 'High Impact' : 'Secondary'})</option>
-      `).join("");
-    }
-
-    function updateDominoView() {
-      const selId = document.getElementById("v2-applicant-select").value;
-      const found = applicantsData.find(a => a.id === selId);
-      if (found) {
-        currentApplicant = found;
-      }
-
-      isDominoCollapsed = false;
-      renderDominoState();
-    }
-
-    function toggleDominoCollapse() {
-      isDominoCollapsed = !isDominoCollapsed;
-      renderDominoState();
-    }
-
-    function rescueBusiness() {
-      isDominoCollapsed = false;
-      renderDominoState();
-      alert(`🛡️ Relief Grant Applied!\n$${currentApplicant.requested.toLocaleString()} allocated to ${currentApplicant.name}.\nCorridor domino cascade successfully prevented!`);
-    }
-
-    function renderDominoState() {
-      const banner = document.getElementById("v2-status-banner");
-      const icon = document.getElementById("v2-status-icon");
-      const iconBox = document.getElementById("v2-status-icon-box");
-      const title = document.getElementById("v2-status-title");
-      const btn = document.getElementById("v2-simulate-btn");
-
-      const steps = document.querySelectorAll(".domino-step");
-
-      if (isDominoCollapsed) {
-        banner.className = "p-4 rounded-xl border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-colors bg-red-50 border-red-300";
-        iconBox.className = "p-3 rounded-xl bg-red-600 text-white";
-        icon.setAttribute("data-lucide", "alert-octagon");
-        title.innerHTML = `<span class="text-red-700 font-extrabold">🚨 SIMULATION ACTIVE: ${currentApplicant.name} DEFAULTED / CLOSED</span>`;
-        btn.innerHTML = `<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Simulation`;
-        btn.className = "px-5 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-2 shadow-sm bg-slate-800 hover:bg-slate-900 text-white";
-
-        steps.forEach(s => s.classList.add("domino-collapsed"));
-
-        document.getElementById("v2-stat-storefronts").innerHTML = `<span class="text-red-600 animate-pulse">${currentApplicant.partnersCount + 1} Storefronts</span>`;
-        document.getElementById("v2-stat-dollars").innerHTML = `<span class="text-red-600 animate-pulse">${currentApplicant.annualCommerce} / yr</span>`;
-        document.getElementById("v2-stat-jobs").innerHTML = `<span class="text-red-600 animate-pulse">${currentApplicant.jobsProtected} Jobs</span>`;
-
-      } else {
-        banner.className = "p-4 rounded-xl border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-colors bg-slate-50 border-slate-200";
-        iconBox.className = "p-3 rounded-xl bg-emerald-600 text-white";
-        icon.setAttribute("data-lucide", "shield-check");
-        title.innerHTML = `<span class="text-slate-800 font-bold">Status: Normal Operation (${currentApplicant.name} Active)</span>`;
-        btn.innerHTML = `<i data-lucide="power" class="w-4 h-4"></i> Simulate Default & Closure`;
-        btn.className = "px-5 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-2 shadow-sm bg-red-600 hover:bg-red-700 text-white";
-
-        steps.forEach(s => s.classList.remove("domino-collapsed"));
-
-        document.getElementById("v2-stat-storefronts").innerHTML = `<span class="text-slate-800">${currentApplicant.partnersCount + 1} Storefronts</span>`;
-        document.getElementById("v2-stat-dollars").innerHTML = `<span class="text-slate-800">${currentApplicant.annualCommerce} / yr</span>`;
-        document.getElementById("v2-stat-jobs").innerHTML = `<span class="text-slate-800">${currentApplicant.jobsProtected} Jobs</span>`;
-      }
-
-      document.getElementById("v2-step1-desc").innerText = currentApplicant.dominoSteps.step1;
-      document.getElementById("v2-step2-desc").innerText = currentApplicant.dominoSteps.step2;
-      document.getElementById("v2-step3-desc").innerText = currentApplicant.dominoSteps.step3;
-      document.getElementById("v2-step4-desc").innerText = currentApplicant.dominoSteps.step4;
-
-      document.getElementById("v2-rescue-grant").innerText = `$${currentApplicant.requested.toLocaleString()} Relief Grant`;
-      const roi = ((parseInt(currentApplicant.annualCommerce.replace(/[^0-9]/g, "")) || 300000) / currentApplicant.requested).toFixed(1);
-      document.getElementById("v2-rescue-roi").innerText = `${roi}x Return on Public Capital`;
-
-      lucide.createIcons();
-    }
-
-    // ==========================================
-    // VIEW 3 LOGIC: $50K PORTFOLIO SMART CART
-    // ==========================================
-    function renderView3() {
-      const grid = document.getElementById("v3-cart-grid");
-      
-      grid.innerHTML = applicantsData.map(app => {
-        const isChecked = !!selectedCart[app.id];
-        return `
-          <div class="p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${isChecked ? 'bg-blue-50/60 border-blue-300 shadow-2xs' : 'bg-slate-50 border-slate-200 opacity-80'}">
-            <div class="flex items-start gap-3">
-              <input type="checkbox" onchange="toggleCartItem('${app.id}')" ${isChecked ? 'checked' : ''} 
-                class="mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer">
-              <div>
-                <div class="font-bold text-xs text-slate-900">${app.name}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">${app.role}</div>
-                <div class="flex items-center gap-2 text-[10px] text-slate-600 mt-1">
-                  <span>Protects: <b class="text-blue-700">${app.partnersCount} partners</b></span>
-                  <span>•</span>
-                  <span>Score: <b class="text-emerald-700">${app.mcsScore}</b></span>
-                </div>
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="text-xs font-extrabold text-slate-800">$${app.requested.toLocaleString()}</span>
-              <div class="text-[10px] text-slate-400 mt-0.5">${app.trafficLight === 'APPROVE' ? '🟢 Keystone' : '🟡 Secondary'}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      updateCartTotals();
-      lucide.createIcons();
-    }
-
-    function toggleCartItem(id) {
-      if (selectedCart[id]) {
-        delete selectedCart[id];
-      } else {
-        selectedCart[id] = true;
-      }
-      renderView3();
-    }
-
-    function autoAllocateOptimal() {
-      // Optimal Keystone Basket within $50,000
-      selectedCart = {
-        "1051477-01-161": true, // Cumaica $15,000
-        "1088753-08-161": true, // Sour Flour $14,000
-        "1071477-01-161": true, // Enertia $12,000
-        "1380319-02-251": true  // Pump.Co $9,000 (Total = $50,000 exactly)
-      };
-      renderView3();
-    }
-
-    function clearBasket() {
-      selectedCart = {};
-      renderView3();
-    }
-
-    function updateCartTotals() {
-      let totalUsed = 0;
-      let countAwarded = 0;
-      let totalProtected = 0;
-      let totalCommerceDollars = 0;
-
-      applicantsData.forEach(app => {
-        if (selectedCart[app.id]) {
-          totalUsed += app.requested;
-          countAwarded += 1;
-          totalProtected += app.partnersCount;
-          totalCommerceDollars += (parseInt(app.annualCommerce.replace(/[^0-9]/g, "")) || 100000);
-        }
-      });
-
-      const remaining = 50000 - totalUsed;
-      const pct = Math.min(100, Math.round((totalUsed / 50000) * 100));
-
-      document.getElementById("v3-budget-used").innerText = `$${totalUsed.toLocaleString()}`;
-      const remEl = document.getElementById("v3-budget-remaining-text");
-      if (remaining >= 0) {
-        remEl.innerText = `$${remaining.toLocaleString()} Remaining`;
-        remEl.className = "text-emerald-600 font-bold";
-        document.getElementById("v3-progress-bar").className = "h-full bg-blue-600 rounded-full transition-all duration-300";
-      } else {
-        remEl.innerText = `-$${Math.abs(remaining).toLocaleString()} OVER BUDGET`;
-        remEl.className = "text-red-600 font-bold animate-pulse";
-        document.getElementById("v3-progress-bar").className = "h-full bg-red-600 rounded-full transition-all duration-300";
-      }
-
-      document.getElementById("v3-progress-bar").style.width = `${pct}%`;
-      document.getElementById("v3-count-awarded").innerText = `${countAwarded} / 11`;
-      document.getElementById("v3-total-protected").innerText = `${totalProtected} Partners`;
-      document.getElementById("v3-total-commerce").innerText = `$${totalCommerceDollars.toLocaleString()} / yr`;
-      const avgRoi = totalUsed > 0 ? (totalCommerceDollars / totalUsed).toFixed(1) : "0.0";
-      document.getElementById("v3-avg-efficiency").innerText = `${avgRoi}x ROI`;
-    }
-
-    // ==========================================
-    // VIEW 4 LOGIC: ORIGINAL TECHNICAL GRAPH
-    // ==========================================
-    function initNetworkGraph() {
-      renderCascadeNetwork();
-    }
-
-    function renderCascadeNetwork() {
-      const container = document.getElementById("cascade-network");
-      if (!container) return;
-
-      const data = {
-        nodes: new vis.DataSet(currentApplicant.nodes),
-        edges: new vis.DataSet(currentApplicant.edges)
-      };
-
-      const options = {
-        physics: {
-          stabilization: true,
-          barnesHut: {
-            gravitationalConstant: -2200,
-            springConstant: 0.04,
-            springLength: 105
-          }
-        },
-        interaction: { hover: true, zoomView: true, dragView: true },
-        nodes: {
-          font: { face: "Inter, sans-serif", size: 12, color: "#1E293B", bold: true },
-          borderWidth: 2,
-          shadow: true
-        },
-        edges: {
-          font: { align: "middle", size: 10, color: "#64748B" },
-          color: { color: "#94A3B8", highlight: "#2563EB" },
-          width: 1.5
-        }
-      };
-
-      networkInstance = new vis.Network(container, data, options);
-      document.getElementById("traversal-stats").innerText = `${currentApplicant.cascadeCount} Downstream Dependents Protected`;
-
-      document.getElementById("gql-display-box").innerText = 
-`GRAPH a4i_econ.Corridor
-MATCH p = ANY SHORTEST (seed:Business WHERE seed.name = '${currentApplicant.name}')
-          -[:Supplies]->{1,2}(exposed:Business)
-RETURN TO_JSON(p) AS paths`;
-
-      document.getElementById("grant-memo-content").innerHTML = currentApplicant.memo;
-      document.getElementById("equity-audit-container").innerHTML = `
-        <div class="p-3 bg-blue-50/60 rounded-xl border border-blue-100">
-          <div class="font-bold text-blue-900">1. Socrata Open Data Ingestion</div>
-          <p class="text-slate-600 mt-0.5">118 Registered SF Storefronts active in Central Market corridor.</p>
-        </div>
-        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
-          <div class="font-bold text-emerald-900">2. BEA Economic Input-Output Modeling</div>
-          <p class="text-slate-600 mt-0.5">515 Supply dependency edges derived from BEA 2017 Direct Requirements Matrix.</p>
-        </div>
-        <div class="p-3 bg-purple-50/60 rounded-xl border border-purple-100">
-          <div class="font-bold text-purple-900">3. U.S. Census Tract 176.01 Equity Baseline</div>
-          <p class="text-slate-600 mt-0.5">High-poverty commercial corridor baseline ensures equitable relief allocation.</p>
-        </div>
-      `;
-    }
-
-    // Initial Dashboard Setup
-    document.getElementById("v1-search-input").oninput = renderView1;
-    initDominoSelect();
-    renderView1();
-    renderView3();
+    // INITIAL SETUP
+    document.getElementById("v1-search-input").oninput = renderUnderwriterQueue;
+    renderUnderwriterQueue();
+    renderDossier();
+    setTimeout(initCorridorMap, 300);
 
     // Modal Handlers
     const modal = document.getElementById("supplier-modal");
-    document.getElementById("add-supplier-btn").onclick = () => {
-      document.getElementById("modal-buyer").value = currentApplicant.name;
-      modal.classList.remove("hidden");
-    };
-    document.getElementById("close-modal-btn").onclick = () => modal.classList.add("hidden");
-    document.getElementById("cancel-modal-btn").onclick = () => modal.classList.add("hidden");
     document.getElementById("supplier-form").onsubmit = (e) => {
       e.preventDefault();
-      alert(`✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.`);
+      alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
       modal.classList.add("hidden");
     };
 
